@@ -1,0 +1,840 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Republik der Worte · Sprache in der Politik · Deutsch 13</title>
+<style>
+/* VOICE: freundlich-sachlich für 14-Jährige, wie eine gute Wanderkarte – klar, aber mit Entdeckerlust
+   IDEA: eine illustrierte Wanderkarte „Richtig schreiben“: Basislager Diagnose, Strategie-Werkstatt, Fluss mit Brücke, Basis-Pfad, Aufbau-Höhen, Gipfel Checkpoint, Kür-Inseln
+   PICTURE: die Karte selbst (SVG), Lernjobs als Stationen mit Fortschrittsring, Zusammenhänge als nummerierte Querverbindungen
+   COLOUR and TYPE: Lernjob-Farben Teal #0e5552 und Amber #f0a92e auf Kartenpapier, Wasser in Hellblau; Systemschrift (keine externen Quellen)
+   LAYOUT: Karte groß, Stand-Panel daneben (unter 900px darunter); Lernjob-Seite mit Band, Fortschritts-Leiste, vier Abschnitten */
+:root{color-scheme:light dark;--paper:#f3f0e8;--paper2:#e6e1d3;--ink:#1b2433;--mute:#5a6474;--line:#d4cdbd;--card:#fff;--teal:#1f3a5f;--teal2:#3d6a9e;--amber:#e0a526;--amberDk:#8a5a12;--water:#b7d3e3;--grass:#e2e6d2;--ok:#21875a;--bad:#c4472c}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--paper:#121821;--paper2:#18202c;--ink:#e7ecf3;--mute:#a1adbf;--line:#2d3a4c;--card:#1b2532;--teal2:#7fa7d6;--amberDk:#f6c66d;--water:#1e3a52;--grass:#1c2a26;--ok:#4cc58c;--bad:#f07a5f}}
+:root[data-theme=dark]{color-scheme:dark;--paper:#121821;--paper2:#18202c;--ink:#e7ecf3;--mute:#a1adbf;--line:#2d3a4c;--card:#1b2532;--teal2:#7fa7d6;--amberDk:#f6c66d;--water:#1e3a52;--grass:#1c2a26;--ok:#4cc58c;--bad:#f07a5f}
+:root[data-theme=light]{color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.55 -apple-system,"SF Pro Text","Segoe UI",Roboto,Arial,sans-serif;overflow-x:clip}
+a{color:inherit}
+button{font:inherit;color:inherit}
+.band{padding:18px max(4vw,16px)}
+.top{background:var(--teal);color:#fff}
+.top .in{max-width:1240px;margin:0 auto;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 24px}
+h1{margin:0;font-size:clamp(26px,3.6vw,38px);line-height:1.05;text-wrap:balance}
+h1 span{color:var(--amber)}
+.top p{margin:4px 0 0;color:#cfe6e2;font-size:15px}
+.wrap{max-width:1240px;margin:0 auto;padding:20px max(3vw,12px) 40px}
+.mapgrid{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:20px;align-items:start}
+@media(max-width:900px){.mapgrid{grid-template-columns:minmax(0,1fr)}}
+.mapbox{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:8px;box-shadow:0 14px 34px -24px #1f3a5f99}
+svg.map{display:block;width:100%;height:auto}
+.panel{display:grid;gap:14px}
+.box{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px 18px}
+.bkcode{font:700 20px/1.5 ui-monospace,Menlo,Consolas,monospace;letter-spacing:.06em;word-break:break-word;background:var(--paper);border:2px dashed var(--teal2);border-radius:12px;padding:10px 12px;user-select:all}
+.bkin{width:100%;box-sizing:border-box;min-height:46px;font:600 18px ui-monospace,Menlo,Consolas,monospace;text-transform:uppercase;padding:8px 12px;border:2px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink)}
+.box h2{margin:0 0 8px;font-size:18px}
+.big{font-size:40px;font-weight:700;line-height:1;color:var(--amberDk)}
+.muted{color:var(--mute);font-size:14px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:0 18px;border-radius:23px;border:2px solid var(--teal);background:transparent;cursor:pointer;font-weight:600;text-decoration:none}
+.btn.main{background:var(--teal);color:#fff}
+.btn.f{border-color:var(--amberDk)} .btn.f.main{background:var(--amberDk);border-color:var(--amberDk)}
+.btn:focus-visible,.node:focus-visible,.chip:focus-visible,.gap:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
+.btn[aria-pressed=true]{background:var(--amber);border-color:var(--amber);color:#2b1a00}
+.legend{display:grid;gap:6px;font-size:14px;color:var(--mute)}
+.legend i{display:inline-block;width:26px;height:0;border-top:4px dashed #8b6d3f;vertical-align:middle;margin-right:8px}
+.legend i.l{border-top:3px dotted var(--amberDk)}
+#info{min-height:70px}
+/* SVG */
+.land{fill:var(--grass)} .paper2{fill:var(--paper2)} .wat{fill:var(--water)} .riv{fill:none;stroke:var(--water);stroke-width:34;stroke-linecap:round}
+.contour{fill:none;stroke:var(--line);stroke-width:2}
+.trail{fill:none;stroke:#8b6d3f;stroke-width:5;stroke-dasharray:2 11;stroke-linecap:round;opacity:.85}
+.link{fill:none;stroke:var(--amberDk);stroke-width:3;stroke-dasharray:1 7;stroke-linecap:round}
+.link.on{stroke-width:6;stroke:var(--amber)}
+.badge circle{fill:var(--amber);stroke:#fff;stroke-width:3}.badge text{font-weight:700;font-size:17px;fill:#2b1a00}
+.badge{cursor:pointer}
+.region{font-weight:700;font-size:21px;fill:var(--mute);letter-spacing:.5px}
+.tree{fill:#9cbf8c} :root[data-theme=dark] .tree{fill:#35583f}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .tree{fill:#35583f}}
+.node{cursor:pointer}
+.node .disc{stroke:#fff;stroke-width:4}
+.node.f .disc{fill:var(--amberDk)} .node.r .disc{fill:var(--teal)} .node.a .disc{fill:#2e5e7e} .node.k .disc{fill:#8a4f7d} .node.fi .disc{fill:#b5651d} .node.fi .ring,.node.fi .ringbg{display:none}
+.node.soon .disc{opacity:.55}
+.node .code{fill:#fff;font-weight:700;font-size:24px}
+.node .ring{fill:none;stroke:var(--amber);stroke-width:7;stroke-linecap:round;transform:rotate(-90deg);transform-box:fill-box;transform-origin:center}
+.node .ringbg{fill:none;stroke:var(--line);stroke-width:7}
+.node .lbl{fill:var(--ink);font-size:18px;font-weight:600}
+.node .lblbg{fill:var(--card);opacity:.92}
+.node:hover .disc{filter:brightness(1.12)}
+.flag{fill:var(--bad)}
+.node .done{fill:#fff;font-size:26px;font-weight:700}
+.summit text{font-weight:700;font-size:20px;fill:var(--ink)}
+.list{display:none}
+@media(max-width:600px){.list{display:block}}
+.list a{display:flex;gap:12px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line);text-decoration:none}
+.tag{display:inline-grid;place-items:center;min-width:44px;height:44px;border-radius:50%;color:#fff;font-weight:700}
+.tag.f{background:var(--amberDk)}.tag.r{background:var(--teal)}.tag.a{background:#2e5e7e}.tag.k{background:#8a4f7d}.tag.fi{background:#b5651d}
+/* Lernjob-Seite */
+.hero{color:#fff}
+.hero.f{background:var(--amberDk)} .hero.r{background:var(--teal)} .hero.a{background:#2e5e7e} .hero.k{background:#8a4f7d} .hero.fi{background:#b5651d}
+.hero .in{max-width:1240px;margin:0 auto}
+.back{display:inline-flex;align-items:center;gap:6px;color:#fff;text-decoration:none;font-weight:600;min-height:44px}
+.hero h1{font-size:clamp(30px,4.5vw,46px)} .hero .code{opacity:.75;margin-right:10px}
+.prog{margin:16px 0 4px;background:rgba(255,255,255,.1);border-radius:16px;padding:12px 14px}
+.ptitle{margin:0 0 10px;font-weight:700}.ptitle span{display:block;font-weight:400;font-size:14px;opacity:.85}
+.steps{display:flex;flex-wrap:wrap;align-items:center;gap:6px}
+.arr{opacity:.6;font-size:20px}
+.chip{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:5px 14px 5px 10px;border-radius:12px;border:2px solid rgba(255,255,255,.45);background:transparent;color:#fff;cursor:pointer;font-weight:600;text-align:left;line-height:1.15}
+.chip small{display:block;font-weight:400;font-size:12px;opacity:.8;margin-top:2px}
+.chip .cbox{width:22px;height:22px;border-radius:6px;border:2px solid currentColor;display:inline-grid;place-items:center;flex:none}
+@media(max-width:600px){.arr{display:none}}
+.chip[aria-pressed=true]{background:#fff;color:var(--teal);border-color:#fff}
+.hero.f .chip[aria-pressed=true]{color:var(--amberDk)}
+.chip[aria-pressed=true] .cbox{background:var(--ok);border-color:var(--ok)}
+.chip[aria-pressed=true] .cbox::after{content:"✓";color:#fff;font-size:14px;font-weight:700}
+.sec{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:clamp(16px,3vw,26px);margin-bottom:18px}
+.sec h2{margin:0 0 12px;font-size:22px;display:flex;align-items:center;gap:10px}
+.sec h2 b{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--paper2);font-size:17px}
+.ik{display:grid;gap:10px;margin:0;padding:0;list-style:none}
+.ik li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center;padding:10px 12px;border-radius:12px;background:var(--paper)}
+.rate{display:flex;gap:4px}
+.rate button{min-width:44px;min-height:40px;border-radius:10px;border:2px solid var(--line);background:var(--card);cursor:pointer;font-size:13px;font-weight:600}
+.rate button[aria-pressed=true]{background:var(--amber);border-color:var(--amber);color:#2b1a00}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+.card{border:1px solid var(--line);border-radius:16px;padding:14px;display:flex;flex-direction:column;gap:8px;background:var(--paper)}
+.card h3{margin:0;font-size:17px}
+.card .btn{margin-top:auto}
+.rel{display:flex;flex-wrap:wrap;gap:8px}
+.rel a{padding:8px 12px;border-radius:12px;background:var(--paper);border:1px solid var(--line);text-decoration:none;font-size:15px}
+/* Spiel */
+.game .tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
+.dots{display:flex;gap:6px;margin:6px 0 14px}.dots i{width:12px;height:12px;border-radius:50%;background:var(--line)}
+.dots i.ok{background:var(--ok)}.dots i.bad{background:var(--bad)}.dots i.now{outline:3px solid var(--amber);outline-offset:1px}
+.sent{display:flex;flex-wrap:wrap;align-items:center;gap:8px 0;font-size:clamp(20px,3vw,25px);font-weight:600;line-height:1.25;padding:16px;border-radius:16px;background:var(--paper)}
+.w{padding:6px 2px;border-bottom:4px solid transparent;border-radius:4px}
+.hint .w.v{border-bottom-color:var(--amber)} .hint .w.k{outline:2px dashed var(--amberDk);outline-offset:1px}
+.gap{width:30px;min-height:46px;border:0;background:none;cursor:pointer;display:grid;place-items:center;padding:0;font-weight:700;font-size:30px;color:var(--amber);border-radius:8px}
+.gap::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--line)}
+.gap.on::before{content:",";width:auto;height:auto;background:none;transform:translateY(-4px)}
+.gap.ok::before{color:var(--ok)} .gap.bad{background:rgba(196,71,44,.18)} .gap.bad::before{color:var(--bad)}
+.gap.miss{background:rgba(196,71,44,.12)} .gap.miss::before{content:",";width:auto;height:auto;background:none;color:var(--bad);opacity:.55;transform:translateY(-4px)}
+.pick{display:inline-flex;flex-wrap:wrap;gap:6px;margin:0 6px;padding:4px;border-radius:14px;border:2px dashed var(--line);background:var(--card)}
+.opt{min-height:44px;padding:0 12px;border-radius:10px;border:2px solid var(--line);background:var(--card);cursor:pointer;font-weight:600;font-size:inherit}
+.opt[aria-pressed=true]{background:var(--amber);border-color:var(--amber);color:#2b1a00}
+.opt.ok{background:var(--ok);border-color:var(--ok);color:#fff} .opt.bad{background:var(--bad);border-color:var(--bad);color:#fff;text-decoration:line-through} .opt.should{border:2px dashed var(--ok);color:var(--ok)}
+.fb{margin-top:12px;padding:12px 14px;border-radius:12px}
+.fb.good{background:rgba(33,135,90,.14)} .fb.wrong{background:rgba(196,71,44,.13)} .fb.tip{background:var(--paper2)}
+.gctrl{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+.stars{font-size:46px;letter-spacing:6px;color:var(--amber)} .stars .off{color:var(--line)}
+.end{text-align:center;padding:10px}
+details.rules{margin-top:14px;color:var(--mute);font-size:15px} details.rules summary{cursor:pointer;font-weight:600;color:var(--ink);min-height:44px;display:flex;align-items:center}
+footer{text-align:center;color:var(--mute);font-size:13px;padding:10px 16px 30px}
+details.expl{border:2px solid var(--line);border-radius:16px;margin-bottom:14px;background:var(--paper)}
+details.expl>summary{cursor:pointer;min-height:52px;display:flex;align-items:center;gap:10px;padding:0 16px;font-weight:700;font-size:17px}
+details.expl[open]>summary{border-bottom:1px solid var(--line)}
+.exin{padding:16px}
+.exin h3{display:flex;align-items:center;gap:10px;margin:20px 0 10px;font-size:18px}
+.exin h3:first-of-type{margin-top:10px}
+.exin h3 b{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--teal);color:#fff;font-size:15px}
+.f-page .exin h3 b{background:var(--amberDk)}
+.ecards{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
+.ecard{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px}
+.ecard .wd{font-size:22px;font-weight:700;color:var(--teal2)} .f-page .ecard .wd{color:var(--amberDk)}
+.ecard .kd{font-weight:700;margin:2px 0 4px}
+.ecard dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 10px;margin:8px 0 0;font-size:15px}.ecard dt{font-weight:600}.ecard dd{margin:0}
+.erow{margin:10px 0 14px}.segs{display:flex;flex-wrap:wrap;align-items:center;gap:4px}
+.seg{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:6px 10px;font-weight:600}
+.sep{font-size:26px;font-weight:700;color:var(--amber);line-height:1}
+.erow p{margin:6px 0 0;font-size:15px}
+.probe{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px;counter-reset:pr;padding:0;margin:0;list-style:none}
+.probe li{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px}
+.probe li b{display:block}
+.merke{margin-top:16px;background:rgba(240,169,46,.18);border-radius:14px;padding:14px 16px}
+.merke strong{color:var(--amberDk);letter-spacing:.5px}.merke ul{margin:6px 0 0;padding-left:20px}
+.qbox .qq{font-size:19px;font-weight:600;margin:6px 0 12px}
+.qopts{display:grid;gap:8px}
+.qo{text-align:left;min-height:48px;padding:8px 14px;border-radius:12px;border:2px solid var(--line);background:var(--card);cursor:pointer;font-size:17px}
+.qo[aria-pressed=true]{border-color:var(--amber);background:rgba(240,169,46,.2)}
+.qo.ok{border-color:var(--ok);background:rgba(33,135,90,.16)} .qo.bad{border-color:var(--bad);background:rgba(196,71,44,.14);text-decoration:line-through} .qo.should{border-style:dashed;border-color:var(--ok)}
+.krow{display:grid;grid-template-columns:minmax(0,1fr);gap:6px;padding:10px 12px;border-radius:12px;background:var(--paper);margin-bottom:8px}
+.krow .it{font-weight:600}.kch{display:flex;flex-wrap:wrap;gap:6px}
+.kch .qo{min-height:40px;font-size:15px;padding:6px 12px}
+.round{display:inline-block;font-size:13px;font-weight:700;padding:3px 10px;border-radius:10px;background:var(--paper2);color:var(--mute)}
+@media(prefers-reduced-motion:no-preference){.node .ring{transition:stroke-dasharray .6s}.gap.on::before{animation:pop .18s}@keyframes pop{0%{transform:scale(.5)}100%{transform:scale(1) translateY(-4px)}}}
+
+/* ---- Republik der Worte ---- */
+.top .up{color:#cfdcee;text-decoration:none;font-weight:600;font-size:14px;display:inline-block;margin-bottom:4px;min-height:24px}
+.node.l .disc{fill:var(--teal)} .node.g .disc{fill:#a63d2a} .node.p .disc{fill:#5b6b2e} .node.k .disc{fill:#8a4f7d}
+.hero.l{background:var(--teal)} .hero.g{background:#a63d2a} .hero.p{background:#5b6b2e} .hero.k{background:#8a4f7d}
+.hero.g .chip[aria-pressed=true]{color:#a63d2a}
+.tag.l{background:var(--teal)}.tag.g{background:#a63d2a}.tag.p{background:#5b6b2e}.tag.k{background:#8a4f7d}
+.dot{display:inline-block;width:12px;height:12px;border-radius:50%;vertical-align:middle;margin-right:4px}.dot.l{background:var(--teal)}.dot.p{background:#5b6b2e}.dot.g{background:#a63d2a}.dot.k{background:#8a4f7d}
+.zone{opacity:.13}.z1{fill:var(--teal2)}.z2{fill:#8a5a12}.z3{fill:#a63d2a}.z4{fill:#3d6a9e}
+.pillar rect{fill:#b9ae95}.archiv rect,.archiv path{fill:#a8957a}.city rect{fill:#8fa3bd;opacity:.75}
+.region.small{font-size:16px}
+.badge circle{fill:var(--amber)}
+.stages{display:grid;gap:14px}
+.stage{border:1px solid var(--line);border-radius:16px;padding:14px 16px;background:var(--paper)}
+.sh{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 12px;margin-bottom:6px}.sh b{display:inline-block;padding:2px 10px;border-radius:10px;background:var(--teal);color:#fff;font-size:14px}.sh span:first-of-type{font-weight:700;font-size:17px}
+.lab{margin:10px 0 4px;font-weight:700;font-size:14px;color:var(--mute);text-transform:uppercase;letter-spacing:.05em}
+.mat,.tasks{margin:0;padding-left:22px;line-height:1.55}.tasks li{margin-bottom:4px}
+.stage .sdone{margin-top:10px}
+.sdone[aria-pressed=true]{background:var(--ok);border-color:var(--ok);color:#fff}
+.ecard .kd{color:var(--teal2);font-size:16px}
+.note{margin-top:14px;padding:12px 14px;border-radius:12px;background:var(--paper2)}
+.task{padding:14px 16px;border-radius:14px;background:rgba(224,165,38,.16);font-size:17px;margin-bottom:12px}
+.timer{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:0 0 14px}#tm{font:700 32px ui-monospace,Menlo,Consolas,monospace;min-width:110px}#tm.over{color:var(--bad)}
+.plan li{margin-bottom:8px}
+.ck{list-style:none;padding:0;margin:0 0 12px;display:grid;gap:6px}.ck label{display:flex;gap:10px;align-items:flex-start;padding:8px 10px;border-radius:10px;background:var(--paper);cursor:pointer}.ck input{width:20px;height:20px;margin-top:2px;flex:none}
+.locked{padding:14px;border-radius:12px;background:var(--paper2);margin:0}
+.lead{font-size:20px;font-weight:600;margin:0}
+.sec ul,.sec ol{line-height:1.6}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<footer>Lernlandschaft Sprache in der Politik · LK Deutsch Jg. 13 · Dein Fortschritt wird nur auf diesem Gerät gespeichert. · Erstellt von Arne Grahs mit Unterstützung von Claude (Anthropic)</footer>
+<script>
+const BPB = "https://www.bpb.de/themen/parteien/sprache-und-politik/";
+const DATA = {
+jobs: {
+/* ===================== LERNJOB 1 ===================== */
+l1: { code: "L1", title: "Verständigung oder Strategie?", way: "l", region: "Forum", date: "Mi 27.01.",
+  goal: "Du unterscheidest verständigungsorientiertes und strategisches Sprechen, beschreibst politische Kommunikation mit Fachbegriffen und benennst die Funktionen politischer Sprache.",
+  ik: ["Ich kann verständigungsorientiertes und strategisches Sprechen unterscheiden und an Beispielen erläutern.",
+       "Ich kann erklären, was Mehrfachadressierung ist und warum politische Kommunikation fast immer öffentlich ist.",
+       "Ich kann die Funktionen politischer Sprache benennen und Äußerungen zuordnen."],
+  start: ["Denk an die letzte Talkshow oder Bundestagsdebatte, die du gesehen hast: Wollten die Beteiligten einander überzeugen oder das Publikum?",
+          "Was unterscheidet ein Gespräch unter Freunden von einem Interview mit einer Ministerin?",
+          "Was ist für dich ein Medium? Nenne drei Beispiele."],
+  stages: {
+    basis: { t: "Öffentlichkeit, Verständigung, Strategie", min: 45,
+      mat: [["Reader „Sprache in der Politik“, Teil 1: Verständigung und Strategie", null, "EduMaps"],
+            ["Erklärung unten auf dieser Seite (Abschnitt 2)", "#ex", ""]],
+      tasks: ["Erläutere den Unterschied zwischen öffentlicher und privater Kommunikation an je einem Beispiel aus deinem Alltag.",
+              "Stelle Merkmale verständigungsorientierter und strategischer Kommunikation in einer Tabelle gegenüber.",
+              "Erkläre den Begriff Mehrfachadressierung am Beispiel einer Bundestagsrede.",
+              "Definiere den Begriff Medium und ordne Marktplatzrede, Zeitung, Radio und TikTok den vier Medientypen zu (Erklärung, Karte 4)."] },
+    standard: { t: "Funktionen politischer Sprache", min: 45,
+      mat: [["Heiko Girnth: Einstieg Sprache und Politik (bpb)", BPB + "42678/einstieg-sprache-und-politik/", "8 Min."],
+            ["Heiko Girnth: Funktionen politischer Sprache (bpb)", BPB + "42687/funktionen-politischer-sprache/", "7 Min."]],
+      tasks: ["Fasse die Funktionen politischer Sprache nach Girnth in eigenen Worten zusammen (persuasiv, regulativ, integrativ, poskativ).",
+              "Ordne den drei Beispielen in der Erklärung (Karte 3) je eine Hauptfunktion zu und begründe deine Zuordnung.",
+              "Such dir einen aktuellen Social-Media-Post einer Politikerin oder eines Politikers. Analysiere, an wen er sich richtet und welche Funktion überwiegt."] },
+    experte: { t: "Habermas: kommunikatives und strategisches Handeln", min: 45,
+      mat: [["Kurztext Habermas", "#habermas", "auf dieser Seite"]],
+      tasks: ["Erläutere die vier Geltungsansprüche, die Habermas für verständigungsorientiertes Sprechen annimmt.",
+              "Prüfe an einer Talkshow-Szene deiner Wahl, welche Geltungsansprüche eingelöst und welche verletzt werden.",
+              "Erörtere die These: „In der Demokratie kann politische Kommunikation gar nicht verständigungsorientiert sein.“"] } },
+  ex: { intro: "Politische Sprache ist sprachliches Handeln: Wer in der Politik spricht, will etwas erreichen. Trotzdem gibt es einen Unterschied zwischen dem Versuch, gemeinsam zu einer Lösung zu kommen, und dem Versuch, andere für die eigene Sache zu gewinnen.",
+    cards: [
+      { h: "1 · Verständigung", b: "Die Beteiligten wollen sich mit Gründen einigen. Sie hören einander zu, lassen sich überzeugen und legen ihre Absichten offen. Beispiel: Verhandlungen im Vermittlungsausschuss, ein echter Bürgerdialog." },
+      { h: "2 · Strategie", b: "Der Sprecher will eine Wirkung erzielen: Zustimmung, Stimmen, Abgrenzung vom Gegner. Die Absicht kann offen (Wahlwerbung) oder verdeckt sein. Verdeckt strategisches Sprechen grenzt an Manipulation." },
+      { h: "3 · Mehrfachadressierung", b: "Politische Kommunikation richtet sich fast immer an mehrere Adressaten zugleich. Eine Bundestagsrede spricht formal das Plenum an, gemeint sind aber auch die Wähler vor dem Bildschirm, die eigene Partei und die Presse. Beispiele zum Zuordnen: (a) Regierungserklärung im Bundestag, (b) Schlagabtausch in einer Talkshow, (c) Post einer Partei vor der Wahl." },
+      { h: "4 · Was ist ein Medium?", b: "Ein Medium vermittelt Kommunikation. Nach Harry Pross: primäre Medien ohne Technik (Rede, Gestik), sekundäre mit Technik beim Sender (Zeitung, Buch, Plakat), tertiäre mit Technik auf beiden Seiten (Radio, Fernsehen). Werner Faßler ergänzt quartäre Medien: digital und interaktiv (Internet, soziale Netzwerke)." }],
+    merke: ["Politische Kommunikation bewegt sich zwischen Verständigung und Strategie, die meisten Äußerungen enthalten beides.",
+            "Die wichtigste Funktion politischer Sprache ist die Persuasion: Meinungen beeinflussen, Zustimmung gewinnen.",
+            "Wer analysiert, fragt immer: Wer spricht zu wem, in welchem Medium, mit welcher Absicht?"] },
+  extra: "habermas",
+  links: [["Girnth: Funktionen politischer Sprache", BPB + "42687/funktionen-politischer-sprache/", "bpb, Text"],
+          ["Glossar zum Dossier Sprache und Politik", BPB + "42787/glossar/", "bpb, Nachschlagen"]],
+  train: { name: "Runde 1: Verständigung oder Strategie?", opts: ["eher Verständigung", "eher Strategie", "beides gemischt"], items: [
+    ["Eine Abgeordnete spricht im Bundestag formal zum Plenum, schaut aber fast nur in die Kamera und formuliert kurze, zitierfähige Sätze.", 1, "Strategisch: Sie richtet sich an das Fernsehpublikum (Mehrfachadressierung) und produziert Sätze für die Nachrichten."],
+    ["Im Vermittlungsausschuss legen beide Seiten ihre Kostenrechnung offen und suchen hinter verschlossenen Türen einen Kompromiss.", 0, "Verständigung: Es gibt kein Publikum, das überzeugt werden muss, und das Ziel ist eine gemeinsame Lösung."],
+    ["Wahlplakat: „Sicherheit statt Chaos“.", 1, "Strategisch: Das Plakat will Stimmen gewinnen. Die Antithese stellt die eigene Partei als Ordnung und den Gegner als Chaos dar."],
+    ["Bei einem Bürgerdialog fragt die Bürgermeisterin so lange nach, bis sie einen Einwand verstanden hat, und ändert daraufhin ihren Plan.", 0, "Verständigung: Sie lässt sich von Gründen überzeugen. Genau das meint Habermas mit dem „zwanglosen Zwang des besseren Arguments“."],
+    ["Ein Politiker antwortet in einer Talkshow auf drei verschiedene Fragen mit fast demselben Satz.", 1, "Strategisch: Das nennt man Message Control. Die Botschaft soll beim Publikum hängen bleiben, egal was gefragt wird."],
+    ["Der Kanzler erklärt in einer Regierungserklärung ausführlich die Gründe für eine Entscheidung und wirbt zugleich um Zustimmung für seine Regierung.", 2, "Gemischt: Er legt Gründe offen (Verständigung) und will zugleich Zustimmung erzeugen (Strategie). So sieht politische Kommunikation meistens aus."],
+    ["Ein Ethikrat stellt die Argumente beider Seiten zu einer Gesetzesfrage dar, damit die Abgeordneten abwägen können.", 0, "Verständigung: Das Ziel ist eine gut begründete Entscheidung, nicht der Sieg einer Seite."],
+    ["Eine Partei postet einen 15-Sekunden-Clip aus einer langen Rede, zugeschnitten auf den härtesten Satz gegen den Gegner.", 1, "Strategisch: Der Zuschnitt soll Empörung und Reichweite erzeugen. Der Zusammenhang der Rede fällt weg."],
+    ["Schülervertretung und Schulleitung einigen sich über die Handyregel, nachdem beide Seiten ihre Gründe genannt und Vorschläge verändert haben.", 0, "Verständigung: Beide Seiten bewegen sich aufgrund von Argumenten aufeinander zu."],
+    ["Ein Abgeordneter spricht in der Fraktionssitzung offen über Zweifel am Gesetz, vor der Presse vertritt er es danach geschlossen.", 2, "Gemischt: Nach innen wird verständigungsorientiert beraten, nach außen strategisch Geschlossenheit gezeigt. Das unterscheidet Binnen- und Außenkommunikation."]] },
+  gn: "Classtime: Begriffe und Zuordnungen (Verständigung und Strategie, Mehrfachadressierung, Funktionen, Medienbegriff)." },
+
+/* ===================== LERNJOB 2 ===================== */
+l2: { code: "L2", title: "Werkzeugkasten Rhetorik", way: "l", region: "Forum", date: "Mi 03.02.",
+  goal: "Du erkennst rhetorische Mittel und Argumentationstypen, deutest ihre Wirkung funktional und baust eine Redeanalyse auf.",
+  ik: ["Ich kann Ethos, Logos und Pathos unterscheiden und in einer Rede nachweisen.",
+       "Ich kann rhetorische Mittel und Argumentationstypen benennen und ihre Funktion erklären (Mittel, Wirkung, Absicht).",
+       "Ich kann eine Redeanalyse mit Einleitung, Hauptteil und Schluss aufbauen."],
+  start: ["Welche rhetorischen Mittel kennst du schon aus der Lyrik- und Dramenanalyse?",
+          "Woran merkst du, dass eine Rede dich emotional packen will?",
+          "Was gehört in die Einleitung einer Analyse?"],
+  stages: {
+    basis: { t: "Ethos, Logos, Pathos und rhetorische Mittel", min: 45,
+      mat: [["Arbeitsblatt „Die Rhetorik des Aristoteles“ (Landesbildungsserver BW)", "https://schule-bw.de/resolveuid/094c7293fc204f87a5870f2fc176fb77", "PDF"],
+            ["Reader „Sprache in der Politik“: Material Rhetorik", null, "EduMaps"]],
+      tasks: ["Erkläre die drei Überzeugungsmittel nach Aristoteles und nenne zu jedem ein Beispiel aus der Politik.",
+              "Lege dir eine Tabelle mit 15 rhetorischen Mitteln an: Name, Beispiel, typische Wirkung.",
+              "Formuliere zu drei Mitteln einen vollständigen Analysesatz nach dem Muster Mittel, Beleg mit Zeile, Wirkung, Absicht."] },
+    standard: { t: "Argumentationstypen", min: 45,
+      mat: [["Katalog von Argumentationstypen", null, "EduMaps"],
+            ["Girnth: Sprachstilistische Merkmale politischer Kommunikation (bpb)", BPB + "42691/sprachstilistische-merkmale-politischer-kommunikation/", "8 Min."]],
+      tasks: ["Unterscheide Fakten-, Autoritäts-, normatives, analogisierendes und Erfahrungsargument an je einem selbst formulierten Beispiel.",
+              "Untersuche, welche Argumentationstypen besonders gut zu Ethos, Logos oder Pathos passen.",
+              "Analysiere den Aufbau einer Argumentation: These, Argument, Beleg, Beispiel, Schlussfolgerung."] },
+    experte: { t: "Eine Redeanalyse aufbauen: Kennedy 1963", min: 45,
+      mat: [["John F. Kennedy: Rede vor dem Rathaus Schöneberg, 26.06.1963 (berlin.de)", "https://www.berlin.de/geschichte/john-f-kennedy-in-berlin/8481884-8481929-rede-john-f-kennedy-rathaus-schoeneberg.html", "Text"],
+            ["Aufbau einer Redeanalyse", "#ex", "Erklärung auf dieser Seite"]],
+      tasks: ["Verfasse eine vollständige Einleitung zur Analyse der Kennedy-Rede (Redner, Anlass, Ort, Datum, Publikum, Thema, Deutungshypothese).",
+              "Analysiere den Schlussteil der Rede (ab „Vor zweitausend Jahren …“) in einem ausformulierten Absatz: Argumentation und sprachliche Gestaltung, funktional gedeutet.",
+              "Lade beides in FelloFish hoch und überarbeite deinen Text nach dem Feedback."] } },
+  ex: { intro: "Eine Redeanalyse beschreibt nicht nur, welche Mittel vorkommen, sondern erklärt, wozu sie eingesetzt werden. Merksatz: Kein Mittel ohne Wirkung und Absicht.",
+    cards: [
+      { h: "Ethos · Logos · Pathos", b: "Ethos: Glaubwürdigkeit des Redners (Erfahrung, Amt, Haltung). Logos: Sachargumente, Belege, logische Schlüsse. Pathos: Gefühle des Publikums (Angst, Stolz, Mitgefühl, Empörung)." },
+      { h: "Häufige Mittel in Reden", b: "Anapher, Trikolon, Antithese, Chiasmus, Klimax, rhetorische Frage, Metapher, Personalisierung, Inklusion durch „wir“, Hochwertwörter, Hyperbel, Ellipse, direkte Anrede." },
+      { h: "Argumentationstypen", b: "Faktenargument (Zahlen, Statistik), Autoritätsargument (Experte, Vorbild), normatives Argument (Werte, Rechte), analogisierendes Argument (Vergleich), Erfahrungsargument (eigenes Erleben), indirektes Argument (Gegenposition entkräften)." },
+      { h: "Aufbau einer Redeanalyse", b: "Einleitung: Redner, Anlass, Ort, Datum, Publikum, Medium, Thema, Deutungshypothese. Hauptteil: Redesituation, Aufbau und Gedankengang, Argumentation, sprachlich-rhetorische Gestaltung, immer funktional und mit Zeilenangaben. Schluss: Ergebnis, Hypothese überprüfen, Wirkung beurteilen." }],
+    merke: ["Analysesatz: Mittel benennen, mit Zitat und Zeile belegen, Wirkung erklären, auf die Absicht beziehen.",
+            "Gliedere den Hauptteil nach Aspekten oder nach dem Gedankengang, nicht nach einer Liste von Stilmitteln.",
+            "Die Redesituation (wer, wann, wo, vor wem) erklärt oft schon die Strategie."] },
+  links: [["Arbeitsblatt Rhetorik des Aristoteles", "https://schule-bw.de/resolveuid/094c7293fc204f87a5870f2fc176fb77", "Landesbildungsserver BW"],
+          ["Kennedy-Rede im Wortlaut", "https://www.berlin.de/geschichte/john-f-kennedy-in-berlin/8481884-8481929-rede-john-f-kennedy-rathaus-schoeneberg.html", "berlin.de"]],
+  train: { name: "Runde 2: Rhetorik erkennen", items: [
+    ["„Wir werden nicht wanken, wir werden nicht weichen, wir werden nicht schweigen.“", ["Anapher und Trikolon", "Chiasmus", "Antithese", "Ellipse"], 0, "Anapher (dreimal „wir werden nicht“) und Trikolon (drei Glieder). Die Wiederholung wirkt entschlossen und schafft Gemeinschaft."],
+    ["„Wir leben nicht, um zu arbeiten, wir arbeiten, um zu leben.“", ["Parallelismus", "Chiasmus", "Klimax", "Alliteration"], 1, "Chiasmus: Die Glieder werden überkreuz gestellt (leben, arbeiten, arbeiten, leben). Das macht die Aussage einprägsam und pointiert."],
+    ["„Laut Statistischem Bundesamt hat sich die Zahl der Pflegebedürftigen seit 2005 mehr als verdoppelt.“", ["Autoritätsargument", "Faktenargument", "normatives Argument", "Erfahrungsargument"], 1, "Faktenargument: Eine überprüfbare Zahl soll die These stützen (Logos). Die Quellenangabe verstärkt die Glaubwürdigkeit."],
+    ["„Schon Helmut Schmidt wusste, dass man in der Krise nicht zögern darf.“", ["Autoritätsargument", "Analogieargument", "Faktenargument", "indirektes Argument"], 0, "Autoritätsargument: Eine anerkannte Person soll die eigene Position absichern."],
+    ["„Jeder Mensch hat ein Recht auf Würde. Darum dürfen wir hier nicht wegsehen.“", ["Erfahrungsargument", "normatives Argument", "Faktenargument", "Analogieargument"], 1, "Normatives Argument: Es beruft sich auf einen Wert oder ein Recht, das das Publikum teilt."],
+    ["„Wie ein Haus ein festes Fundament braucht, braucht unsere Demokratie starke Kommunen.“", ["analogisierendes Argument", "Autoritätsargument", "rhetorische Frage", "Hyperbel"], 0, "Analogisierendes Argument: Ein bekannter Zusammenhang wird auf die Politik übertragen und macht die Forderung anschaulich."],
+    ["„Wollen wir wirklich zusehen, wie unsere Innenstädte veröden?“", ["Ellipse", "rhetorische Frage", "Euphemismus", "Antithese"], 1, "Rhetorische Frage: Die Antwort ist vorgegeben („Nein!“). Das Publikum wird scheinbar beteiligt und zur Zustimmung gelenkt."],
+    ["„Ich habe zwanzig Jahre als Krankenpfleger gearbeitet. Ich weiß, wovon ich rede.“", ["Pathos", "Logos", "Ethos", "Chiasmus"], 2, "Ethos: Der Redner baut Glaubwürdigkeit durch eigene Erfahrung auf."],
+    ["„Denken Sie an die Mutter, die abends nicht weiß, wie sie die Heizung bezahlen soll.“", ["Ethos", "Pathos durch Personalisierung", "Faktenargument", "Klimax"], 1, "Pathos: Ein Einzelschicksal weckt Mitgefühl und macht ein abstraktes Problem greifbar (Personalisierung)."],
+    ["„Dieses Bürokratiemonster frisst unsere Betriebe auf.“", ["Euphemismus", "abwertende Metapher", "Neologismus ohne Wertung", "Litotes"], 1, "Abwertende Metapher: Bürokratie erscheint als gefräßiges Ungeheuer. Das Bild erzeugt Ablehnung, ohne ein Argument zu liefern."]] },
+  gn: "Classtime: Mittel, Wirkung und Argumentationstypen erkennen · dazu dein Analyseabsatz zu Kennedy in FelloFish." },
+
+/* ===================== LERNJOB 3 ===================== */
+l3: { code: "L3", title: "Sprache als Waffe", way: "l", region: "Archiv", date: "Mi 10.02.",
+  goal: "Du erklärst, wie die Nationalsozialisten Sprache gelenkt haben, erkennst typische Merkmale der NS-Sprache und findest ihre Spuren im heutigen Sprachgebrauch.",
+  ik: ["Ich kann Ziele und Mittel der Sprachlenkung im Nationalsozialismus erklären, auch die Rolle des Rundfunks.",
+       "Ich kann typische Merkmale der NS-Sprache benennen und Euphemismen entschlüsseln.",
+       "Ich kann Klemperers These zur Wirkung von Wörtern erläutern und mit der Frage nach Sprache und Denken verbinden."],
+  start: ["Welche Wörter aus der NS-Zeit kennst du, und benutzt man einige davon heute noch?",
+          "Kann ein einzelnes Wort gefährlich sein? Notiere deine erste Antwort und prüfe sie am Ende noch einmal.",
+          "Warum war das Radio für die Nationalsozialisten so wichtig?"],
+  stages: {
+    basis: { t: "Sprachlenkung im Nationalsozialismus", min: 45,
+      mat: [["Cornelia Schmitz-Berning: Sprache und Sprachlenkung im Nationalsozialismus (bpb)", BPB + "42752/sprache-und-sprachlenkung-im-nationalsozialismus/", "8 Min."],
+            ["Reader-Kapitel NS-Sprache", null, "EduMaps"]],
+      tasks: ["Fasse zusammen, mit welchen Mitteln das NS-Regime die öffentliche Sprache gelenkt hat (Ministerium, Presseanweisungen, Wörterbücher, Schule).",
+              "Erkläre, warum der Volksempfänger als Teil einer Medienrevolution gilt und welche Rolle er für die Propaganda spielte (Erklärung, Karte 2).",
+              "Stelle fünf Merkmale der NS-Sprache mit je einem Beispiel dar (Erklärung, Karte 3)."] },
+    standard: { t: "NS-Vokabeln und Klemperers LTI", min: 45,
+      mat: [["Vokabeln im Nationalsozialismus (bpb)", BPB + "42759/vokabeln-im-nationalsozialismus/", "11 Min."],
+            ["Thorsten Eitz: Zehn Stigmavokabeln (bpb)", BPB + "42744/zehn-stigmavokabeln/", "11 Min."],
+            ["Matthias Heine: Wort und Totschlag (fluter Nr. 39)", "https://www.fluter.de/sites/default/files/wort_und_totschlag.pdf", "PDF"],
+            ["Klemperer, LTI (Auszug)", null, "EduMaps"]],
+      tasks: ["Erläutere an drei Vokabeln, wie die Nationalsozialisten Wörter umgedeutet oder neu gebildet haben.",
+              "Erkläre Klemperers Bild von Wörtern als „winzige Arsendosen“.",
+              "Untersuche, welche Stigmavokabeln heute noch auftauchen und wie sie verwendet werden, z. B. als NS-Vergleich in politischen Debatten."] },
+    experte: { t: "Kann Sprache das Denken lenken?", min: 45,
+      mat: [["Reader „Sprache und Denken“ (Auswahl) und „Kritik an der Whorf-These“", null, "EduMaps"]],
+      tasks: ["Stelle die starke und die schwache Version der Sapir-Whorf-Hypothese dar.",
+              "Vergleiche die Hypothese mit Klemperers Beobachtungen zur LTI.",
+              "Erörtere, ob die Sprachlenkung der Nationalsozialisten belegt, dass Sprache das Denken bestimmt."] } },
+  ex: { intro: "Die Nationalsozialisten wollten nicht nur Meinungen beeinflussen, sondern die gesamte öffentliche Sprache vereinheitlichen. Der Romanist Victor Klemperer hat diese Sprache als Verfolgter beobachtet und nach 1945 in seinem Buch LTI (Lingua Tertii Imperii, Sprache des Dritten Reichs) beschrieben.",
+    cards: [
+      { h: "1 · Ziele und Mittel", b: "Ab März 1933 lenkte das Reichsministerium für Volksaufklärung und Propaganda unter Joseph Goebbels Presse, Rundfunk, Film und Kultur. Täglich gingen Presseanweisungen heraus, welche Wörter zu benutzen oder zu meiden seien. Wörterbücher und Lexika wurden angepasst, Schulen übernahmen die Terminologie." },
+      { h: "2 · Medienrevolution Rundfunk", b: "Der Volksempfänger VE 301 kam 1933 für 76 Reichsmark auf den Markt, die Zahl 301 erinnerte an den 30. Januar. Das Radio brachte die Stimme der Machthaber gleichzeitig in Millionen Wohnzimmer. Gemeinschaftsempfang in Betrieben und auf Plätzen verstärkte die Wirkung." },
+      { h: "3 · Merkmale der NS-Sprache", b: "Superlative und Übersteigerung („einmalig“, „gigantisch“), Wörter aus der Technik („gleichschalten“, „ausrichten“), Biologismen und Bilder von Ungeziefer für Feinde, religiöse Überhöhung („Vorsehung“, „ewig“), Umwertung („fanatisch“ als Lob), Tarnwörter und Euphemismen („Endlösung“, „Sonderbehandlung“)." },
+      { h: "4 · Spuren heute", b: "Viele Wörter sind heute Stigmavokabeln. Manche kehren als Kampfbegriffe zurück: „Lügenpresse“ wurde Unwort des Jahres 2014, „Volksverräter“ Unwort des Jahres 2016. Daneben gibt es NS-Vergleiche, die Verbrechen verharmlosen." }],
+    merke: ["Euphemismen verschleiern Gewalt, Stigmawörter grenzen Menschen aus, beides bereitet Handeln vor.",
+            "Klemperer: Die Wirkung entsteht durch ständige Wiederholung, nicht durch einzelne Reden.",
+            "In der Analyse nennst du NS-Begriffe immer mit Anführungszeichen und Erklärung."] },
+  links: [["Schmitz-Berning: Sprachlenkung im NS", BPB + "42752/sprache-und-sprachlenkung-im-nationalsozialismus/", "bpb"],
+          ["Eitz: Zehn Stigmavokabeln", BPB + "42744/zehn-stigmavokabeln/", "bpb"],
+          ["fluter: Wort und Totschlag", "https://www.fluter.de/sites/default/files/wort_und_totschlag.pdf", "PDF"]],
+  train: { name: "Runde 3: Euphemismen entschlüsseln", items: [
+    ["„Endlösung der Judenfrage“ (NS-Sprache)", ["Auswanderung der Juden", "systematischer Völkermord an den europäischen Juden", "Gesetz zur Staatsbürgerschaft", "Umsiedlung in Kolonien"], 1, "Tarnbezeichnung für den geplanten und durchgeführten Völkermord. Das Wort „Lösung“ lässt Mord wie eine Verwaltungsaufgabe klingen."],
+    ["„Sonderbehandlung“ (SS-Sprache)", ["bessere Versorgung", "Ermordung", "medizinische Untersuchung", "Entlassung aus der Haft"], 1, "Tarnwort für Ermordung. Der neutrale Verwaltungsausdruck verdeckt die Tat."],
+    ["„Evakuierung“ oder „Umsiedlung nach Osten“ in NS-Dokumenten", ["Rettung vor Bombenangriffen", "Deportation in Ghettos und Vernichtungslager", "freiwilliger Umzug", "Kinderlandverschickung"], 1, "Verschleiernde Bezeichnung für die Deportationen. Das Wort suggeriert Schutz und Ordnung."],
+    ["„Schutzhaft“", ["Haft zum Schutz des Häftlings", "Inhaftierung ohne Gerichtsverfahren, oft im KZ", "Untersuchungshaft", "Zeugenschutz"], 1, "Das Wort behauptet Schutz, gemeint war willkürliche Haft ohne Verfahren."],
+    ["„betreuen“ (SS-sondersprachlich)", ["pflegen", "beraten", "deportieren und töten", "verwalten"], 2, "Laut bpb-Wörterbuch bedeutete „betreuen“ in der SS-Sprache auch deportieren und töten. Ein Alltagswort wurde zur Tarnung."],
+    ["„Kollateralschaden“ (Unwort des Jahres 1999)", ["Sachschaden an Gebäuden", "getötete Zivilisten bei militärischen Angriffen", "Kosten eines Einsatzes", "Fehler im Material"], 1, "Der technische Ausdruck verharmlost getötete Menschen als Nebenschaden."],
+    ["„Freisetzung von Mitarbeitern“", ["Beförderung", "Entlassung", "Sonderurlaub", "Weiterbildung"], 1, "Verhüllender Euphemismus: „Freisetzung“ klingt nach Befreiung, gemeint ist der Verlust des Arbeitsplatzes."],
+    ["„Preisanpassung“", ["Preissenkung", "Preiserhöhung", "Rabattaktion", "Inflationsausgleich für Kunden"], 1, "Verschleiernd: „Anpassung“ klingt neutral und unvermeidlich, gemeint ist eine Erhöhung."],
+    ["„Minuswachstum“", ["langsames Wachstum", "wirtschaftlicher Rückgang", "stabile Lage", "Aufschwung"], 1, "Ein Widerspruch in sich: Der Rückgang wird als eine Form von Wachstum dargestellt."],
+    ["„Lügenpresse“ (Unwort des Jahres 2014)", ["neutrale Medienkritik", "pauschale Diffamierung der Medien, auch in der NS-Propaganda verwendet", "Fachbegriff für Falschmeldungen", "Satiremagazin"], 1, "Kein Euphemismus, sondern ein Stigmawort: Es verurteilt alle Medien pauschal und wurde schon in der NS-Propaganda benutzt."]] },
+  gn: "Classtime: Sprachlenkung, Merkmale der NS-Sprache, Euphemismen · dazu: Recherchiere die Redesituation der Höcke-Rede (Ort, Anlass, Publikum) als Vorbereitung auf L5." },
+
+/* ===================== LERNJOB 4 ===================== */
+l4: { code: "L4", title: "Strategien politischer Kommunikation", short: "Strategien", way: "l", region: "Werkstatt der Worte", date: "Mi 17.02.",
+  goal: "Du erkennst Framing, Narrative und andere Strategien politischer Kommunikation, du benennst sie mit Fachbegriffen und beurteilst ihre Wirkung.",
+  ik: ["Ich kann erklären, was Framing und Narrative sind, und Frames in Wörtern und Bildern erkennen.",
+       "Ich kann Schlag-, Fahnen- und Stigmawörter sowie semantische Kämpfe an Beispielen erläutern.",
+       "Ich kann typische Strategien populistischer Kommunikation erkennen und ihre Wirkung beurteilen."],
+  start: ["Was ist der Unterschied zwischen „Steuerlast“ und „Steuerbeitrag“?",
+          "Welche Wörter benutzen Parteien, um sich selbst gut aussehen zu lassen?",
+          "Ist es schon Manipulation, wenn eine Partei ein Thema mit einem bestimmten Bild beschreibt?"],
+  stages: {
+    basis: { t: "Framing und Narrative", min: 45,
+      mat: [["Politisches Framing (bpb Werkstatt)", "https://www.bpb.de/lernen/digitale-bildung/werkstatt/583345/politisches-framing/", "2 Min."],
+            ["Erklärung auf dieser Seite, Karten 1 und 2", "#ex", ""]],
+      tasks: ["Erkläre, was ein Frame ist und wie ein einzelnes Wort einen Frame aktiviert.",
+              "Vergleiche zwei Bezeichnungen für denselben Sachverhalt (z. B. Klimawandel und Klimakrise) und arbeite heraus, was jeweils mitgedacht wird.",
+              "Erläutere den Unterschied zwischen einem Frame und einem Narrativ an einem eigenen Beispiel."] },
+    standard: { t: "Begriffe besetzen", min: 45,
+      mat: [["Thomas Niehr: Schlagwörter (bpb)", BPB + "42720/schlagwoerter/", "9 Min."],
+            ["Thomas Niehr: Semantische Kämpfe (bpb)", BPB + "545294/semantische-kaempfe/", "10 Min."],
+            ["Euphemismen zwischen Höflichkeit und Manipulation (bpb)", BPB + "552690/entschlafen-und-tarifanpassung-euphemismen-zwischen-hoeflichkeit-und-manipulation/", ""]],
+      tasks: ["Definiere Schlagwort, Fahnenwort, Stigmawort und Euphemismus und belege jeden Begriff mit einem aktuellen Beispiel.",
+              "Erkläre den Unterschied zwischen Bezeichnungskonkurrenz und Bedeutungskonkurrenz.",
+              "Untersuche einen aktuellen semantischen Kampf (z. B. um „Freiheit“, „Heimat“ oder „Gerechtigkeit“): Wer füllt das Wort wie?"] },
+    experte: { t: "Strategien populistischer Kommunikation", min: 45,
+      mat: [["Rechtspopulistische Lexik und die Grenzen des Sagbaren (bpb)", "https://www.bpb.de/themen/parteien/rechtspopulismus/240831/rechtspopulistische-lexik-und-die-grenzen-des-sagbaren/", "Text"],
+            ["Astrid Séville: Vom Sagbaren zum Machbaren? (APuZ)", "https://www.bpb.de/shop/zeitschriften/apuz/301138/vom-sagbaren-zum-machbaren/", "14 Min."],
+            ["Elisabeth Wehling: Politisches Framing (Auszug)", null, "EduMaps"]],
+      tasks: ["Stelle fünf Strategien populistischer Kommunikation dar (Erklärung, Karte 4).",
+              "Analysiere eine aktuelle Schlagzeile oder einen Post auf Frames und Strategien. Das ist dein Material für das Plenum am 22.02.",
+              "Beurteile, ob Framing immer Manipulation ist oder zur normalen demokratischen Auseinandersetzung gehört."] } },
+  ex: { intro: "Wer bestimmt, mit welchen Wörtern über ein Thema gesprochen wird, bestimmt oft auch, wie es bewertet wird. Darum kämpfen Parteien um Begriffe.",
+    cards: [
+      { h: "1 · Frame", b: "Ein Deutungsrahmen, den ein Wort im Kopf aktiviert. „Steuerlast“ ruft das Bild einer Last auf, von der man befreit werden muss. „Flüchtlingswelle“ ruft eine Naturkatastrophe auf, gegen die man Dämme baut. Auch die Verneinung aktiviert den Frame: Wer „keine Steuerlast“ sagt, denkt an Last." },
+      { h: "2 · Narrativ", b: "Eine sinnstiftende Erzählung, die viele Einzelereignisse ordnet: Wer sind die Helden, wer die Schuldigen, wohin geht die Geschichte? Beispiele: „Leistung muss sich wieder lohnen“, „Die da oben haben uns vergessen“." },
+      { h: "3 · Begriffe besetzen", b: "Schlagwörter bezeichnen, bewerten und fordern zugleich. Fahnenwörter werten die eigene Gruppe auf („Freiheit“, „Nachhaltigkeit“), Stigmawörter werten Gegner ab („Sozialschmarotzer“). Semantische Kämpfe: Bezeichnungskonkurrenz (Atomkraft oder Kernenergie) und Bedeutungskonkurrenz (Was heißt „Gerechtigkeit“?)." },
+      { h: "4 · Populistische Strategien", b: "Wir gegen die (Volk gegen Elite), kalkulierte Mehrdeutigkeit (Anspielungen, die Anhänger verstehen), Provokation und Zurückrudern („So war das nicht gemeint“), Opferrolle („Das wird man ja wohl noch sagen dürfen“), Emotionalisierung durch Angst und Empörung, Verschiebung der Grenzen des Sagbaren." }],
+    merke: ["Frage bei jedem Schlüsselwort: Welches Bild ruft es auf, was blendet es aus, wem nützt es?",
+            "Framing ist unvermeidlich, kritisch wird es, wenn es Fakten verzerrt oder Menschen abwertet.",
+            "Strategien erkennst du an Mustern über die ganze Rede hinweg, nicht an einem einzelnen Satz."] },
+  links: [["Politisches Framing", "https://www.bpb.de/lernen/digitale-bildung/werkstatt/583345/politisches-framing/", "bpb Werkstatt"],
+          ["Semantische Kämpfe", BPB + "545294/semantische-kaempfe/", "bpb"]],
+  train: { name: "Runde 4: Frames und Strategien", items: [
+    ["„Steuerlast“ statt „Steuerbeitrag“", ["Steuern erscheinen als Bürde, von der man befreit werden muss", "Steuern erscheinen als Beitrag zur Gemeinschaft", "neutrale Fachsprache", "Ironie"], 0, "Der Last-Frame macht Steuersenkungen zur Befreiung. „Beitrag“ würde Steuern als Teilhabe an der Gemeinschaft rahmen."],
+    ["„Klimakrise“ statt „Klimawandel“", ["verharmlost das Thema", "betont Dringlichkeit und Handlungsbedarf", "ist ein Fachbegriff ohne Wertung", "ist ein Stigmawort"], 1, "„Wandel“ klingt natürlich und langsam, „Krise“ fordert sofortiges Handeln."],
+    ["„Flüchtlingswelle“", ["Naturkatastrophen-Metapher: Menschen als Bedrohung, gegen die man sich schützen muss", "neutrale Zahl", "Fahnenwort", "Euphemismus"], 0, "Wassermetaphern (Welle, Flut, Strom) entmenschlichen und legen Abwehr nahe."],
+    ["„Sozialschmarotzer“", ["Fahnenwort", "Stigmawort", "Euphemismus", "Fachbegriff"], 1, "Stigmawort: Menschen werden mit Parasiten gleichgesetzt und abgewertet."],
+    ["„Freiheit“ im Wahlprogramm einer Partei", ["Stigmawort", "Fahnenwort", "Euphemismus", "Dysphemismus"], 1, "Fahnenwort: ein positiv besetzter Begriff, unter dem sich die eigene Gruppe versammelt. Was genau gemeint ist, bleibt oft offen."],
+    ["„Atomkraft“ bei den Gegnern, „Kernenergie“ bei den Befürwortern", ["Bedeutungskonkurrenz", "Bezeichnungskonkurrenz", "Narrativ", "Ellipse"], 1, "Bezeichnungskonkurrenz: Derselbe Gegenstand bekommt unterschiedliche Namen, die unterschiedliche Bewertungen transportieren."],
+    ["„Die da oben in Berlin haben euch längst vergessen.“", ["Wir-gegen-die-Strategie (Volk gegen Elite)", "Verständigungsangebot", "Faktenargument", "Euphemismus"], 0, "Populistische Grundfigur: Ein „wahres Volk“ wird einer abgehobenen Elite gegenübergestellt."],
+    ["„Das wird man ja wohl noch sagen dürfen!“", ["Opferrolle und Tabubruch-Rhetorik", "Autoritätsargument", "Selbstkritik", "Ironiesignal"], 0, "Der Sprecher stellt sich als Opfer einer angeblichen Meinungszensur dar und rechtfertigt so eine Grenzüberschreitung."],
+    ["Ein Politiker provoziert mit einem NS-nahen Wort und sagt am nächsten Tag, er sei falsch verstanden worden.", ["Provokation und Zurückrudern", "Entschuldigung aus Einsicht", "Faktencheck", "Narrativ"], 0, "Kalkulierte Provokation: Die Aufmerksamkeit ist gewonnen, die Anhänger haben die Botschaft verstanden, die Distanzierung liefert eine Ausrede."],
+    ["„Rettungsschirm“ für Banken", ["positive Metapher, die Hilfe als Schutz rahmt", "Stigmawort", "Hyperbel", "Antithese"], 0, "Die Metapher rahmt Milliardenhilfen als Schutz vor Unwetter, die Frage nach den Kosten tritt in den Hintergrund."]] },
+  gn: "Classtime: Fachbegriffe zu Framing und Begriffsbesetzung · dazu deine Frame-Analyse einer aktuellen Schlagzeile oder eines Posts (bring sie am 22.02. mit)." },
+
+/* ===================== LERNJOB 5 ===================== */
+l5: { code: "L5", title: "Die Höcke-Rede analysieren", short: "Höcke-Rede analysieren", way: "g", region: "Rednerpult", date: "Mi 24.02.",
+  goal: "Du analysierst eine politische Rede selbstständig und in Abiturqualität. Das ist der große Gelingensnachweis dieses Teils.",
+  ik: ["Ich kann die Redesituation und den Gedankengang einer Rede präzise darstellen.",
+       "Ich kann Argumentation und sprachliche Strategien funktional analysieren und mit Zitaten und Zeilen belegen.",
+       "Ich kann eine Analyse in Abiturqualität in 90 Minuten schreiben."],
+  gn: "Abgabe deiner Analyse in FelloFish · in Classtime: Selbsteinschätzung und drei Thesen zum Inhalt der Rede für das Plenum am 01.03." },
+
+/* ===================== LERNJOB 6 ===================== */
+l6: { code: "L6", title: "Medienwelten: Politik im Netz", short: "Politik im Netz", way: "l", region: "Netzstadt", date: "Mi 03.03.",
+  goal: "Du vergleichst den mündlichen und schriftlichen Sprachgebrauch politischer Kommunikation in verschiedenen Medien, ordnest ihn in die Mediengeschichte ein und beurteilst ihn.",
+  ik: ["Ich kann die großen Medienrevolutionen nennen und erklären, wie sie politische Öffentlichkeit verändert haben.",
+       "Ich kann politische Kommunikation auf verschiedenen Plattformen vergleichen (Nähe und Distanz, Text und Bild, Länge, Adressaten).",
+       "Ich kann Desinformation erkennen und beurteilen, ob soziale Netzwerke die demokratische Öffentlichkeit stärken oder schwächen."],
+  start: ["Wo hast du in der letzten Woche etwas über Politik erfahren?",
+          "Welche Partei hat den besten TikTok-Kanal, und warum?",
+          "Ist das Internet eine größere Veränderung als der Buchdruck?"],
+  stages: {
+    basis: { t: "Medienrevolutionen und Mediennutzung heute", min: 45,
+      mat: [["MrWissen2go Geschichte: Von Buchdruck bis TikTok. Die Geschichte der Medien", "https://www.zdf.de/video/explainer/funk-collection-funk-12024-766/funk-von-buchdruck-bis-tiktok-die-geschichte-der-medien-100", "Video"],
+            ["JIM-Studie 2025 (mpfs)", "https://mpfs.de/studie/jim-studie-2025/", "Studie"],
+            ["Reader „Sprache in der Politik“, letztes Kapitel und M „Veränderung politischer Kommunikation durch die Digitalisierung“", null, "EduMaps"]],
+      tasks: ["Erstelle einen Zeitstrahl der Medienrevolutionen (Schrift, Buchdruck, Rundfunk, Digitalisierung) und notiere zu jeder, wie sich politische Öffentlichkeit verändert hat.",
+              "Arbeite aus dem Video heraus, welche Vorwürfe gegen neue Medien sich durch die Geschichte wiederholen.",
+              "Werte zwei Grafiken der JIM-Studie aus: Wo informieren sich Jugendliche, und wie vertrauen sie den Quellen?",
+              "Erkläre am Beispiel eines Partei-Posts die Begriffe konzeptionelle Mündlichkeit und Schriftlichkeit (Nähe und Distanz aus Teil 1)."] },
+    standard: { t: "Eine Partei, drei Plattformen", min: 45,
+      mat: [["Aufgabenstellung Wahlwerbung und Präsentation „Sprache im Wahlkampf“", null, "EduMaps"]],
+      tasks: ["Wähle eine Partei und sammle je ein Beispiel von TikTok, Instagram und aus einer Bundestagsrede zum selben Thema.",
+              "Vergleiche die drei Beispiele: Adressaten, Länge, Verhältnis von Bild und Text, Nähe und Distanz, Strategien aus L4.",
+              "Beurteile, welche Plattform sich für verständigungsorientierte und welche eher für strategische Kommunikation eignet."] },
+    experte: { t: "Desinformation und Gegenöffentlichkeit", min: 45,
+      mat: [["Fake News, Misinformation, Desinformation (bpb, Informationen zur politischen Bildung 355)", "https://www.bpb.de/shop/zeitschriften/izpb/medienkompetenz-355/539986/fake-newsmisinformation-desinformation/", "11 Min."],
+            ["Ist diese Meldung ein Fake? PLURV-Methode (bpb)", "https://www.bpb.de/themen/medien-journalismus/desinformation/519735/ist-diese-meldung-ein-fake/", "Infografik"],
+            ["Christoph Koch: Alle Freunde auf einen Klick und M „Fake News – Real News?!“", null, "EduMaps"]],
+      tasks: ["Erkläre den Unterschied zwischen Misinformation und Desinformation und wende die PLURV-Methode auf ein Beispiel an.",
+              "Erläutere die Begriffe Filterblase und Echokammer.",
+              "Erörtere, ob soziale Netzwerke eine demokratische Gegenöffentlichkeit schaffen oder die Öffentlichkeit zersplittern. Das bereitet das Plenum am 08.03. vor."] } },
+  ex: { intro: "Jede neue Medientechnik hat verändert, wer öffentlich sprechen kann und wie. Politische Kommunikation passt sich der Logik des jeweiligen Mediums an.",
+    cards: [
+      { h: "1 · Medienrevolutionen", b: "Schrift (Wissen wird speicherbar), Buchdruck um 1450 (Flugschriften der Reformation, später Zeitungen und bürgerliche Öffentlichkeit), elektronische Medien (Radio und Fernsehen: eine Stimme erreicht Millionen gleichzeitig), digitale Medien (jeder kann senden, Algorithmen sortieren)." },
+      { h: "2 · Nähe und Distanz", b: "Medial: gesprochen oder geschrieben. Konzeptionell: Sprache der Nähe (spontan, persönlich, umgangssprachlich) oder der Distanz (geplant, sachlich, komplex). Ein Partei-Post mit „krass“ und Emoji ist medial schriftlich, aber konzeptionell mündlich." },
+      { h: "3 · Plattformlogik", b: "TikTok: Hook in den ersten Sekunden, direkte Anrede, Musik, Personalisierung. Instagram: Bild und Slogan, Kacheln, Hashtags. Bundestag: feste Formen, Anrede des Präsidiums, Zwischenrufe, Adressat ist auch das Fernsehpublikum. Algorithmen belohnen Empörung, weil sie Reaktionen erzeugt." },
+      { h: "4 · Desinformation", b: "Misinformation ist versehentlich falsch, Desinformation absichtlich. PLURV nennt typische Muster: Pseudo-Experten, Logikfehler, unerfüllbare Erwartungen, Rosinenpickerei, Verschwörungsmythen. Filterblase: Der Algorithmus zeigt dir, was zu dir passt. Echokammer: Du umgibst dich mit Gleichgesinnten." }],
+    merke: ["Frage bei jedem Text: In welchem Medium erscheint er, und wie prägt das Medium die Sprache?",
+            "Die Kritik an neuen Medien wiederholt sich seit dem Buchdruck, das ist ein Argument für Gelassenheit, aber kein Beweis, dass alles harmlos ist.",
+            "Desinformation erkennst du an der Quelle, an den Belegen und an der Absicht."] },
+  links: [["Von Buchdruck bis TikTok", "https://www.zdf.de/video/explainer/funk-collection-funk-12024-766/funk-von-buchdruck-bis-tiktok-die-geschichte-der-medien-100", "MrWissen2go Geschichte"],
+          ["JIM-Studie 2025", "https://mpfs.de/studie/jim-studie-2025/", "mpfs"]],
+  train: { name: "Runde 5: Welche Plattform, welche Sprache?", items: [
+    ["Kurze Sätze, direkte Anrede mit „du“, Musik, die wichtigste Aussage in den ersten zwei Sekunden.", ["Bundestagsrede", "TikTok-Video", "Wahlprogramm", "Pressemitteilung"], 1, "Typisch für TikTok: Der Hook muss sofort greifen, sonst wird weitergewischt."],
+    ["„Herr Präsident! Meine sehr geehrten Damen und Herren!“, dazwischen ein Zwischenruf aus der Opposition.", ["Talkshow", "Bundestagsrede", "Instagram-Story", "Leserbrief"], 1, "Feste Anredeformel und Zwischenrufe sind typisch für die Plenardebatte."],
+    ["Ein Foto der Spitzenkandidatin, ein Slogan in drei Wörtern, Logo und Hashtags.", ["Instagram-Post", "Regierungserklärung", "Zeitungskommentar", "Podcast"], 0, "Bild und Kurzbotschaft dominieren, der Text ist Beiwerk."],
+    ["Ein Partei-Kanal schreibt: „krass, was die Regierung heute wieder verbockt hat 🙄“", ["medial mündlich, konzeptionell schriftlich", "medial schriftlich, konzeptionell mündlich", "medial und konzeptionell schriftlich", "medial und konzeptionell mündlich"], 1, "Geschrieben, aber in der Sprache der Nähe: umgangssprachlich, spontan wirkend, mit Emoji."],
+    ["Eine Nachrichtensprecherin liest einen sorgfältig formulierten Text vor.", ["medial mündlich, konzeptionell schriftlich", "medial schriftlich, konzeptionell mündlich", "medial und konzeptionell mündlich", "medial und konzeptionell schriftlich"], 0, "Gesprochen, aber in der Sprache der Distanz: geplant, sachlich, komplex."],
+    ["Nach Pross und Faßler: TikTok ist ein …", ["primäres Medium", "sekundäres Medium", "tertiäres Medium", "quartäres Medium"], 3, "Quartär: digital und interaktiv, jeder Empfänger kann selbst senden."],
+    ["Der Volksempfänger ist ein …", ["primäres Medium", "sekundäres Medium", "tertiäres Medium", "quartäres Medium"], 2, "Tertiär: Technik auf beiden Seiten, beim Sender und beim Empfänger."],
+    ["Du siehst auf deiner Startseite fast nur Beiträge, die zu deinen bisherigen Likes passen.", ["Echokammer", "Filterblase", "Gegenöffentlichkeit", "Desinformation"], 1, "Filterblase: Der Algorithmus sortiert vor. In eine Echokammer begibst du dich dagegen selbst."],
+    ["Ein Beitrag zitiert einen „Arzt“, der keine Fachrichtung hat, und behauptet, alle anderen Studien seien gekauft.", ["seriöse Quelle", "Pseudo-Experte und Verschwörungsmythos (PLURV)", "Satire", "Faktencheck"], 1, "Zwei PLURV-Muster: Pseudo-Experte und Verschwörungsmythos."],
+    ["Welche Reihenfolge der Medienrevolutionen stimmt?", ["Buchdruck, Schrift, Rundfunk, Internet", "Schrift, Buchdruck, Rundfunk, Internet", "Schrift, Rundfunk, Buchdruck, Internet", "Buchdruck, Rundfunk, Schrift, Internet"], 1, "Schrift, Buchdruck (um 1450), Rundfunk (20. Jh.), Internet (ab den 1990ern für alle)."]] },
+  gn: "Classtime: Medienrevolutionen, Nähe und Distanz, Desinformation · dazu dein kurzer Plattformvergleich." },
+
+/* ===================== PLENEN ===================== */
+p1: { code: "P1", title: "Wo beginnt Manipulation?", way: "p", date: "Mo 08.02.", region: "Agora",
+  q: "Strategische Kommunikation gehört zur Demokratie. Aber wo beginnt Manipulation?",
+  prep: ["L1 und L2 erledigt", "deine Tabelle Verständigung und Strategie", "Werkzeugkasten Rhetorik"],
+  flow: ["Positionslinie: Wie manipulativ ist Politik? Stell dich auf und begründe.", "Diskussion an Beispielen aus L1", "Gemeinsam üben: Redeanalyse an Robert Habecks Videobotschaft zu Israel und Antisemitismus (01.11.2023). Einleitung und ein Analyseschritt gemeinsam, der Rest in Paaren."] },
+p2: { code: "P2", title: "Winzige Arsendosen", way: "p", date: "Mo 15.02.", region: "Agora",
+  q: "Klemperer verglich Wörter mit winzigen Arsendosen. Wirken Wörter von damals heute noch?",
+  prep: ["L3 erledigt", "deine drei NS-Vokabeln mit Erklärung"],
+  flow: ["Gesprächsregeln für den Umgang mit NS-Texten und mit der Höcke-Rede", "Gemeinsam üben: Goebbels' Sportpalastrede vom 18.02.1943 (Auszug) in Gruppen analysieren. Jede Gruppe übernimmt einen Aspekt: Redesituation, Argumentation, Rhetorik, Feindbilder.", "Analyse-Konferenz und Fishbowl: Wo begegnen uns solche Muster heute?"] },
+p3: { code: "P3", title: "Framing erkennen", way: "p", date: "Mo 22.02.", region: "Agora",
+  q: "Wer bestimmt, worüber wir reden, und wie?",
+  prep: ["L4 erledigt", "deine Frame-Analyse einer aktuellen Schlagzeile oder eines Posts"],
+  flow: ["Frame-Galerie mit euren Beispielen", "Diskussion: Ist Framing immer Manipulation?", "Gemeinsam üben: Strategien in einem Redeausschnitt nachweisen, als Vorbereitung auf die Höcke-Analyse"] },
+p4: { code: "P4", title: "Denkmal der Schande?", way: "p", date: "Mo 01.03.", region: "Agora",
+  q: "Was will Höcke mit seiner Forderung nach einer erinnerungspolitischen Wende? Wie soll eine Demokratie auf kalkulierte Provokation reagieren?",
+  prep: ["Analyse abgegeben", "deine drei Thesen aus Classtime"],
+  flow: ["Strukturierte Kontroverse mit euren Thesen", "Kontrast: Erinnerungskultur bei Habeck und Höcke", "Grundsatz: Wir analysieren Sprache und Strategie. Wo Würde und Grundwerte verletzt werden, endet die Kontroverse."] },
+p5: { code: "P5", title: "Zerstört das Netz die Öffentlichkeit?", short: "Netz und Öffentlichkeit", way: "p", date: "Mo 08.03.", region: "Agora",
+  q: "Zerstört das Netz die demokratische Öffentlichkeit, und sollen Parteien und Medien mit Rechtspopulisten diskutieren?",
+  prep: ["L6 erledigt", "deine Erörterung aus der Expertenstufe von L6"],
+  flow: ["Einstieg: Umfrage Vertrauen in die Medien", "Positionen der Medienkritik: Kathrin Passig, Wolfgang Frühwald und Gerhard Lauer im Vergleich, mit Brücke zur Sprachverfallsdebatte aus Teil 1", "Pro-und-Contra-Debatte", "Feedback zu euren Höcke-Analysen in Gruppen: typische Stärken und Fehler", "Bilanz und Übergang zum Abi-Training"] },
+
+/* ===================== KÜR ===================== */
+k1: { code: "K1", title: "Eigene Rede", way: "k", stars: 2, desc: "Schreib eine dreiminütige Rede zu einem Schulthema, z. B. Handyverbot oder Abschlussfahrt, und halte sie im Kurs oder nimm sie auf. Setze Ethos, Logos und Pathos bewusst ein und markiere in deinem Manuskript, wo du welches Mittel nutzt." },
+k2: { code: "K2", title: "Erklärvideo", way: "k", stars: 2, desc: "Erkläre in höchstens drei Minuten einen Fachbegriff für den Kurs, z. B. Framing, Euphemismus, Fahnenwort oder Mehrfachadressierung. Die besten Videos kommen in die Abi-Sammlung." },
+k3: { code: "K3", title: "Political Correctness", way: "k", stars: 2, desc: "Antidiskriminierung oder Zensur? Lies zwei gegensätzliche Texte zur politischen Korrektheit (z. B. Iris Forster auf bpb.de) und verfasse eine begründete Stellungnahme von einer Seite." },
+k4: { code: "K4", title: "Klassiker analysieren", short: "Klassiker", way: "k", stars: 2, desc: "Analysiere eine berühmte Rede deiner Wahl, z. B. Richard von Weizsäcker zum 8. Mai 1985 oder Olaf Scholz zur „Zeitenwende“ 2022. Das ist eine zusätzliche Übung im Prüfungsformat, du bekommst ein Feedback in FelloFish." },
+k5: { code: "K5", title: "Medienmacher", way: "k", stars: 2, desc: "Stelle ein digitales Journalismusprojekt vor, z. B. Krautreporter, MrWissen2go oder ein Projekt deiner Wahl. Beurteile seine Zukunftsaussichten und ob es für dich als Informationsquelle taugt." }
+},
+links: [
+  ["l1", "l4", "Strategisches Sprechen aus L1 ist die Grundlage: Framing ist eine besonders wirksame Form davon."],
+  ["l2", "l5", "Dein Werkzeugkasten Rhetorik ist das wichtigste Handwerkszeug für die Höcke-Analyse."],
+  ["l3", "l5", "Die NS-Sprache hilft dir, Anspielungen und historische Bezüge in der Höcke-Rede zu erkennen."],
+  ["l4", "l5", "Die Strategien aus L4 sollst du in der Höcke-Rede wiedererkennen und benennen."],
+  ["l1", "l6", "Der Medienbegriff aus L1 wird in L6 zur Mediengeschichte ausgebaut."],
+  ["l3", "l6", "Der Volksempfänger war eine Medienrevolution. In L6 vergleichst du ihn mit den sozialen Netzwerken."]
+]
+};
+
+const J = DATA.jobs, LINKS = DATA.links;
+const STEPS_L = [["start","Startcheck"],["basis","Basis"],["standard","Standard"],["experte","Experte"],["training","Training"],["gn","Gelingensnachweis"]];
+const STEPS_G = [["start","Vorbereitung"],["basis","Schreiben"],["standard","Checkliste"],["gn","Abgabe"]];
+const STEPHELP = {start:"Abschnitt 1",basis:"Stufe 3a",standard:"Stufe 3b",experte:"Stufe 3c",training:"Abschnitt 4",gn:"Classtime"};
+const STEPHELP_G = {start:"25 Min.",basis:"90 Min.",standard:"20 Min.",gn:"FelloFish + Classtime"};
+const POS = {l1:[190,590],l2:[355,655],p1:[470,545],l3:[290,395],p2:[430,290],l4:[620,400],p3:[760,300],l5:[905,150],p4:[1030,255],l6:[1000,460],p5:[1110,565],
+             k1:[560,672],k2:[665,630],k3:[770,675],k4:[870,630],k5:[965,680]};
+const ORDER = ["l1","l2","p1","l3","p2","l4","p3","l5","p4","l6","p5"];
+const WAY = {l:"Lernjob",g:"Großer Gelingensnachweis",p:"Plenum auf der Agora",k:"Kür"};
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const KEY = "deutsch13-sprache-politik";
+let P = {}; try { P = JSON.parse(localStorage.getItem(KEY) || "{}") } catch (e) { P = {} }
+if (!P || typeof P !== "object") P = {};
+P.jobs = (P.jobs && typeof P.jobs === "object") ? P.jobs : {};
+Object.keys(P.jobs).forEach(k => { const j = P.jobs[k]; if (!j || typeof j !== "object") { P.jobs[k] = { steps: {}, ik: {} }; return } j.steps = j.steps || {}; j.ik = j.ik || {} });
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(P)) } catch (e) {} };
+const pj = k => (P.jobs[k] = P.jobs[k] || { steps: {}, ik: {} });
+const stepsOf = k => J[k].way === "g" ? STEPS_G : J[k].way === "l" ? STEPS_L : [["gn", "erledigt"]];
+
+/* ---------- Fortschritt sichern: kurzer Code ---------- */
+const ORD = ["l1","l2","l3","l4","l5","l6","p1","p2","p3","p4","p5","k1","k2","k3","k4","k5"];
+const ABC = "23456789ABCDEFGHJKLMNPQRSTUVWXYZ";
+const chk = bits => { let h = 7; for (let i = 0; i < bits.length; i++) h = (h * 31 + (bits[i] === "1" ? 17 : 3)) % 1021; return h };
+const toBits = (n, w) => (n >>> 0).toString(2).padStart(w, "0").slice(-w);
+const ALLS = ["start","basis","standard","experte","training","gn"];
+function makeCode() {
+  let mask = "", body = "";
+  ORD.forEach(k => {
+    const j = P.jobs[k] || { steps: {}, ik: {} };
+    const st = ALLS.map(s => j.steps && j.steps[s] ? "1" : "0").join("");
+    const ik = [0,1,2].map(i => toBits(typeof (j.ik || {})[i] === "number" ? j.ik[i] + 1 : 0, 2)).join("");
+    const tr = toBits(typeof j.tr === "number" ? Math.min(10, j.tr) + 1 : 0, 4);
+    const rec = st + ik + tr; const used = /1/.test(rec); mask += used ? "1" : "0"; if (used) body += rec;
+  });
+  let bits = "0010" + mask + body; bits += toBits(chk(bits), 10);
+  while (bits.length % 5) bits += "0";
+  let c = ""; for (let i = 0; i < bits.length; i += 5) c += ABC[parseInt(bits.slice(i, i + 5), 2)];
+  return c.match(/.{1,4}/g).join("-");
+}
+function readCode(code) {
+  const c = String(code).toUpperCase().replace(/[^23456789A-Z]/g, ""); if (c.length < 6) return null;
+  let bits = ""; for (const ch of c) { const v = ABC.indexOf(ch); if (v < 0) return null; bits += toBits(v, 5) }
+  if (bits.slice(0, 4) !== "0010") return null;
+  const n0 = ORD.length, mask = bits.slice(4, 4 + n0), n = (mask.match(/1/g) || []).length, R = 16, end = 4 + n0 + n * R;
+  if (bits.length < end + 10 || parseInt(bits.slice(end, end + 10), 2) !== chk(bits.slice(0, end))) return null;
+  const Q = { jobs: {} }; let pos = 4 + n0;
+  ORD.forEach((k, i) => {
+    if (mask[i] !== "1") return; const r = bits.slice(pos, pos + R); pos += R;
+    const j = { steps: {}, ik: {} };
+    ALLS.forEach((s, m) => { if (r[m] === "1") j.steps[s] = true });
+    [0,1,2].forEach(m => { const v = parseInt(r.slice(6 + 2 * m, 8 + 2 * m), 2); if (v) j.ik[m] = v - 1 });
+    const t = parseInt(r.slice(12, 16), 2); if (t) j.tr = t - 1;
+    Q.jobs[k] = j;
+  });
+  return Q;
+}
+const frac = k => { const s = (P.jobs[k] || {}).steps || {}, st = stepsOf(k); return st.filter(x => s[x[0]]).length / st.length };
+const starsOf = k => { const j = J[k], s = (P.jobs[k] || {}).steps || {};
+  if (j.way === "k") return s.gn ? j.stars : 0; if (j.way === "p") return 0;
+  if (j.way === "g") return (s.basis ? 1 : 0) + (s.standard ? 1 : 0) + (s.gn ? 3 : 0);
+  return ["basis","standard","experte","gn"].filter(x => s[x]).length };
+const maxStars = Object.keys(J).reduce((a, k) => a + (J[k].way === "k" ? J[k].stars : J[k].way === "g" ? 5 : J[k].way === "l" ? 4 : 0), 0);
+const app = document.getElementById("app");
+let activeLink = -1;
+
+/* ---------- Karte ---------- */
+function mapView() {
+  app.className = "";
+  const total = Object.keys(J).reduce((a, k) => a + starsOf(k), 0);
+  const done = Object.keys(J).filter(k => (J[k].way === "l" || J[k].way === "g") && P.jobs[k] && P.jobs[k].steps.gn).length;
+  const next = ORDER.find(k => !(P.jobs[k] && P.jobs[k].steps.gn));
+  app.innerHTML = `
+  <header class="band top"><div class="in"><div><a class="up" href="../jg13.html">← Jahrgang 13</a><h1>Republik <span>der Worte</span></h1><p>Sprache in der Politik · LK Deutsch Jg. 13 · 27.01. bis 08.03. · Tippe auf eine Station.</p></div>
+  ${next ? `<a class="btn" style="border-color:#fff;color:#fff" href="#${next}">Weiter: ${J[next].code} ${esc(J[next].title)}</a>` : ""}</div></header>
+  <div class="wrap"><div class="mapgrid">
+    <div class="mapbox">${svgMap()}</div>
+    <aside class="panel">
+      <div class="box"><h2>Mein Stand</h2><div class="big">${total} ★ <small class="muted" style="font-size:16px;font-weight:400">von ${maxStars}</small></div><p class="muted">${done} von 6 Lernjobs mit Gelingensnachweis abgeschlossen. Kür-Sterne zählen extra.</p></div>
+      <div class="box"><h2>So läuft es</h2><p class="muted" style="margin:0">Mittwochs arbeitest du 135 Minuten an deinem Lernjob, montags treffen wir uns 90 Minuten auf der Agora zum Plenum. Hausaufgaben gibt es nicht: Was du mittwochs nicht schaffst, schaffst du im nächsten Lernjob-Block oder über die Kür.</p></div>
+      <div class="box" id="bak"><h2>Fortschritt sichern</h2><p class="muted" style="margin-top:0">Dein Stand ist nur auf diesem Gerät gespeichert. Erstelle einen Code und trag ihn ins Lernlogbuch ein. Damit holst du deinen Stand auf jedes Gerät zurück.</p>
+        <div style="display:flex;flex-wrap:wrap;gap:8px"><button class="btn" id="bk-make">Code erstellen</button><button class="btn" id="bk-in">Code eingeben</button></div><div id="bk-out"></div></div>
+      <div class="box" id="info"><h2>Zusammenhänge</h2><p class="muted">Tippe auf eine Nummer auf der Karte.</p></div>
+      <div class="box legend"><h2 style="color:var(--ink)">Legende</h2>
+        <span><i></i>Weg: so geht es Woche für Woche weiter</span><span><i class="l"></i>Zusammenhang zwischen zwei Stationen</span>
+        <span><b class="dot l"></b>Lernjob · <b class="dot p"></b>Plenum · <b class="dot g"></b>Gipfel · <b class="dot k"></b>Kür</span>
+        <span>Ring um die Station: dein Fortschritt</span></div>
+      <div class="box"><h2>Material</h2><div class="rel"><a href="Lernlogbuch_Sprache_in_der_Politik.pdf">Mein Lernlogbuch (PDF)</a><a href="rhetorik-coach.html">Rhetorik-Coach (KI)</a></div><p class="muted" style="margin:8px 0 0">Texte aus dem Reader, Klemperer und die Höcke-Rede findest du auf EduMaps.</p></div>
+    </aside>
+  </div>
+  <div class="list box">${Object.entries(J).map(([k, j]) => `<a href="#${k}"><span class="tag ${j.way}">${j.code}</span><span><b>${esc(j.title)}</b><br><span class="muted">${WAY[j.way]}${j.date ? " · " + j.date : ""}${j.way === "k" ? "" : ` · ${Math.round(frac(k) * 100)} %`}</span></span></a>`).join("")}</div>
+  </div>`;
+  const bo = document.getElementById("bk-out");
+  document.getElementById("bk-make").onclick = () => {
+    const c = makeCode();
+    bo.innerHTML = `<p style="margin:12px 0 4px">Dein Code (Stand ${new Date().toLocaleDateString("de-DE")}):</p><div class="bkcode">${c}</div><button class="btn" id="bk-copy" style="margin-top:8px">Kopieren</button>`;
+    document.getElementById("bk-copy").onclick = e => { try { navigator.clipboard.writeText(c).then(() => e.target.textContent = "Kopiert ✓") } catch (x) {} };
+  };
+  document.getElementById("bk-in").onclick = () => {
+    bo.innerHTML = `<label style="display:block;margin:12px 0 4px" for="bk-txt">Code eingeben:</label><input id="bk-txt" class="bkin" autocomplete="off" autocapitalize="characters" spellcheck="false"><div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:8px"><button class="btn" id="bk-go">Wiederherstellen</button></div><p id="bk-msg" class="muted" style="margin:6px 0 0"></p>`;
+    let pending = null;
+    document.getElementById("bk-go").onclick = e => {
+      const msg = document.getElementById("bk-msg");
+      if (pending) { P = pending; save(); render(); return }
+      const Q = readCode(document.getElementById("bk-txt").value);
+      if (!Q) { msg.textContent = "Der Code stimmt nicht. Prüf jedes Zeichen noch einmal (Bindestriche sind egal)."; msg.style.color = "var(--bad)"; return }
+      const n = Object.keys(Q.jobs).length; pending = Q; msg.style.color = "var(--ink)";
+      msg.textContent = `Code erkannt: ${n} Station${n === 1 ? "" : "en"} mit Fortschritt. Achtung: Dein Stand auf diesem Gerät wird ersetzt.`;
+      e.target.textContent = "Ja, ersetzen";
+    };
+  };
+  app.querySelectorAll(".node").forEach(n => { const go = () => location.hash = n.dataset.k; n.onclick = go; n.onkeydown = e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); go() } } });
+  app.querySelectorAll(".badge").forEach(b => b.onclick = () => showLink(+b.dataset.i));
+  if (activeLink >= 0) showLink(activeLink);
+}
+function showLink(i) {
+  activeLink = i; const [a, b, t] = LINKS[i];
+  app.querySelectorAll(".link").forEach((l, n) => l.classList.toggle("on", n === i));
+  document.getElementById("info").innerHTML = `<h2>${J[a].code} → ${J[b].code}</h2><p style="margin:0 0 10px">${esc(t)}</p><div class="rel"><a href="#${a}">${J[a].code} ${esc(J[a].title)}</a><a href="#${b}">${J[b].code} ${esc(J[b].title)}</a></div>`;
+}
+function curve(a, b, bend) {
+  const [x1, y1] = POS[a] || a, [x2, y2] = POS[b] || b, mx = (x1 + x2) / 2, my = (y1 + y2) / 2, dx = x2 - x1, dy = y2 - y1, L = Math.hypot(dx, dy) || 1;
+  const cx = mx - dy / L * bend, cy = my + dx / L * bend;
+  return { d: `M${x1},${y1} Q${cx},${cy} ${x2},${y2}`, mx: (x1 + 2 * cx + x2) / 4, my: (y1 + 2 * cy + y2) / 4 };
+}
+const BEND = [-70, 150, -60, -80, 120, 130];
+function svgMap() {
+  const trail = [[[70,720],"l1"], ...ORDER.slice(0, -1).map((k, i) => [k, ORDER[i + 1]]), ["p5",[1150,690]]];
+  const node = k => {
+    const j = J[k], [x, y] = POS[k], f = frac(k), small = j.way === "p" || j.way === "k", R = small ? 30 : j.way === "g" ? 44 : 38, RR = R + 9, C = 2 * Math.PI * RR;
+    const t0 = j.short || j.title, lab = t0.length > 30 ? t0.slice(0, 29) + "…" : t0, fs = small ? 15 : 17, w = lab.length * fs * .53 + 20, fin = P.jobs[k] && P.jobs[k].steps.gn;
+    const ly = j.way === "g" ? y - R - 46 : y + RR + 6;
+    return `<g class="node ${j.way}" data-k="${k}" tabindex="0" role="link" aria-label="${j.code} ${esc(j.title)}">
+      <circle class="ringbg" cx="${x}" cy="${y}" r="${RR}"/>${f > 0 ? `<circle class="ring" cx="${x}" cy="${y}" r="${RR}" stroke-dasharray="${(f * C).toFixed(1)} ${C.toFixed(1)}"/>` : ""}
+      <circle class="disc" cx="${x}" cy="${y}" r="${R}"/>
+      <text class="code" x="${x}" y="${y + (small ? 7 : 8)}" text-anchor="middle" style="font-size:${small ? 19 : 24}px">${fin ? "✓" : j.code}</text>
+      <rect class="lblbg" x="${x - w / 2}" y="${ly}" width="${w}" height="${fs + 11}" rx="${(fs + 11) / 2}"/><text class="lbl" x="${x}" y="${ly + fs + 3}" text-anchor="middle" style="font-size:${fs}px">${esc(lab)}</text></g>`;
+  };
+  const col = (x, y, h) => `<g class="pillar"><rect x="${x - 6}" y="${y - h}" width="12" height="${h}"/><rect x="${x - 10}" y="${y - h - 6}" width="20" height="6"/><rect x="${x - 10}" y="${y}" width="20" height="5"/></g>`;
+  return `<svg class="map" viewBox="0 0 1200 780" role="img" aria-label="Karte Republik der Worte">
+    <rect class="paper2" width="1200" height="780" rx="16"/>
+    <path class="land" d="M30,110 C160,40 420,40 560,70 C720,30 980,40 1170,90 L1180,600 C1110,600 1060,640 1030,700 L1010,770 L40,770 Z"/>
+    <ellipse class="wat" cx="760" cy="690" rx="260" ry="88"/>
+    <path class="contour" d="M760,250 C820,150 960,90 1080,130"/><path class="contour" d="M800,270 C860,190 960,150 1060,175"/>
+    <ellipse cx="270" cy="620" rx="210" ry="120" class="zone z1"/><ellipse cx="330" cy="350" rx="150" ry="120" class="zone z2"/>
+    <ellipse cx="620" cy="420" rx="160" ry="120" class="zone z3"/><ellipse cx="1030" cy="480" rx="140" ry="120" class="zone z4"/>
+    ${col(110,560,46)}${col(140,560,46)}${col(400,560,40)}${col(540,610,40)}${col(1060,640,34)}
+    <g class="archiv"><rect x="185" y="300" width="70" height="44"/><path d="M178,300 L220,270 L262,300 Z"/></g>
+    <g class="city">${[[1068,400,45],[1093,380,65],[1118,395,50],[1143,385,60]].map(([x,y,h]) => `<rect x="${x}" y="${y}" width="22" height="${h}"/>`).join("")}</g>
+    <text class="region" x="110" y="745">Forum</text><text class="region" x="185" y="250">Archiv</text>
+    <text class="region" x="600" y="220" text-anchor="middle">Werkstatt der Worte</text><text class="region" x="1118" y="368" text-anchor="middle">Netzstadt</text>
+    <text class="region" x="760" y="770" text-anchor="middle">Inseln der Kür</text><text class="region small" x="470" y="492" text-anchor="middle">Agora</text>
+    ${trail.map(([a, b]) => `<path class="trail" d="${curve(a, b, 14).d}"/>`).join("")}
+    <g transform="translate(70,720)"><circle r="16" fill="var(--teal)"/><text y="6" text-anchor="middle" style="fill:#fff;font-weight:700;font-size:16px">27.1.</text></g>
+    <g class="summit"><path d="M800,240 L905,92 L1010,240 Z" fill="#9aa6b6" opacity=".55"/></g>
+    <g transform="translate(1150,690)"><path d="M-22,14 L0,-22 L22,14 Z" fill="var(--bad)"/><text x="32" y="42" text-anchor="end" style="font-weight:700;font-size:15px;fill:var(--ink)">Abi-Training ab 10.03.</text></g>
+    ${LINKS.map(([a, b], i) => `<path class="link${i === activeLink ? " on" : ""}" d="${curve(a, b, BEND[i]).d}"/>`).join("")}
+    ${Object.keys(POS).map(node).join("")}
+    ${LINKS.map(([a, b], i) => { const c = curve(a, b, BEND[i]); return `<g class="badge" data-i="${i}" role="button" tabindex="0" aria-label="Zusammenhang ${i + 1}"><circle cx="${c.mx}" cy="${c.my}" r="15"/><text x="${c.mx}" y="${c.my + 5}" text-anchor="middle">${i + 1}</text></g>` }).join("")}
+  </svg>`;
+}
+
+/* ---------- gemeinsame Bausteine ---------- */
+function hero(k) {
+  const j = J[k], p = pj(k), st = stepsOf(k), help = j.way === "g" ? STEPHELP_G : STEPHELP;
+  const chips = j.way === "l" || j.way === "g" ? `<div class="prog"><p class="ptitle">Meine Abhakliste <span>${j.way === "g" ? "Tippe an, was du geschafft hast." : "Tippe an, was du geschafft hast. Das Training hakt sich von selbst ab."}</span></p>
+    <div class="steps" role="group" aria-label="Meine Abhakliste">${st.map(([s, l]) => `<button class="chip" data-s="${s}" aria-pressed="${!!p.steps[s]}"><span class="cbox"></span><span class="ct">${l}<small>${help[s] || ""}</small></span></button>`).join(`<span class="arr" aria-hidden="true">›</span>`)}</div></div>` : "";
+  return `<header class="band hero ${j.way}"><div class="in"><a class="back" href="#karte">← zur Karte</a>
+    <h1><span class="code">${j.code}</span>${esc(j.title)}</h1><p style="margin:4px 0 0;opacity:.85">${WAY[j.way]}${j.region ? " · " + j.region : ""}${j.date ? " · " + j.date : ""}</p>${chips}</div></header>`;
+}
+function bindChips(k) { const p = pj(k); app.querySelectorAll(".chip").forEach(c => c.onclick = () => { const s = c.dataset.s; p.steps[s] = !p.steps[s]; save(); c.setAttribute("aria-pressed", !!p.steps[s]) }) }
+function ikHTML(k) { const p = pj(k); return `<ul class="ik">${J[k].ik.map((t, i) => `<li><span>${esc(t)}</span><span class="rate" data-i="${i}">${["noch nicht","teils","sicher"].map((r, n) => `<button data-n="${n}" aria-pressed="${p.ik[i] === n}">${r}</button>`).join("")}</span></li>`).join("")}</ul>` }
+function bindIk(k) { const p = pj(k); app.querySelectorAll(".rate").forEach(r => r.querySelectorAll("button").forEach(b => b.onclick = () => { const i = +r.dataset.i, n = +b.dataset.n; p.ik[i] = p.ik[i] === n ? undefined : n; save(); r.querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", p.ik[i] === +x.dataset.n)) })) }
+function relHTML(k) { const rel = LINKS.filter(l => l[0] === k || l[1] === k); return rel.length ? `<section class="sec"><h2>Hängt zusammen mit</h2><div class="rel">${rel.map(([a, b, t]) => { const o = a === k ? b : a; return `<a href="#${o}"><b>${J[o].code} ${esc(J[o].title)}</b> – ${esc(t)}</a>` }).join("")}</div></section>` : "" }
+const matLi = ([t, u, n]) => `<li>${u ? (u[0] === "#" ? `<a href="#" class="goto" data-to="${esc(u.slice(1))}">${esc(t)}</a>` : `<a href="${esc(u)}" target="_blank" rel="noopener">${esc(t)}</a>`) : esc(t)}${n ? ` <span class="muted">· ${esc(n)}</span>` : ""}</li>`;
+
+const HABERMAS = `<details class="expl" id="habermas"><summary>Kurztext: Jürgen Habermas über kommunikatives und strategisches Handeln</summary><div class="exin">
+<p style="margin-top:0">Der Philosoph Jürgen Habermas unterscheidet in seiner <i>Theorie des kommunikativen Handelns</i> (1981) zwei Grundformen, wie Menschen sprachlich miteinander umgehen.</p>
+<p><b>Kommunikatives Handeln</b> ist auf Verständigung ausgerichtet. Die Beteiligten wollen ein Einverständnis erreichen, das auf Gründen beruht. Wer so spricht, erhebt mit jeder Äußerung Ansprüche, die der andere prüfen und zurückweisen kann: dass das Gesagte <b>verständlich</b> ist, dass es <b>wahr</b> ist, dass es <b>richtig</b> ist, also mit geltenden Normen vereinbar, und dass der Sprecher es <b>wahrhaftig</b> meint. Am Ende soll nur der „zwanglose Zwang des besseren Arguments“ entscheiden.</p>
+<p><b>Strategisches Handeln</b> ist auf Erfolg ausgerichtet. Der Sprecher will beim anderen eine Wirkung erzielen und behandelt ihn als Mittel zum Zweck. Das kann offen geschehen, etwa als Drohung oder Befehl, oder verdeckt. Verdeckt strategisches Sprechen, bei dem der andere die Absicht nicht erkennen soll, nennt Habermas Manipulation.</p>
+<p>Als Maßstab entwirft Habermas die <b>ideale Sprechsituation</b>: Alle Betroffenen dürfen teilnehmen, alle haben die gleichen Chancen zu sprechen und zu fragen, niemand wird unter Druck gesetzt. Dieses Ideal gibt es so nie, aber an ihm lässt sich messen, wie gut eine reale Debatte ist. Für die Demokratie bedeutet das: Politische Entscheidungen sind umso legitimer, je mehr sie aus einem offenen, öffentlichen Austausch von Gründen hervorgehen.</p>
+<p class="muted" style="margin-bottom:0">Zusammenfassung für den Unterricht, Arne Grahs.</p></div></details>`;
+
+function explainHTML(e) {
+  return `<details class="expl" id="ex"><summary>Erklärung lesen</summary><div class="exin"><p style="margin-top:0">${esc(e.intro)}</p>
+   <div class="ecards">${e.cards.map(c => `<div class="ecard"><div class="kd">${esc(c.h)}</div><p style="margin:6px 0 0">${esc(c.b)}</p></div>`).join("")}</div>
+   <div class="merke"><strong>MERKE</strong><ul>${e.merke.map(m => `<li>${esc(m)}</li>`).join("")}</ul></div></div></details>`;
+}
+
+/* ---------- Lernjob ---------- */
+function jobView(k) {
+  const j = J[k], p = pj(k);
+  if (j.way === "g") return hoeckeView(k);
+  if (j.way === "p") return plenumView(k);
+  if (j.way === "k") return kuerView(k);
+  app.className = "";
+  const stage = (s, lab) => { const g = j.stages[s]; return `<div class="stage"><div class="sh"><b>${lab}</b><span>${esc(g.t)}</span><span class="muted">ca. ${g.min} Min.</span></div>
+    <p class="lab">Material</p><ul class="mat">${g.mat.map(matLi).join("")}</ul>
+    <p class="lab">Aufgaben</p><ol class="tasks">${g.tasks.map(t => `<li>${esc(t)}</li>`).join("")}</ol>
+    <button class="btn sdone" data-s="${s}" aria-pressed="${!!p.steps[s]}">${p.steps[s] ? "✓ " : ""}${lab} erledigt</button></div>` };
+  app.innerHTML = `${hero(k)}<div class="wrap">
+  <section class="sec"><h2><b>1</b>Starten</h2><p style="margin-top:0"><b>Ziel:</b> ${esc(j.goal)}</p>
+    <details class="rules"><summary>Startcheck: Was weißt du schon?</summary><ul>${j.start.map(q => `<li>${esc(q)}</li>`).join("")}</ul><p>Notiere deine Antworten kurz im Lernlogbuch.</p></details>
+    <p class="muted">Schätz dich ein, vorher und am Ende noch einmal.</p>${ikHTML(k)}</section>
+  <section class="sec"><h2><b>2</b>Erklärung holen</h2>${explainHTML(j.ex)}${j.extra === "habermas" ? HABERMAS : ""}<div class="cards">
+    ${j.links.map(([t, u, s]) => `<div class="card"><h3>${esc(t)}</h3><span class="muted">${esc(s)}</span><a class="btn" href="${esc(u)}" target="_blank" rel="noopener">Öffnen</a></div>`).join("")}
+    <div class="card"><h3>Rhetorik-Coach</h3><span class="muted">Frag nach oder lass dir etwas erklären. Der KI-Coach hilft dir in Schritten, ohne dir die Lösung vorzusagen.</span><a class="btn main" href="rhetorik-coach.html">Coach öffnen</a></div></div></section>
+  <section class="sec"><h2><b>3</b>Stufen</h2><p class="muted" style="margin-top:0">Basis ist Pflicht. Standard und Experte bauen darauf auf. Jede Stufe bringt einen Stern. Deine Ergebnisse hältst du im Lernlogbuch oder in FelloFish fest.</p>
+    <div class="stages">${stage("basis", "Basis")}${stage("standard", "Standard")}${stage("experte", "Experte")}</div></section>
+  <section class="sec" id="tr"><h2><b>4</b>Training · ${esc(j.train.name)}</h2><p class="muted" style="margin-top:0">10 Fragen mit Erklärung nach jeder Antwort. So oft du willst, die beste Vorbereitung auf den Gelingensnachweis.${p.tr != null ? ` Dein bestes Ergebnis: ${p.tr} von 10.` : ""}</p><div id="qbox" class="qbox"></div></section>
+  <section class="sec"><h2><b>5</b>Gelingensnachweis</h2><p style="margin:0">${esc(j.gn)}</p><p class="muted" style="margin:10px 0 0">Wenn du dich sicher fühlst, melde dich am Lehrertisch. Du bekommst den Code für Classtime. Danach hakst du oben „Gelingensnachweis“ ab und trägst das Ergebnis ins Lernlogbuch ein.</p></section>
+  ${relHTML(k)}</div>`;
+  bindChips(k); bindIk(k);
+  app.querySelectorAll(".sdone").forEach(b => b.onclick = () => { const s = b.dataset.s, y = window.scrollY; p.steps[s] = !p.steps[s]; save(); render(); window.scrollTo(0, y) });
+  app.querySelectorAll(".goto").forEach(g => g.onclick = e => { e.preventDefault(); const d = document.getElementById(g.dataset.to); if (d) { d.open = true; d.scrollIntoView({ behavior: "smooth", block: "start" }) } });
+  quiz(k, j.train, p);
+}
+
+/* ---------- Training ---------- */
+function quiz(k, T, p) {
+  const box = document.getElementById("qbox"), items = T.items.map(it => it.length === 3 ? [it[0], T.opts, it[1], it[2]] : it);
+  let i = 0, score = 0, answered = false, res = [];
+  const draw = () => {
+    if (i >= items.length) {
+      const st = score >= 9 ? 3 : score >= 7 ? 2 : score >= 5 ? 1 : 0;
+      if (p.tr == null || score > p.tr) p.tr = score;
+      if (score >= 7) p.steps.training = true; save();
+      app.querySelectorAll('.chip[data-s="training"]').forEach(c => c.setAttribute("aria-pressed", !!p.steps.training));
+      box.innerHTML = `<div class="end"><div class="stars">${[0,1,2].map(n => `<span class="${n < st ? "" : "off"}">★</span>`).join("")}</div><p style="font-size:20px;font-weight:700;margin:6px 0">${score} von ${items.length} richtig</p>
+        <p class="muted">${score >= 7 ? "Stark! Das Training ist abgehakt." : "Ab 7 richtigen Antworten hakt sich das Training ab. Lies dir die Erklärungen noch einmal durch."}</p><button class="btn main" id="again">Noch einmal</button></div>`;
+      document.getElementById("again").onclick = () => { i = 0; score = 0; res = []; draw() }; return;
+    }
+    const [q, opts0, a0, ex] = items[i]; answered = false;
+    const ordr = opts0.map((_, n) => n); if (T.opts !== opts0 || !T.opts) for (let m = ordr.length - 1; m > 0; m--) { const r = Math.floor(Math.random() * (m + 1)); [ordr[m], ordr[r]] = [ordr[r], ordr[m]] }
+    const opts = ordr.map(n => opts0[n]), a = ordr.indexOf(a0);
+    box.innerHTML = `<div class="dots">${items.map((_, n) => `<i class="${n < res.length ? (res[n] ? "ok" : "bad") : n === i ? "now" : ""}"></i>`).join("")}</div>
+      <div class="qq">${esc(q)}</div><div class="qopts">${opts.map((o, n) => `<button class="qo" data-n="${n}">${esc(o)}</button>`).join("")}</div><div id="qfb"></div>`;
+    box.querySelectorAll(".qo").forEach(b => b.onclick = () => {
+      if (answered) return; answered = true; const n = +b.dataset.n, ok = n === a; if (ok) score++; res.push(ok);
+      box.querySelectorAll(".qo").forEach(x => { const m = +x.dataset.n; if (m === a) x.classList.add(ok || m !== n ? "should" : "ok"); if (m === n) x.classList.add(ok ? "ok" : "bad") });
+      document.getElementById("qfb").innerHTML = `<div class="fb ${ok ? "good" : "wrong"}"><b>${ok ? "Richtig." : "Nicht ganz."}</b> ${esc(ex)}</div><div class="gctrl"><button class="btn main" id="nx">${i + 1 < items.length ? "Weiter" : "Auswertung"}</button></div>`;
+      document.getElementById("nx").onclick = () => { i++; draw() }; document.getElementById("nx").focus();
+    });
+  };
+  draw();
+}
+
+/* ---------- Lernjob 5: Höcke-Analyse ---------- */
+const PLAN = [["Einleitung", "Redner und seine Funktion, Anlass, Ort, Datum, Publikum, Thema, Deutungshypothese: Was will Höcke bei seinem Publikum erreichen?"],
+  ["Redesituation", "Wer spricht zu wem? Junge Alternative als Gastgeber, Saalpublikum, Medienöffentlichkeit danach (Mehrfachadressierung)."],
+  ["Aufbau und Gedankengang", "Gliedere die Rede in Abschnitte mit Zeilenangaben und benenne die Funktion jedes Abschnitts."],
+  ["Argumentation", "Thesen, Argumentationstypen, Feindbilder, Schlussfolgerungen. Wo wird argumentiert, wo nur behauptet?"],
+  ["Sprachliche und rhetorische Strategien", "Funktional: Mittel, Beleg mit Zeile, Wirkung, Absicht. Achte auf Strategien aus L4: Wir gegen die, Begriffe besetzen, Provokation, kalkulierte Mehrdeutigkeit, Opferrolle, historische Anspielungen (L3)."],
+  ["Schluss", "Ergebnis bündeln, Deutungshypothese überprüfen, Wirkung auf die verschiedenen Adressaten einschätzen."]];
+const CHECK = ["Die Einleitung nennt Redner, Anlass, Ort, Datum, Publikum, Thema und eine Deutungshypothese.",
+  "Ich habe die Redesituation erklärt und die Mehrfachadressierung berücksichtigt.",
+  "Der Hauptteil folgt dem Gedankengang oder klaren Aspekten, nicht einer Liste von Stilmitteln.",
+  "Jede Behauptung ist mit Zitat und Zeilenangabe belegt, und die Zeilenangaben stimmen.",
+  "Bei jedem sprachlichen Mittel erkläre ich Wirkung und Absicht, nicht nur den Namen.",
+  "Ich benenne mindestens drei Strategien aus L4 mit Fachbegriff.",
+  "Ich unterscheide zwischen Analyse und eigener Bewertung. Bewertungen stehen erst im Schluss und sind begründet.",
+  "Ich schreibe über Höcke in der dritten Person und im Präsens, mit indirekter Rede (Konjunktiv) für seine Aussagen.",
+  "Der Schluss überprüft meine Hypothese und wiederholt nicht nur.",
+  "Ich habe Rechtschreibung, Zeichensetzung und Zitierweise kontrolliert."];
+function hoeckeView(k) {
+  const j = J[k], p = pj(k); app.className = "";
+  const unlocked = !!p.steps.basis;
+  app.innerHTML = `${hero(k)}<div class="wrap">
+  <section class="sec"><h2><b>1</b>Worum es geht</h2><p style="margin-top:0">${esc(j.goal)} Du schreibst allein, mit dem Wissen aus L1 bis L4. Es gibt keine Expertenstufe, dafür einen echten Schreibauftrag unter Abiturbedingungen.</p>${ikHTML(k)}
+    <div class="note"><b>Zum Umgang mit dieser Rede:</b> Wir untersuchen Sprache und Strategie, nicht die Person. Analyse heißt: genau beschreiben, belegen und deuten. Deine eigene Bewertung gehört begründet in den Schluss und ins Plenum am 01.03.</div></section>
+  <section class="sec"><h2><b>2</b>Vorbereitung <span class="muted" style="font-size:15px;font-weight:400">25 Min.</span></h2>
+    <ul class="mat"><li>Text der Rede mit Fußnoten und Quellenverzeichnis: auf EduMaps</li><li>Deine Recherche zur Redesituation aus L3</li><li>Spickzettel: Erklärung aus L2 und die Strategien aus <a href="#l4">L4</a></li></ul>
+    <p><b>Zur Redesituation:</b> Björn Höcke, damals Vorsitzender der AfD-Fraktion im Thüringer Landtag, hielt die Rede am 17. Januar 2017 im Ballhaus Watzke in Dresden. Eingeladen hatte die Junge Alternative, die Jugendorganisation der AfD. Die Rede löste bundesweit Empörung aus, vor allem wegen seiner Aussagen über das Holocaust-Mahnmal in Berlin.</p>
+    <button class="btn sdone" data-s="start" aria-pressed="${!!p.steps.start}">${p.steps.start ? "✓ " : ""}Vorbereitung erledigt</button></section>
+  <section class="sec"><h2><b>3</b>Schreiben <span class="muted" style="font-size:15px;font-weight:400">90 Min.</span></h2>
+    <div class="task"><b>Aufgabe:</b> Analysiere die Rede unter besonderer Berücksichtigung der sprachlichen und argumentativen Strategien, mit denen Höcke sein Publikum für eine „erinnerungspolitische Wende“ gewinnen will.</div>
+    <div class="timer"><span id="tm">90:00</span><button class="btn" id="tgo">Timer starten</button><button class="btn" id="tstop">Zurücksetzen</button></div>
+    <details class="expl"><summary>Schreibplan Redeanalyse</summary><div class="exin"><ol class="plan">${PLAN.map(([a, b]) => `<li><b>${a}:</b> ${esc(b)}</li>`).join("")}</ol></div></details>
+    <button class="btn main sdone" data-s="basis" aria-pressed="${unlocked}">${unlocked ? "✓ Ich bin mit dem Schreiben fertig" : "Ich bin mit dem Schreiben fertig"}</button></section>
+  <section class="sec"><h2><b>4</b>Überarbeiten mit der Checkliste <span class="muted" style="font-size:15px;font-weight:400">20 Min.</span></h2>
+    ${unlocked ? `<p class="muted" style="margin-top:0">Geh deinen Text Punkt für Punkt durch. Was fehlt, ergänzt du jetzt.</p><ul class="ck">${CHECK.map((c, i) => `<li><label><input type="checkbox" data-c="${i}" ${(p.ck || [])[i] ? "checked" : ""}> ${esc(c)}</label></li>`).join("")}</ul>
+    <button class="btn sdone" data-s="standard" aria-pressed="${!!p.steps.standard}">${p.steps.standard ? "✓ " : ""}Überarbeitung erledigt</button>`
+    : `<p class="locked">🔒 Die Checkliste wird freigeschaltet, sobald du oben „Ich bin mit dem Schreiben fertig“ antippst. Erst schreiben, dann prüfen, so wie im Abitur.</p>`}</section>
+  <section class="sec"><h2><b>5</b>Abgabe und Gelingensnachweis</h2><p style="margin:0">${esc(j.gn)}</p><p class="muted" style="margin:10px 0 0">Du bekommst ein ausführliches Feedback. Wer möchte, bespricht es im Coaching mit Herrn Grahs.</p>
+    <button class="btn sdone" data-s="gn" aria-pressed="${!!p.steps.gn}" style="margin-top:12px">${p.steps.gn ? "✓ " : ""}Abgegeben</button></section>
+  ${relHTML(k)}</div>`;
+  bindChips(k); bindIk(k);
+  app.querySelectorAll(".sdone").forEach(b => b.onclick = () => { const s = b.dataset.s; p.steps[s] = !p.steps[s]; save(); const y = window.scrollY; render(); window.scrollTo(0, y) });
+  app.querySelectorAll(".ck input").forEach(c => c.onchange = () => { p.ck = p.ck || []; p.ck[+c.dataset.c] = c.checked; save() });
+  const tm = document.getElementById("tm"); let iv = null;
+  const tick = () => { if (!p.t0) { tm.textContent = "90:00"; return } const r = Math.max(0, 90 * 60 - Math.floor((Date.now() - p.t0) / 1000)); tm.textContent = `${String(Math.floor(r / 60)).padStart(2, "0")}:${String(r % 60).padStart(2, "0")}`; tm.classList.toggle("over", r === 0) };
+  document.getElementById("tgo").onclick = () => { if (!p.t0) { p.t0 = Date.now(); save() } tick() };
+  document.getElementById("tstop").onclick = () => { delete p.t0; save(); tick() };
+  tick(); iv = setInterval(() => { if (!document.getElementById("tm")) { clearInterval(iv); return } tick() }, 1000);
+}
+
+/* ---------- Plenum ---------- */
+function plenumView(k) {
+  const j = J[k], p = pj(k); app.className = "";
+  app.innerHTML = `${hero(k)}<div class="wrap">
+  <section class="sec"><h2>Leitfrage</h2><p class="lead">${esc(j.q)}</p></section>
+  <section class="sec"><h2>Mitbringen</h2><ul>${j.prep.map(x => `<li>${esc(x)}</li>`).join("")}</ul></section>
+  <section class="sec"><h2>Ablauf</h2><ol>${j.flow.map(x => `<li>${esc(x)}</li>`).join("")}</ol></section>
+  <section class="sec"><h2>Nach dem Plenum</h2><p style="margin-top:0">Halte im Lernlogbuch fest: deine Position vorher und nachher, das stärkste Argument der Gegenseite und was du für das Abitur mitnimmst.</p>
+    <button class="btn sdone" aria-pressed="${!!p.steps.gn}">${p.steps.gn ? "✓ Protokoll im Lernlogbuch erledigt" : "Protokoll im Lernlogbuch erledigt"}</button></section></div>`;
+  app.querySelector(".sdone").onclick = () => { p.steps.gn = !p.steps.gn; save(); render() };
+}
+
+/* ---------- Kür ---------- */
+function kuerView(k) {
+  const j = J[k], p = pj(k); app.className = "";
+  app.innerHTML = `${hero(k)}<div class="wrap">
+  <section class="sec"><h2>Dein Auftrag</h2><p style="margin-top:0">${esc(j.desc)}</p><p class="muted">Die Kür wählst du frei, wenn deine Pflicht erledigt ist. Sie bringt ${j.stars} Sterne.</p></section>
+  <section class="sec"><h2>Geschafft?</h2><p class="muted" style="margin-top:0">Wenn Herr Grahs deine Kür gesehen hat, hakst du sie hier ab und trägst die Sterne ins Lernlogbuch ein.</p>
+    <button class="btn sdone" aria-pressed="${!!p.steps.gn}">${p.steps.gn ? "✓ Kür erledigt" : "Kür erledigt"}</button></section></div>`;
+  app.querySelector(".sdone").onclick = () => { p.steps.gn = !p.steps.gn; save(); render() };
+}
+
+let lastH = null;
+function render() { const h = location.hash.slice(1); if (J[h]) { jobView(h); if (h !== lastH) window.scrollTo(0, 0) } else mapView(); lastH = h }
+function safeRender() { try { render() } catch (e) { app.innerHTML = `<div class="wrap"><div class="box"><h2>Da ist etwas schiefgelaufen.</h2><p>Lade die Seite neu. Hilft das nicht, sag Herrn Grahs Bescheid.</p><p class="muted">${esc(e.message)}</p></div></div>` } }
+window.addEventListener("hashchange", safeRender);
+safeRender();
+
+</script>
+</body>
+</html>
