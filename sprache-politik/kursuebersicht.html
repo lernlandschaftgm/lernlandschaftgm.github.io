@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Kursübersicht · Sprache in der Politik</title>
+<style>
+:root{--ink:#1b2433;--mute:#5a6474;--line:#d4cdbd;--paper:#f3f0e8;--card:#fff;--navy:#1f3a5f;--ok:#2e7d32;--part:#e0a526;--bad:#b3261e}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.5 -apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+header{background:var(--navy);color:#fff;padding:22px 24px}header h1{margin:0;font-size:26px}header p{margin:4px 0 0;opacity:.85}
+main{max-width:1400px;margin:0 auto;padding:20px}
+.box{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin-bottom:16px}
+textarea{width:100%;min-height:160px;font:14px ui-monospace,Menlo,Consolas,monospace;padding:10px;border:1px solid var(--line);border-radius:10px}
+button{min-height:42px;padding:0 18px;border-radius:21px;border:2px solid var(--navy);background:var(--navy);color:#fff;font-weight:700;cursor:pointer;margin:8px 8px 0 0}button.ghost{background:transparent;color:var(--navy)}
+.muted{color:var(--mute)}
+table{border-collapse:collapse;width:100%;font-size:14px}th,td{border-bottom:1px solid var(--line);padding:6px 8px;text-align:center;vertical-align:middle}th{position:sticky;top:0;background:#e6e1d3;font-size:13px}td:first-child,th:first-child{text-align:left;white-space:nowrap}
+.wrapt{overflow:auto;max-height:75vh}
+.st{display:inline-flex;gap:2px}.st i{width:11px;height:11px;border-radius:3px;background:#e2ddcf;display:inline-block}.st i.on{background:var(--ok)}
+.gn{font-weight:700;color:var(--ok)}.no{color:#b8b0a0}
+.ik{font-size:12px;color:var(--mute)}.ik b{color:var(--bad)}
+.err td{color:var(--bad);text-align:left}
+.legend span{display:inline-flex;align-items:center;gap:6px;margin-right:16px}
+@media print{header,.box.in,button{display:none}.wrapt{max-height:none;overflow:visible}body{background:#fff}}
+</style>
+</head>
+<body>
+<header><h1>Kursübersicht · Sprache in der Politik</h1><p>Nur für die Lehrkraft · Fortschritts-Codes einlesen</p></header>
+<main>
+<div class="box in">
+<p style="margin-top:0"><b>So geht's:</b> Exportiere in Classtime die Antworten auf die Frage „Dein Fortschritts-Code“ oder kopiere sie aus der Ergebnisansicht. Füge sie hier ein, eine Zeile pro Person: <i>Name</i> und <i>Code</i>, getrennt durch Tab, Semikolon oder Komma. Leerzeichen und Bindestriche im Code sind egal.</p>
+<p class="muted">Datenschutz: Die Auswertung läuft nur in diesem Browserfenster. Nichts wird gespeichert oder verschickt. Wenn du die Seite schließt, ist alles weg.</p>
+<textarea id="in" placeholder="Mia Beispiel;ABCD-EFGH-JKLM-...&#10;Jonas Muster	2345-6789-ABCD-..."></textarea>
+<button id="go">Auswerten</button><button class="ghost" id="pr">Drucken</button><button class="ghost" id="cl">Leeren</button>
+</div>
+<div class="box"><div class="legend muted"><span><span class="st"><i class="on"></i></span>Stufe erledigt (Start · Basis · Standard · Experte · Training)</span><span><b class="gn">✓</b> Gelingensnachweis bzw. Plenum/Kür erledigt</span><span class="ik"><b>!</b> = mindestens ein Ziel mit „noch nicht“ eingeschätzt</span></div></div>
+<div class="box"><div class="wrapt" id="out"><p class="muted" style="margin:0">Noch keine Codes eingelesen.</p></div></div>
+<p class="muted">Erstellt von Arne Grahs mit Unterstützung von Claude (Anthropic)</p>
+</main>
+<script>
+const ORD = ["l1","l2","l3","l4","l5","l6","p1","p2","p3","p4","p5","k1","k2","k3","k4","k5"];
+const ABC = "23456789ABCDEFGHJKLMNPQRSTUVWXYZ";
+const chk = bits => { let h = 7; for (let i = 0; i < bits.length; i++) h = (h * 31 + (bits[i] === "1" ? 17 : 3)) % 1021; return h };
+const toBits = (n, w) => (n >>> 0).toString(2).padStart(w, "0").slice(-w);
+const ALLS = ["start","basis","standard","experte","training","gn"];
+function makeCode() {
+  let mask = "", body = "";
+  ORD.forEach(k => {
+    const j = P.jobs[k] || { steps: {}, ik: {} };
+    const st = ALLS.map(s => j.steps && j.steps[s] ? "1" : "0").join("");
+    const ik = [0,1,2].map(i => toBits(typeof (j.ik || {})[i] === "number" ? j.ik[i] + 1 : 0, 2)).join("");
+    const tr = toBits(typeof j.tr === "number" ? Math.min(10, j.tr) + 1 : 0, 4);
+    const rec = st + ik + tr; const used = /1/.test(rec); mask += used ? "1" : "0"; if (used) body += rec;
+  });
+  let bits = "0010" + mask + body; bits += toBits(chk(bits), 10);
+  while (bits.length % 5) bits += "0";
+  let c = ""; for (let i = 0; i < bits.length; i += 5) c += ABC[parseInt(bits.slice(i, i + 5), 2)];
+  return c.match(/.{1,4}/g).join("-");
+}
+function readCode(code) {
+  const c = String(code).toUpperCase().replace(/[^23456789A-Z]/g, ""); if (c.length < 6) return null;
+  let bits = ""; for (const ch of c) { const v = ABC.indexOf(ch); if (v < 0) return null; bits += toBits(v, 5) }
+  if (bits.slice(0, 4) !== "0010") return null;
+  const n0 = ORD.length, mask = bits.slice(4, 4 + n0), n = (mask.match(/1/g) || []).length, R = 16, end = 4 + n0 + n * R;
+  if (bits.length < end + 10 || parseInt(bits.slice(end, end + 10), 2) !== chk(bits.slice(0, end))) return null;
+  const Q = { jobs: {} }; let pos = 4 + n0;
+  ORD.forEach((k, i) => {
+    if (mask[i] !== "1") return; const r = bits.slice(pos, pos + R); pos += R;
+    const j = { steps: {}, ik: {} };
+    ALLS.forEach((s, m) => { if (r[m] === "1") j.steps[s] = true });
+    [0,1,2].forEach(m => { const v = parseInt(r.slice(6 + 2 * m, 8 + 2 * m), 2); if (v) j.ik[m] = v - 1 });
+    const t = parseInt(r.slice(12, 16), 2); if (t) j.tr = t - 1;
+    Q.jobs[k] = j;
+  });
+  return Q;
+}
+
+const P = { jobs: {} };
+const META = { l1:"L1",l2:"L2",l3:"L3",l4:"L4",l5:"L5",l6:"L6",p1:"P1",p2:"P2",p3:"P3",p4:"P4",p5:"P5",k1:"K1",k2:"K2",k3:"K3",k4:"K4",k5:"K5" };
+const LS = ["l1","l2","l3","l4","l6"], PS = ["p1","p2","p3","p4","p5"], KS = ["k1","k2","k3","k4","k5"];
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const stars = Q => { let n = 0; const s = k => (Q.jobs[k] || { steps: {} }).steps;
+  LS.forEach(k => n += ["basis","standard","experte","gn"].filter(x => s(k)[x]).length);
+  const h = s("l5"); n += (h.basis ? 1 : 0) + (h.standard ? 1 : 0) + (h.gn ? 3 : 0);
+  KS.forEach(k => { if (s(k).gn) n += 2 }); return n };
+function parse(line) {
+  const t = line.trim(); if (!t) return null;
+  const parts = t.split(/\t|;|,/).map(x => x.trim()).filter(Boolean);
+  let code = null, name = "";
+  if (parts.length >= 2) { code = parts[parts.length - 1]; name = parts.slice(0, -1).join(" ") }
+  else { const m = t.match(/([23456789A-Za-z]{4}(?:[\s-]*[23456789A-Za-z]{1,4})+)\s*$/); if (m) { code = m[1]; name = t.slice(0, m.index).trim() } else code = t }
+  return { name: name || "(ohne Name)", code };
+}
+function cellL(Q, k) { const s = (Q.jobs[k] || { steps: {} }).steps, ik = (Q.jobs[k] || { ik: {} }).ik || {}, tr = (Q.jobs[k] || {}).tr;
+  const flag = [0,1,2].some(i => ik[i] === 0) ? " <b>!</b>" : "";
+  return `<span class="st">${["start","basis","standard","experte","training"].map(x => `<i class="${s[x] ? "on" : ""}"></i>`).join("")}</span> ${s.gn ? '<span class="gn">✓</span>' : ""}<div class="ik">${tr != null ? `Training ${tr}/10` : ""}${flag}</div>` }
+function render() {
+  const rows = document.getElementById("in").value.split(/\r?\n/).map(parse).filter(Boolean);
+  if (!rows.length) { document.getElementById("out").innerHTML = '<p class="muted" style="margin:0">Keine Zeilen gefunden.</p>'; return }
+  const ok = [], bad = [];
+  rows.forEach(r => { const Q = readCode(r.code); (Q ? ok : bad).push(Object.assign(r, { Q })) });
+  ok.sort((a, b) => a.name.localeCompare(b.name, "de"));
+  const h5 = Q => { const s = (Q.jobs.l5 || { steps: {} }).steps; return `${s.start ? "V" : "–"} ${s.basis ? "S" : "–"} ${s.standard ? "Ü" : "–"} ${s.gn ? '<span class="gn">✓</span>' : ""}` };
+  let html = `<table><thead><tr><th>Name</th>${LS.slice(0, 4).map(k => `<th>${META[k]}</th>`).join("")}<th>L5<br><span style="font-weight:400">V S Ü</span></th><th>${META.l6}</th>${PS.map(k => `<th>${META[k]}</th>`).join("")}<th>Kür</th><th>Sterne</th></tr></thead><tbody>`;
+  ok.forEach(({ name, Q }) => {
+    html += `<tr><td>${esc(name)}</td>${LS.slice(0, 4).map(k => `<td>${cellL(Q, k)}</td>`).join("")}<td>${h5(Q)}</td><td>${cellL(Q, "l6")}</td>
+      ${PS.map(k => `<td>${(Q.jobs[k] || { steps: {} }).steps.gn ? '<span class="gn">✓</span>' : '<span class="no">–</span>'}</td>`).join("")}
+      <td>${KS.filter(k => (Q.jobs[k] || { steps: {} }).steps.gn).map(k => META[k]).join(" ") || '<span class="no">–</span>'}</td><td><b>${stars(Q)}</b> / 35</td></tr>` });
+  bad.forEach(({ name, code }) => html += `<tr class="err"><td>${esc(name)}</td><td colspan="14">Code ungültig oder unvollständig: ${esc(code)}</td></tr>`);
+  html += `</tbody></table><p class="muted">${ok.length} Code${ok.length === 1 ? "" : "s"} gelesen${bad.length ? `, ${bad.length} ungültig` : ""}.</p>`;
+  document.getElementById("out").innerHTML = html;
+}
+document.getElementById("go").onclick = render;
+document.getElementById("pr").onclick = () => window.print();
+document.getElementById("cl").onclick = () => { document.getElementById("in").value = ""; document.getElementById("out").innerHTML = '<p class="muted" style="margin:0">Noch keine Codes eingelesen.</p>' };
+</script>
+</body>
+</html>

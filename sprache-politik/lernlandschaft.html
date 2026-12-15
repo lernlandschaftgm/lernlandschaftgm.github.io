@@ -721,7 +721,7 @@ function jobView(k) {
   <section class="sec"><h2><b>3</b>Stufen</h2><p class="muted" style="margin-top:0">Basis ist Pflicht. Standard und Experte bauen darauf auf. Jede Stufe bringt einen Stern. Deine Ergebnisse hältst du im Lernlogbuch oder in FelloFish fest.</p>
     <div class="stages">${stage("basis", "Basis")}${stage("standard", "Standard")}${stage("experte", "Experte")}</div></section>
   <section class="sec" id="tr"><h2><b>4</b>Training · ${esc(j.train.name)}</h2><p class="muted" style="margin-top:0">10 Fragen mit Erklärung nach jeder Antwort. So oft du willst, die beste Vorbereitung auf den Gelingensnachweis.${p.tr != null ? ` Dein bestes Ergebnis: ${p.tr} von 10.` : ""}</p><div id="qbox" class="qbox"></div></section>
-  <section class="sec"><h2><b>5</b>Gelingensnachweis</h2><p style="margin:0">${esc(j.gn)}</p><p class="muted" style="margin:10px 0 0">Wenn du dich sicher fühlst, melde dich am Lehrertisch. Du bekommst den Code für Classtime. Danach hakst du oben „Gelingensnachweis“ ab und trägst das Ergebnis ins Lernlogbuch ein.</p></section>
+  <section class="sec"><h2><b>5</b>Gelingensnachweis</h2><p style="margin:0">${esc(j.gn)}</p><p class="muted" style="margin:10px 0 0">Wenn du dich sicher fühlst, melde dich am Lehrertisch. Du bekommst den Code für Classtime. Hak vorher oben „Gelingensnachweis“ ab und erstelle auf der Karte unter „Fortschritt sichern“ deinen Code. Die letzte Classtime-Frage fragt danach. Das Ergebnis trägst du ins Lernlogbuch ein.</p></section>
   ${relHTML(k)}</div>`;
   bindChips(k); bindIk(k);
   app.querySelectorAll(".sdone").forEach(b => b.onclick = () => { const s = b.dataset.s, y = window.scrollY; p.steps[s] = !p.steps[s]; save(); render(); window.scrollTo(0, y) });
@@ -794,7 +794,7 @@ function hoeckeView(k) {
     ${unlocked ? `<p class="muted" style="margin-top:0">Geh deinen Text Punkt für Punkt durch. Was fehlt, ergänzt du jetzt.</p><ul class="ck">${CHECK.map((c, i) => `<li><label><input type="checkbox" data-c="${i}" ${(p.ck || [])[i] ? "checked" : ""}> ${esc(c)}</label></li>`).join("")}</ul>
     <button class="btn sdone" data-s="standard" aria-pressed="${!!p.steps.standard}">${p.steps.standard ? "✓ " : ""}Überarbeitung erledigt</button>`
     : `<p class="locked">🔒 Die Checkliste wird freigeschaltet, sobald du oben „Ich bin mit dem Schreiben fertig“ antippst. Erst schreiben, dann prüfen, so wie im Abitur.</p>`}</section>
-  <section class="sec"><h2><b>5</b>Abgabe und Gelingensnachweis</h2><p style="margin:0">${esc(j.gn)}</p><p class="muted" style="margin:10px 0 0">Du bekommst ein ausführliches Feedback. Wer möchte, bespricht es im Coaching mit Herrn Grahs.</p>
+  <section class="sec"><h2><b>5</b>Abgabe und Gelingensnachweis</h2><p style="margin:0">${esc(j.gn)}</p><p class="muted" style="margin:10px 0 0">Hak vorher „Abgegeben“ ab und erstelle auf der Karte deinen Fortschritts-Code, die letzte Classtime-Frage fragt danach. Du bekommst ein ausführliches Feedback. Wer möchte, bespricht es im Coaching mit Herrn Grahs.</p>
     <button class="btn sdone" data-s="gn" aria-pressed="${!!p.steps.gn}" style="margin-top:12px">${p.steps.gn ? "✓ " : ""}Abgegeben</button></section>
   ${relHTML(k)}</div>`;
   bindChips(k); bindIk(k);
