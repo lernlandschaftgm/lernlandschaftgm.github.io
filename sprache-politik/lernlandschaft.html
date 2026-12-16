@@ -58,7 +58,7 @@ svg.map{display:block;width:100%;height:auto}
 @media(prefers-color-scheme:dark){:root:not([data-theme=light]) .tree{fill:#35583f}}
 .node{cursor:pointer}
 .node .disc{stroke:#fff;stroke-width:4}
-.node.f .disc{fill:var(--amberDk)} .node.r .disc{fill:var(--teal)} .node.a .disc{fill:#2e5e7e} .node.k .disc{fill:#8a4f7d} .node.fi .disc{fill:#b5651d} .node.fi .ring,.node.fi .ringbg{display:none}
+.node.f .disc{fill:var(--amberDk)} .node.r .disc{fill:var(--teal)} .node.a .disc{fill:#2e5e7e} .node.k .disc{fill:#8a4f7d} .node.m .disc{fill:#2e7d6b} .node.fi .disc{fill:#b5651d} .node.fi .ring,.node.fi .ringbg{display:none}
 .node.soon .disc{opacity:.55}
 .node .code{fill:#fff;font-weight:700;font-size:24px}
 .node .ring{fill:none;stroke:var(--amber);stroke-width:7;stroke-linecap:round;transform:rotate(-90deg);transform-box:fill-box;transform-origin:center}
@@ -73,10 +73,10 @@ svg.map{display:block;width:100%;height:auto}
 @media(max-width:600px){.list{display:block}}
 .list a{display:flex;gap:12px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line);text-decoration:none}
 .tag{display:inline-grid;place-items:center;min-width:44px;height:44px;border-radius:50%;color:#fff;font-weight:700}
-.tag.f{background:var(--amberDk)}.tag.r{background:var(--teal)}.tag.a{background:#2e5e7e}.tag.k{background:#8a4f7d}.tag.fi{background:#b5651d}
+.tag.f{background:var(--amberDk)}.tag.r{background:var(--teal)}.tag.a{background:#2e5e7e}.tag.k{background:#8a4f7d}.tag.m{background:#2e7d6b}.tag.fi{background:#b5651d}
 /* Lernjob-Seite */
 .hero{color:#fff}
-.hero.f{background:var(--amberDk)} .hero.r{background:var(--teal)} .hero.a{background:#2e5e7e} .hero.k{background:#8a4f7d} .hero.fi{background:#b5651d}
+.hero.f{background:var(--amberDk)} .hero.r{background:var(--teal)} .hero.a{background:#2e5e7e} .hero.k{background:#8a4f7d} .hero.m{background:#2e7d6b} .hero.fi{background:#b5651d}
 .hero .in{max-width:1240px;margin:0 auto}
 .back{display:inline-flex;align-items:center;gap:6px;color:#fff;text-decoration:none;font-weight:600;min-height:44px}
 .hero h1{font-size:clamp(30px,4.5vw,46px)} .hero .code{opacity:.75;margin-right:10px}
@@ -168,7 +168,7 @@ details.expl[open]>summary{border-bottom:1px solid var(--line)}
 .hero.l{background:var(--teal)} .hero.g{background:#a63d2a} .hero.p{background:#5b6b2e} .hero.k{background:#8a4f7d}
 .hero.g .chip[aria-pressed=true]{color:#a63d2a}
 .tag.l{background:var(--teal)}.tag.g{background:#a63d2a}.tag.p{background:#5b6b2e}.tag.k{background:#8a4f7d}
-.dot{display:inline-block;width:12px;height:12px;border-radius:50%;vertical-align:middle;margin-right:4px}.dot.l{background:var(--teal)}.dot.p{background:#5b6b2e}.dot.g{background:#a63d2a}.dot.k{background:#8a4f7d}
+.dot{display:inline-block;width:12px;height:12px;border-radius:50%;vertical-align:middle;margin-right:4px}.dot.l{background:var(--teal)}.dot.p{background:#5b6b2e}.dot.g{background:#a63d2a}.dot.k{background:#8a4f7d}.dot.m{background:#2e7d6b}
 .zone{opacity:.13}.z1{fill:var(--teal2)}.z2{fill:#8a5a12}.z3{fill:#a63d2a}.z4{fill:#3d6a9e}
 .pillar rect{fill:#b9ae95}.archiv rect,.archiv path{fill:#a8957a}.city rect{fill:#8fa3bd;opacity:.75}
 .region.small{font-size:16px}
@@ -495,6 +495,7 @@ p5: { code: "P5", title: "Zerstört das Netz die Öffentlichkeit?", short: "Netz
   prep: ["L6 erledigt", "deine Erörterung aus der Expertenstufe von L6"],
   flow: ["Einstieg: Umfrage Vertrauen in die Medien", "Positionen der Medienkritik: Kathrin Passig, Wolfgang Frühwald und Gerhard Lauer im Vergleich, mit Brücke zur Sprachverfallsdebatte aus Teil 1", "Pro-und-Contra-Debatte", "Feedback zu euren Höcke-Analysen in Gruppen: typische Stärken und Fehler", "Bilanz und Übergang zum Abi-Training"] },
 
+mi: { code: "M", title: "Materialinsel", way: "m", region: "Insel" },
 /* ===================== KÜR ===================== */
 k1: { code: "K1", title: "Eigene Rede", way: "k", stars: 2, desc: "Schreib eine dreiminütige Rede zu einem Schulthema, z. B. Handyverbot oder Abschlussfahrt, und halte sie im Kurs oder nimm sie auf. Setze Ethos, Logos und Pathos bewusst ein und markiere in deinem Manuskript, wo du welches Mittel nutzt." },
 k2: { code: "K2", title: "Erklärvideo", way: "k", stars: 2, desc: "Erkläre in höchstens drei Minuten einen Fachbegriff für den Kurs, z. B. Framing, Euphemismus, Fahnenwort oder Mehrfachadressierung. Die besten Videos kommen in die Abi-Sammlung." },
@@ -518,9 +519,10 @@ const STEPS_G = [["start","Vorbereitung"],["basis","Schreiben"],["standard","Che
 const STEPHELP = {start:"Abschnitt 1",basis:"Stufe 3a",standard:"Stufe 3b",experte:"Stufe 3c",training:"Abschnitt 4",gn:"Classtime"};
 const STEPHELP_G = {start:"25 Min.",basis:"90 Min.",standard:"20 Min.",gn:"FelloFish + Classtime"};
 const POS = {l1:[190,590],l2:[355,655],p1:[470,545],l3:[290,395],p2:[430,290],l4:[620,400],p3:[760,300],l5:[905,150],p4:[1030,255],l6:[1000,460],p5:[1110,565],
-             k1:[560,672],k2:[665,630],k3:[770,675],k4:[870,630],k5:[965,680]};
+             mi:[1110,150],k1:[560,672],k2:[665,630],k3:[770,675],k4:[870,630],k5:[965,680]};
 const ORDER = ["l1","l2","p1","l3","p2","l4","p3","l5","p4","l6","p5"];
-const WAY = {l:"Lernjob",g:"Großer Gelingensnachweis",p:"Plenum auf der Agora",k:"Kür"};
+const WAY = {l:"Lernjob",g:"Großer Gelingensnachweis",p:"Plenum auf der Agora",k:"Kür",m:"Alle Texte und Links"};
+const EDUMAPS = ""; // Link zum EduMaps-Ordner eintragen
 const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const KEY = "deutsch13-sprache-politik";
 let P = {}; try { P = JSON.parse(localStorage.getItem(KEY) || "{}") } catch (e) { P = {} }
@@ -596,12 +598,12 @@ function mapView() {
       <div class="box" id="info"><h2>Zusammenhänge</h2><p class="muted">Tippe auf eine Nummer auf der Karte.</p></div>
       <div class="box legend"><h2 style="color:var(--ink)">Legende</h2>
         <span><i></i>Weg: so geht es Woche für Woche weiter</span><span><i class="l"></i>Zusammenhang zwischen zwei Stationen</span>
-        <span><b class="dot l"></b>Lernjob · <b class="dot p"></b>Plenum · <b class="dot g"></b>Gipfel · <b class="dot k"></b>Kür</span>
+        <span><b class="dot l"></b>Lernjob · <b class="dot p"></b>Plenum · <b class="dot g"></b>Gipfel · <b class="dot k"></b>Kür · <b class="dot m"></b>Materialinsel</span>
         <span>Ring um die Station: dein Fortschritt</span></div>
       <div class="box"><h2>Material</h2><div class="rel"><a href="Lernlogbuch_Sprache_in_der_Politik.pdf">Mein Lernlogbuch (PDF)</a><a href="rhetorik-coach.html">Rhetorik-Coach (KI)</a></div><p class="muted" style="margin:8px 0 0">Texte aus dem Reader, Klemperer und die Höcke-Rede findest du auf EduMaps.</p></div>
     </aside>
   </div>
-  <div class="list box">${Object.entries(J).map(([k, j]) => `<a href="#${k}"><span class="tag ${j.way}">${j.code}</span><span><b>${esc(j.title)}</b><br><span class="muted">${WAY[j.way]}${j.date ? " · " + j.date : ""}${j.way === "k" ? "" : ` · ${Math.round(frac(k) * 100)} %`}</span></span></a>`).join("")}</div>
+  <div class="list box">${Object.entries(J).map(([k, j]) => `<a href="#${k}"><span class="tag ${j.way}">${j.code}</span><span><b>${esc(j.title)}</b><br><span class="muted">${WAY[j.way]}${j.date ? " · " + j.date : ""}${j.way === "k" || j.way === "m" ? "" : ` · ${Math.round(frac(k) * 100)} %`}</span></span></a>`).join("")}</div>
   </div>`;
   const bo = document.getElementById("bk-out");
   document.getElementById("bk-make").onclick = () => {
@@ -640,20 +642,20 @@ const BEND = [-70, 150, -60, -80, 120, 130];
 function svgMap() {
   const trail = [[[70,720],"l1"], ...ORDER.slice(0, -1).map((k, i) => [k, ORDER[i + 1]]), ["p5",[1150,690]]];
   const node = k => {
-    const j = J[k], [x, y] = POS[k], f = frac(k), small = j.way === "p" || j.way === "k", R = small ? 30 : j.way === "g" ? 44 : 38, RR = R + 9, C = 2 * Math.PI * RR;
+    const j = J[k], [x, y] = POS[k], f = frac(k), small = j.way === "p" || j.way === "k" || j.way === "m", R = small ? 30 : j.way === "g" ? 44 : 38, RR = R + 9, C = 2 * Math.PI * RR;
     const t0 = j.short || j.title, lab = t0.length > 30 ? t0.slice(0, 29) + "…" : t0, fs = small ? 15 : 17, w = lab.length * fs * .53 + 20, fin = P.jobs[k] && P.jobs[k].steps.gn;
     const ly = j.way === "g" ? y - R - 46 : y + RR + 6;
     return `<g class="node ${j.way}" data-k="${k}" tabindex="0" role="link" aria-label="${j.code} ${esc(j.title)}">
       <circle class="ringbg" cx="${x}" cy="${y}" r="${RR}"/>${f > 0 ? `<circle class="ring" cx="${x}" cy="${y}" r="${RR}" stroke-dasharray="${(f * C).toFixed(1)} ${C.toFixed(1)}"/>` : ""}
       <circle class="disc" cx="${x}" cy="${y}" r="${R}"/>
-      <text class="code" x="${x}" y="${y + (small ? 7 : 8)}" text-anchor="middle" style="font-size:${small ? 19 : 24}px">${fin ? "✓" : j.code}</text>
+      <text class="code" x="${x}" y="${y + (small ? 7 : 8)}" text-anchor="middle" style="font-size:${small ? 19 : 24}px">${j.way === "m" ? "📚" : fin ? "✓" : j.code}</text>
       <rect class="lblbg" x="${x - w / 2}" y="${ly}" width="${w}" height="${fs + 11}" rx="${(fs + 11) / 2}"/><text class="lbl" x="${x}" y="${ly + fs + 3}" text-anchor="middle" style="font-size:${fs}px">${esc(lab)}</text></g>`;
   };
   const col = (x, y, h) => `<g class="pillar"><rect x="${x - 6}" y="${y - h}" width="12" height="${h}"/><rect x="${x - 10}" y="${y - h - 6}" width="20" height="6"/><rect x="${x - 10}" y="${y}" width="20" height="5"/></g>`;
   return `<svg class="map" viewBox="0 0 1200 780" role="img" aria-label="Karte Republik der Worte">
     <rect class="paper2" width="1200" height="780" rx="16"/>
     <path class="land" d="M30,110 C160,40 420,40 560,70 C720,30 980,40 1170,90 L1180,600 C1110,600 1060,640 1030,700 L1010,770 L40,770 Z"/>
-    <ellipse class="wat" cx="760" cy="690" rx="260" ry="88"/>
+    <ellipse class="wat" cx="760" cy="690" rx="260" ry="88"/><ellipse class="wat" cx="1110" cy="165" rx="80" ry="68"/>
     <path class="contour" d="M760,250 C820,150 960,90 1080,130"/><path class="contour" d="M800,270 C860,190 960,150 1060,175"/>
     <ellipse cx="270" cy="620" rx="210" ry="120" class="zone z1"/><ellipse cx="330" cy="350" rx="150" ry="120" class="zone z2"/>
     <ellipse cx="620" cy="420" rx="160" ry="120" class="zone z3"/><ellipse cx="1030" cy="480" rx="140" ry="120" class="zone z4"/>
@@ -706,6 +708,7 @@ function jobView(k) {
   if (j.way === "g") return hoeckeView(k);
   if (j.way === "p") return plenumView(k);
   if (j.way === "k") return kuerView(k);
+  if (j.way === "m") return materialView(k);
   app.className = "";
   const stage = (s, lab) => { const g = j.stages[s]; return `<div class="stage"><div class="sh"><b>${lab}</b><span>${esc(g.t)}</span><span class="muted">ca. ${g.min} Min.</span></div>
     <p class="lab">Material</p><ul class="mat">${g.mat.map(matLi).join("")}</ul>
@@ -817,6 +820,31 @@ function plenumView(k) {
   <section class="sec"><h2>Nach dem Plenum</h2><p style="margin-top:0">Halte im Lernlogbuch fest: deine Position vorher und nachher, das stärkste Argument der Gegenseite und was du für das Abitur mitnimmst.</p>
     <button class="btn sdone" aria-pressed="${!!p.steps.gn}">${p.steps.gn ? "✓ Protokoll im Lernlogbuch erledigt" : "Protokoll im Lernlogbuch erledigt"}</button></section></div>`;
   app.querySelector(".sdone").onclick = () => { p.steps.gn = !p.steps.gn; save(); render() };
+}
+
+/* ---------- Materialinsel ---------- */
+const PLENMAT = {
+  p1: [["Robert Habeck: Videobotschaft zu Israel und Antisemitismus (01.11.2023), Text und Video", null, "EduMaps"]],
+  p2: [["Joseph Goebbels: Sportpalastrede vom 18.02.1943 (Auszug)", null, "EduMaps"]],
+  p3: [["Eure Frame-Analysen aus L4", null, "bringst du mit"]],
+  p4: [["Björn Höcke: Rede in Dresden, 17.01.2017", null, "EduMaps"]],
+  p5: [["Umfrage „Vertrauen in die Medien“", null, "im Plenum"], ["Kathrin Passig, Wolfgang Frühwald und Gerhard Lauer: Positionen der Medienkritik", null, "EduMaps"]] };
+function materialView(k) {
+  app.className = "";
+  const ext = u => u && u[0] !== "#";
+  const li = ([t, u, n]) => `<li>${ext(u) ? `<a href="${esc(u)}" target="_blank" rel="noopener">${esc(t)}</a>` : esc(t)}${n ? ` <span class="muted">· ${esc(n)}</span>` : ""}</li>`;
+  const group = jk => { const j = J[jk]; let items = [];
+    if (j.stages) ["basis", "standard", "experte"].forEach(s => j.stages[s].mat.forEach(m => items.push(m)));
+    if (j.links) j.links.forEach(([t, u, n]) => items.push([t, u, n]));
+    if (j.extra === "habermas") items.push(["Kurztext Habermas", null, "auf der Seite von L1"]);
+    if (jk === "l5") items = [["Björn Höcke: Rede in Dresden, 17.01.2017, mit Fußnoten", null, "EduMaps"], ["Schreibplan und Checkliste", null, "auf der Seite von L5"]];
+    if (PLENMAT[jk]) items = PLENMAT[jk];
+    const seen = new Set(); items = items.filter(([t, u]) => { const key = u && u[0] !== "#" ? u : t; if (seen.has(key)) return false; seen.add(key); return !(u && u[0] === "#") });
+    return `<section class="sec"><h2><span class="tag ${j.way}" style="margin-right:8px">${j.code}</span>${esc(j.title)} <a class="muted" style="font-size:14px;font-weight:400" href="#${jk}">zur Station →</a></h2><ul class="mat">${items.map(li).join("")}</ul></section>` };
+  app.innerHTML = `${hero(k)}<div class="wrap">
+  <section class="sec"><h2>Alles auf einen Blick</h2><p style="margin-top:0">Hier liegen alle Texte, Videos und Links aus den Lernjobs und Plenen. Online-Quellen öffnest du direkt. Was mit <b>EduMaps</b> markiert ist, findest du im Kursordner auf EduMaps, weil diese Texte nicht öffentlich ins Netz dürfen.</p>
+    <div class="rel">${EDUMAPS ? `<a href="${esc(EDUMAPS)}" target="_blank" rel="noopener"><b>EduMaps-Kursordner öffnen</b></a>` : ""}<a href="Lernlogbuch_Sprache_in_der_Politik.pdf"><b>Lernlogbuch (PDF)</b></a><a href="rhetorik-coach.html"><b>Rhetorik-Coach</b></a></div></section>
+  ${ORDER.map(group).join("")}</div>`;
 }
 
 /* ---------- Kür ---------- */
