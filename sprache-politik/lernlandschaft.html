@@ -6,7 +6,7 @@
 <title>Republik der Worte · Sprache in der Politik · Deutsch 13</title>
 <style>
 /* VOICE: freundlich-sachlich für 14-Jährige, wie eine gute Wanderkarte – klar, aber mit Entdeckerlust
-   IDEA: eine illustrierte Wanderkarte „Richtig schreiben“: Basislager Diagnose, Strategie-Werkstatt, Fluss mit Brücke, Basis-Pfad, Aufbau-Höhen, Gipfel Checkpoint, Kür-Inseln
+   IDEA: eine illustrierte Landschaftskarte „Republik der Worte“ mit Forum, Archiv, Agora, Werkstatt, Gebirge, Netzstadt und Kür-Inseln; früher: Wanderkarte „Richtig schreiben“: Basislager Diagnose, Strategie-Werkstatt, Fluss mit Brücke, Basis-Pfad, Aufbau-Höhen, Gipfel Checkpoint, Kür-Inseln
    PICTURE: die Karte selbst (SVG), Lernjobs als Stationen mit Fortschrittsring, Zusammenhänge als nummerierte Querverbindungen
    COLOUR and TYPE: Lernjob-Farben Teal #0e5552 und Amber #f0a92e auf Kartenpapier, Wasser in Hellblau; Systemschrift (keine externen Quellen)
    LAYOUT: Karte groß, Stand-Panel daneben (unter 900px darunter); Lernjob-Seite mit Band, Fortschritts-Leiste, vier Abschnitten */
@@ -189,6 +189,28 @@ details.expl[open]>summary{border-bottom:1px solid var(--line)}
 .locked{padding:14px;border-radius:12px;background:var(--paper2);margin:0}
 .lead{font-size:20px;font-weight:600;margin:0}
 .sec ul,.sec ol{line-height:1.6}
+
+/* ---- Landschaft ---- */
+:root{--sea:#bcd9e6;--seaWv:#8fbcd1;--landC:#d9e3c3;--coast:#efe2bf;--hill:#c8d6ad;--sand:#ead9ad;--stone:#c9bb9a;--stoneDk:#a8957a;--treeC:#7fa86e;--treeDk:#5e8a52;--trunk:#8a6a45;--mtn:#a9b3bf;--lake:#a9d0e2;--city:#7f93ad;--winC:#f4d98a}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--sea:#14283a;--seaWv:#25496a;--landC:#1f2e26;--coast:#3a3a2c;--hill:#24382c;--sand:#4a4330;--stone:#6b6450;--stoneDk:#585140;--treeC:#3e6b47;--treeDk:#2f5638;--trunk:#5a4632;--mtn:#4a5563;--lake:#1c3d57;--city:#47597a;--winC:#c9a94f}}
+:root[data-theme=dark]{--sea:#14283a;--seaWv:#25496a;--landC:#1f2e26;--coast:#3a3a2c;--hill:#24382c;--sand:#4a4330;--stone:#6b6450;--stoneDk:#585140;--treeC:#3e6b47;--treeDk:#2f5638;--trunk:#5a4632;--mtn:#4a5563;--lake:#1c3d57;--city:#47597a;--winC:#c9a94f}
+.sea{fill:var(--sea)} .wv{fill:none;stroke:var(--seaWv);stroke-width:2;stroke-linecap:round}
+.coast{fill:var(--coast)} .land{fill:var(--landC)} .hill{fill:var(--hill);opacity:.7}
+.g-forum{fill:#e9d3a8;opacity:.55} .g-archiv{fill:#d8c39a;opacity:.5} .g-werk{fill:#e7c3a6;opacity:.45} .g-netz{fill:#b9c7da;opacity:.55}
+.plaza{fill:var(--stone);opacity:.55} .plaza2{fill:none;stroke:var(--stoneDk);stroke-width:2;stroke-dasharray:6 6;opacity:.6}
+.mtn .m2{fill:var(--mtn)} .snow{fill:#fff;opacity:.9}
+.riv{fill:none;stroke:var(--lake);stroke-width:12;stroke-linecap:round} .lake{fill:var(--lake)} .sand{fill:var(--sand)}
+.stone rect,.stone path{fill:var(--stone);stroke:var(--stoneDk);stroke-width:1.2}
+.book rect{fill:#8a4f2a} .werk rect,.werk .roof{fill:#b9774f} .werk .roof{fill:#8f4f35} .werk .win{fill:var(--winC)} .werk .door{fill:#5c3a26} .werk .chim{fill:#6e4a36}
+.smoke{fill:none;stroke:#9aa3ad;stroke-width:4;stroke-linecap:round;opacity:.6} .gear circle,.gear rect{fill:#7d858f} .gear .hole{fill:var(--landC)} .quill{fill:#fff;stroke:#5a6474;stroke-width:1.2}
+.city rect{fill:var(--city)} .city .win{fill:var(--winC)} .sig{fill:none;stroke:var(--city);stroke-width:2.5;stroke-linecap:round} circle.sig{fill:#c4472c;stroke:none}
+.tr circle{fill:var(--treeC)} .tr rect,.pn rect{fill:var(--trunk)} .pn path{fill:var(--treeDk)}
+.compass circle{fill:var(--card);opacity:.85;stroke:var(--line)} .compass path{fill:var(--mute)} .compass .n{fill:var(--bad)} .compass text{font-size:13px;font-weight:700;fill:var(--ink)}
+.region{font-family:Georgia,"Times New Roman",serif;font-style:italic;font-size:23px;fill:var(--ink);opacity:.8;paint-order:stroke;stroke:var(--paper);stroke-width:5px;stroke-linejoin:round;letter-spacing:.6px}
+.region.small{font-size:17px}
+.trail{stroke:#7a5a2f;opacity:.95}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .g-forum,:root:not([data-theme=light]) .g-archiv,:root:not([data-theme=light]) .g-werk,:root:not([data-theme=light]) .g-netz{opacity:.16}}
+:root[data-theme=dark] .g-forum,:root[data-theme=dark] .g-archiv,:root[data-theme=dark] .g-werk,:root[data-theme=dark] .g-netz{opacity:.16}
 </style>
 </head>
 <body>
@@ -639,6 +661,70 @@ function curve(a, b, bend) {
   return { d: `M${x1},${y1} Q${cx},${cy} ${x2},${y2}`, mx: (x1 + 2 * cx + x2) / 4, my: (y1 + 2 * cy + y2) / 4 };
 }
 const BEND = [-70, 150, -60, -80, 120, 130];
+function scenery() {
+  const tree = (x, y, s = 1) => `<g class="tr"><rect x="${x - 2 * s}" y="${y}" width="${4 * s}" height="${9 * s}"/><circle cx="${x}" cy="${y - 4 * s}" r="${11 * s}"/><circle cx="${x - 6 * s}" cy="${y}" r="${7 * s}"/><circle cx="${x + 7 * s}" cy="${y - 1 * s}" r="${7 * s}"/></g>`;
+  const pine = (x, y, s = 1) => `<g class="pn"><rect x="${x - 2 * s}" y="${y}" width="${4 * s}" height="${7 * s}"/><path d="M${x},${y - 26 * s} L${x + 11 * s},${y} L${x - 11 * s},${y} Z"/></g>`;
+  const forest = (pts, f = tree) => pts.map(([x, y, s]) => f(x, y, s)).join("");
+  const col = (x, y, h, w = 9) => `<rect x="${x - w / 2}" y="${y - h}" width="${w}" height="${h}"/>`;
+  const temple = (x, y, w, h, n) => { const cw = w / n; return `<g class="stone">
+      <rect x="${x - 6}" y="${y}" width="${w + 12}" height="6"/><rect x="${x - 12}" y="${y + 6}" width="${w + 24}" height="6"/>
+      ${Array.from({ length: n }, (_, i) => col(x + cw * (i + .5), y, h, cw * .45)).join("")}
+      <rect x="${x - 4}" y="${y - h - 7}" width="${w + 8}" height="7"/><path d="M${x - 8},${y - h - 7} L${x + w / 2},${y - h - 7 - w * .28} L${x + w + 8},${y - h - 7} Z"/></g>`; };
+  const island = (x, y, r) => `<path class="sand" d="M${x - r},${y + 4} C${x - r},${y - r * .8} ${x + r},${y - r * .9} ${x + r},${y + 2} C${x + r},${y + r * .75} ${x - r},${y + r * .8} ${x - r},${y + 4} Z"/><path class="land" d="M${x - r + 8},${y + 3} C${x - r + 8},${y - r * .6} ${x + r - 8},${y - r * .7} ${x + r - 8},${y + 2} C${x + r - 8},${y + r * .55} ${x - r + 8},${y + r * .6} ${x - r + 8},${y + 3} Z"/>`;
+  const waves = pts => pts.map(([x, y]) => `<path class="wv" d="M${x},${y} q6,-5 12,0 t12,0"/>`).join("");
+  return `
+  <defs><clipPath id="mapclip"><rect width="1200" height="780" rx="16"/></clipPath></defs>
+  <g clip-path="url(#mapclip)">
+    <rect class="sea" width="1200" height="780"/>
+    ${waves([[60,40],[200,30],[420,26],[700,22],[1150,60],[1160,250],[1050,40],[30,330],[20,520]])}
+    <path class="coast" d="M44,126 C120,72 260,58 380,78 C470,92 520,58 612,64 C720,72 800,46 902,56 C964,62 1004,82 1030,114 C1050,146 1030,206 1062,232 C1104,262 1172,252 1186,302 L1194,790 L28,790 C24,640 20,520 24,400 C20,260 30,170 44,126 Z"/>
+    <path class="land" d="M44,126 C120,72 260,58 380,78 C470,92 520,58 612,64 C720,72 800,46 902,56 C964,62 1004,82 1030,114 C1050,146 1030,206 1062,232 C1104,262 1172,252 1186,302 L1194,790 L28,790 C24,640 20,520 24,400 C20,260 30,170 44,126 Z" transform="translate(6,6) scale(.99)"/>
+    <ellipse class="hill" cx="250" cy="470" rx="230" ry="70"/><ellipse class="hill" cx="700" cy="530" rx="190" ry="50"/><ellipse class="hill" cx="160" cy="200" rx="140" ry="60"/>
+    <!-- Regionen -->
+    <path class="g-forum" d="M60,560 C120,520 260,540 330,580 C420,620 430,720 360,760 L60,770 C40,700 40,600 60,560 Z"/>
+    <path class="g-archiv" d="M150,250 C220,215 380,230 470,270 C520,300 470,380 400,430 C330,470 220,450 170,400 C120,350 110,280 150,250 Z"/>
+    <circle class="plaza" cx="470" cy="548" r="62"/><circle class="plaza2" cx="470" cy="548" r="48"/>
+    <path class="g-werk" d="M520,300 C580,240 700,220 800,250 C850,290 820,360 760,420 C700,470 600,470 560,430 C520,390 490,340 520,300 Z"/>
+    <path class="g-netz" d="M930,330 C1010,300 1150,310 1180,360 L1186,620 C1130,640 1040,620 990,560 C930,500 900,380 930,330 Z"/>
+    <!-- Gebirge, Fluss, See -->
+    <g class="mtn"><path class="m2" d="M760,262 L835,140 L880,200 L905,84 L948,170 L985,120 L1050,262 Z"/>
+      <path class="snow" d="M905,84 L922,118 L911,112 L903,124 L892,114 L886,120 Z"/><path class="snow" d="M835,140 L848,162 L838,158 L830,166 L824,158 Z"/><path class="snow" d="M985,120 L999,146 L989,141 L981,150 L974,142 Z"/></g>
+    <path class="riv" d="M955,250 C930,320 870,350 880,420 C890,480 820,520 830,600"/>
+    <path class="lake" d="M488,700 C488,630 600,598 760,598 C930,598 1040,640 1040,700 C1040,760 930,800 760,800 C600,800 488,760 488,700 Z"/>
+    ${waves([[530,740],[860,610],[1000,730],[720,758],[620,605]])}
+    ${island(560,676,50)}${island(665,634,46)}${island(770,680,50)}${island(870,634,46)}${island(965,684,48)}
+    <!-- Materialinsel -->
+    <path class="sand" d="M1050,150 C1050,95 1170,92 1172,150 C1174,205 1052,210 1050,150 Z"/><path class="land" d="M1062,150 C1062,108 1160,106 1160,150 C1160,193 1062,196 1062,150 Z"/>
+    <!-- Forum: Tempel und Ruine -->
+    ${temple(56,610,70,46,4)}
+    <g class="stone">${col(118,712,22)}<rect x="104" y="712" width="28" height="5"/>${col(270,522,18)}<rect x="258" y="522" width="24" height="5"/><rect x="284" y="515" width="16" height="7" transform="rotate(20 292 518)"/></g>
+    <!-- Archiv: Bibliothek mit Schriftrolle -->
+    ${temple(160,334,78,42,5)}
+    <g class="book"><rect x="183" y="276" width="32" height="10" rx="2"/><rect x="189" y="266" width="22" height="10" rx="2"/></g>
+    <!-- Agora: Säulenhalle -->
+    <g class="stone"><rect x="388" y="506" width="46" height="6"/>${[394,405,416,427].map(x => col(x, 540, 28, 5)).join("")}<rect x="384" y="540" width="54" height="5"/></g>
+    <!-- Werkstatt der Worte -->
+    <g class="werk" transform="translate(-20,-58)"><rect x="520" y="236" width="74" height="44"/><path class="roof" d="M516,236 L536,214 L556,236 L576,214 L598,236 Z"/>
+      <rect class="chim" x="580" y="200" width="9" height="20"/><path class="smoke" d="M584,196 c-8,-8 6,-12 -2,-22 c-6,-8 6,-12 2,-20"/>
+      <rect class="win" x="530" y="250" width="12" height="12"/><rect class="win" x="550" y="250" width="12" height="12"/><rect class="door" x="572" y="256" width="12" height="24"/>
+      <g class="gear" transform="translate(616,268)"><circle r="9"/>${[0,45,90,135].map(a => `<rect x="-2.5" y="-13" width="5" height="26" transform="rotate(${a})"/>`).join("")}<circle class="hole" r="3.5"/></g>
+      <path class="quill" d="M500,282 C506,262 520,252 534,248 C526,258 516,270 506,284 Z"/></g>
+    <!-- Netzstadt -->
+    <g class="city">${[[1060,392,48],[1082,366,74],[1106,384,56],[1130,356,84],[1154,388,52]].map(([x, y, h]) => `<rect x="${x}" y="${y}" width="22" height="${h}"/>${Array.from({ length: Math.floor(h / 14) }, (_, i) => `<rect class="win" x="${x + 5}" y="${y + 6 + i * 14}" width="4" height="6"/><rect class="win" x="${x + 13}" y="${y + 6 + i * 14}" width="4" height="6"/>`).join("")}`).join("")}
+      <rect x="1140" y="318" width="3" height="38"/><circle class="sig" cx="1141.5" cy="316" r="3"/><path class="sig" d="M1130,306 a16,16 0 0 1 23,0 M1124,298 a25,25 0 0 1 35,0"/></g>
+    <!-- Wälder -->
+    ${forest([[80,200,1],[108,214,.9],[136,196,1.1],[96,236,.8],[60,240,.9]])}
+    ${forest([[60,420,1],[86,444,.9],[54,470,.8]])}
+    ${forest([[580,505,.9],[612,518,1],[648,500,.8],[680,515,.9]])}
+    ${forest([[760,236,.9],[786,248,.8],[742,256,.7]], pine)}
+    ${forest([[850,430,.9],[870,456,.8],[912,520,.8],[930,545,.9]], pine)}
+    ${forest([[1100,270,.8],[1126,284,.9],[1160,276,.8]])}
+    ${forest([[430,720,.8],[455,745,.9],[1080,690,.8],[1110,720,.9]])}
+    <!-- Kompass -->
+    <g class="compass" transform="translate(60,62)"><circle r="22"/><path d="M0,-19 L5,0 L0,19 L-5,0 Z"/><path class="n" d="M0,-19 L5,0 L-5,0 Z"/><text y="-26" text-anchor="middle">N</text></g>
+  </g>`;
+}
+
 function svgMap() {
   const trail = [[[70,720],"l1"], ...ORDER.slice(0, -1).map((k, i) => [k, ORDER[i + 1]]), ["p5",[1150,690]]];
   const node = k => {
@@ -653,21 +739,13 @@ function svgMap() {
   };
   const col = (x, y, h) => `<g class="pillar"><rect x="${x - 6}" y="${y - h}" width="12" height="${h}"/><rect x="${x - 10}" y="${y - h - 6}" width="20" height="6"/><rect x="${x - 10}" y="${y}" width="20" height="5"/></g>`;
   return `<svg class="map" viewBox="0 0 1200 780" role="img" aria-label="Karte Republik der Worte">
-    <rect class="paper2" width="1200" height="780" rx="16"/>
-    <path class="land" d="M30,110 C160,40 420,40 560,70 C720,30 980,40 1170,90 L1180,600 C1110,600 1060,640 1030,700 L1010,770 L40,770 Z"/>
-    <ellipse class="wat" cx="760" cy="690" rx="260" ry="88"/><ellipse class="wat" cx="1110" cy="165" rx="80" ry="68"/>
-    <path class="contour" d="M760,250 C820,150 960,90 1080,130"/><path class="contour" d="M800,270 C860,190 960,150 1060,175"/>
-    <ellipse cx="270" cy="620" rx="210" ry="120" class="zone z1"/><ellipse cx="330" cy="350" rx="150" ry="120" class="zone z2"/>
-    <ellipse cx="620" cy="420" rx="160" ry="120" class="zone z3"/><ellipse cx="1030" cy="480" rx="140" ry="120" class="zone z4"/>
-    ${col(110,560,46)}${col(140,560,46)}${col(400,560,40)}${col(540,610,40)}${col(1060,640,34)}
-    <g class="archiv"><rect x="185" y="300" width="70" height="44"/><path d="M178,300 L220,270 L262,300 Z"/></g>
-    <g class="city">${[[1068,400,45],[1093,380,65],[1118,395,50],[1143,385,60]].map(([x,y,h]) => `<rect x="${x}" y="${y}" width="22" height="${h}"/>`).join("")}</g>
-    <text class="region" x="110" y="745">Forum</text><text class="region" x="185" y="250">Archiv</text>
-    <text class="region" x="600" y="220" text-anchor="middle">Werkstatt der Worte</text><text class="region" x="1118" y="368" text-anchor="middle">Netzstadt</text>
-    <text class="region" x="760" y="770" text-anchor="middle">Inseln der Kür</text><text class="region small" x="470" y="492" text-anchor="middle">Agora</text>
+    ${scenery()}
     ${trail.map(([a, b]) => `<path class="trail" d="${curve(a, b, 14).d}"/>`).join("")}
+    <text class="region" x="120" y="752">Forum</text><text class="region" x="199" y="246" text-anchor="middle">Archiv</text>
+    <text class="region" x="378" y="196" text-anchor="middle">Werkstatt der Worte</text><text class="region" x="1120" y="474" text-anchor="middle">Netzstadt</text>
+    <text class="region" x="760" y="772" text-anchor="middle">Inseln der Kür</text><text class="region small" x="470" y="482" text-anchor="middle">Agora</text>
+    <text class="region small" x="905" y="40" text-anchor="middle">Gipfel</text>
     <g transform="translate(70,720)"><circle r="16" fill="var(--teal)"/><text y="6" text-anchor="middle" style="fill:#fff;font-weight:700;font-size:16px">27.1.</text></g>
-    <g class="summit"><path d="M800,240 L905,92 L1010,240 Z" fill="#9aa6b6" opacity=".55"/></g>
     <g transform="translate(1150,690)"><path d="M-22,14 L0,-22 L22,14 Z" fill="var(--bad)"/><text x="32" y="42" text-anchor="end" style="font-weight:700;font-size:15px;fill:var(--ink)">Abi-Training ab 10.03.</text></g>
     ${LINKS.map(([a, b], i) => `<path class="link${i === activeLink ? " on" : ""}" d="${curve(a, b, BEND[i]).d}"/>`).join("")}
     ${Object.keys(POS).map(node).join("")}
