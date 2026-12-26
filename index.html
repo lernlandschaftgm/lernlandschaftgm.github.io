@@ -5,54 +5,63 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Lernlandschaft Deutsch · Dein Weg durch die Schule</title>
 <style>
-:root{color-scheme:light dark;--paper:#f2efe6;--ink:#16302e;--mute:#566966;--line:#d3cbb7;--card:#fff;--teal:#0e5552;--teal2:#2f8580;--amber:#f0a92e;--trail:#8b6d3f;
---meadow:#e3edcf;--forest:#cfe0c8;--water:#cfe7e8;--mount:#dde3ea}
-@media(prefers-color-scheme:dark){:root{--paper:#10201f;--ink:#e6f0ee;--mute:#9db5b1;--line:#2c4744;--card:#173230;--teal2:#5fb3ac;--trail:#c4a574;--meadow:#1c3324;--forest:#183026;--water:#173a3e;--mount:#1e2c38}}
+/* IDEA: eine illustrierte Landkarte statt einer Linie: Start an der Schule, Wörterwald (5–7), Brücke über den Textfluss (8–10) mit Hafen der Abschlüsse, Serpentinen hinauf zum Gipfel Abitur (11–13). Unter der Karte eine Liste für kleine Bildschirme. */
+:root{color-scheme:light dark;--paper:#f2efe6;--ink:#16302e;--mute:#566966;--line:#d3cbb7;--card:#fff;--teal:#0e5552;--teal2:#2f8580;--amber:#f0a92e;--trail:#7a5a2f;
+--grass:#dfe9c6;--grass2:#cfdeb0;--forestG:#c3d8b2;--tree:#7fa86e;--treeDk:#5b8a50;--trunk:#8a6a45;--water:#a9d0e2;--waterDk:#7fb3cc;--sand:#ecdcb0;--rock:#b8c0ca;--rockDk:#98a3b0;--snow:#fff;--soon:#8a9a97;--ober:#2e5e7e}
+@media(prefers-color-scheme:dark){:root{--paper:#10201f;--ink:#e6f0ee;--mute:#9db5b1;--line:#2c4744;--card:#173230;--teal2:#5fb3ac;--trail:#c4a574;
+--grass:#1d3326;--grass2:#22392b;--forestG:#1a2f23;--tree:#3e6b47;--treeDk:#2f5638;--trunk:#5a4632;--water:#1c3d57;--waterDk:#25506e;--sand:#3f3a2b;--rock:#3f4b58;--rockDk:#4f5c6a;--snow:#d8dee6;--soon:#5d6f6c;--ober:#5d8fb3}}
 *{box-sizing:border-box}
 body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.5 -apple-system,"SF Pro Text","Segoe UI",Roboto,Arial,sans-serif;overflow-x:hidden}
 header{position:relative;background:var(--teal);color:#fff;padding:30px max(4vw,16px) 64px;overflow:hidden}
-header .in{max-width:860px;margin:0 auto;position:relative;z-index:1}
+header .in{max-width:1100px;margin:0 auto;position:relative;z-index:1}
 h1{margin:0;font-size:clamp(30px,5vw,48px);line-height:1.05}
 h1 span{color:var(--amber)}
-header p{margin:10px 0 0;color:#cfe6e2;max-width:560px}
+header p{margin:10px 0 0;color:#cfe6e2;max-width:620px}
 .hills{position:absolute;left:0;right:0;bottom:-1px;width:100%;height:56px;display:block}
 .hills path{fill:var(--paper)}
 .sun{position:absolute;right:max(6vw,20px);top:22px;width:74px;height:74px;border-radius:50%;background:var(--amber);opacity:.9;box-shadow:0 0 0 12px #f0a92e33,0 0 0 26px #f0a92e1a}
-main{max-width:860px;margin:0 auto;padding:6px max(3vw,12px) 30px}
-.world{position:relative}
-svg.trail{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:1;overflow:visible}
-svg.trail path{fill:none;stroke:var(--trail);stroke-width:5;stroke-dasharray:2 12;stroke-linecap:round;opacity:.9}
-.region{position:relative;border-radius:34px;padding:46px 14px 18px;margin:14px 0}
-.region>h2{position:absolute;z-index:3;top:12px;left:18px;margin:0;padding:2px 10px;border-radius:10px;background:var(--card);font-size:14px;letter-spacing:.08em;text-transform:uppercase;color:var(--mute)}
-.region .deco{position:absolute;top:8px;right:18px;font-size:26px;letter-spacing:6px;opacity:.8;user-select:none}
-.meadow{background:var(--meadow)} .forest{background:var(--forest)} .water{background:var(--water)} .mount{background:var(--mount)}
-.stop{position:relative;z-index:2;display:flex;align-items:center;gap:16px;margin:34px 0;padding:0 4%}
-.stop:nth-child(even of .stop){flex-direction:row-reverse}
-.node{flex:0 0 auto;width:74px;height:74px;border-radius:50%;display:grid;place-items:center;font-size:28px;font-weight:800;color:#fff;background:#8a9a97;box-shadow:0 0 0 7px var(--card),0 8px 18px -8px #0008}
-.label{flex:0 1 330px;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:12px 16px;text-decoration:none;color:inherit;display:block}
-.label b{display:block;font-size:18px}
-.label small{color:var(--mute);font-size:14px}
-.soon .node{opacity:.75}
-.soon .label{color:var(--mute)} .soon .label b{color:var(--ink);opacity:.8}
-.live .node{background:var(--teal)}
-.live .label{border:2px solid var(--teal);box-shadow:0 14px 30px -20px #0e5552cc}
-.live .label:hover{transform:translateY(-2px)}
-.live .label:focus-visible{outline:3px solid var(--amber);outline-offset:3px}
-.go{display:inline-block;margin-top:8px;padding:6px 14px;border-radius:16px;background:var(--teal);color:#fff;font-weight:700;font-size:14px}
-.flag{position:absolute;top:-30px;left:50%;width:30px;height:34px;transform:translateX(-4px)}
-.ober .node{background:#5c7590}
-.live.ober .node{background:#2e5e7e}
-.goal{position:relative;z-index:2;display:flex;flex-direction:column;align-items:center;gap:4px;margin:30px 0 4px}
-.peak{width:150px;height:84px}
-.goal b{font-size:20px}
-.goal small{color:var(--mute);text-align:center;max-width:420px;display:block}
+main{max-width:1140px;margin:0 auto;padding:6px max(3vw,12px) 30px}
+.mapbox{background:var(--card);border:1px solid var(--line);border-radius:26px;padding:8px;box-shadow:0 16px 36px -26px #0e5552aa}
+svg.map{display:block;width:100%;height:auto;border-radius:20px}
+/* Karte */
+.bg{fill:var(--grass)} .g2{fill:var(--grass2)} .fg{fill:var(--forestG)}
+.tr circle{fill:var(--tree)} .tr rect,.pn rect{fill:var(--trunk)} .pn path{fill:var(--treeDk)}
+.river{fill:none;stroke:var(--water);stroke-linecap:round;stroke-linejoin:round} .riverE{fill:none;stroke:var(--waterDk);stroke-width:2;opacity:.5;stroke-dasharray:10 14}
+.sea{fill:var(--water)} .sand{fill:var(--sand)} .wv{fill:none;stroke:var(--waterDk);stroke-width:2.5;stroke-linecap:round}
+.rock1{fill:var(--rock);opacity:.7} .rock2{fill:var(--rockDk)} .snow{fill:var(--snow)}
+.trail{fill:none;stroke:var(--trail);stroke-width:6;stroke-dasharray:2 13;stroke-linecap:round}
+.trail2{fill:none;stroke:var(--trail);stroke-width:4;stroke-dasharray:2 11;stroke-linecap:round;opacity:.75}
+.bridge rect,.bridge path{fill:#a5764a;stroke:#6e4b2c;stroke-width:2}
+.school rect,.school path{stroke:#6e4b2c;stroke-width:2}
+.reg{font-family:Georgia,"Times New Roman",serif;font-style:italic;font-size:26px;fill:var(--ink);opacity:.82;paint-order:stroke;stroke:var(--paper);stroke-width:6px;stroke-linejoin:round;letter-spacing:.5px}
+.reg.s{font-size:19px}
+.cloud{fill:#fff;opacity:.75} @media(prefers-color-scheme:dark){.cloud{opacity:.12}}
+.st .disc{stroke:var(--card);stroke-width:6}
+.st.soon .disc{fill:var(--soon)} .st.live .disc{fill:var(--teal)} .st.ober.live .disc{fill:var(--ober)}
+.st .num{fill:#fff;font-weight:800;font-size:28px}
+.st .card{fill:var(--card);stroke:var(--line);stroke-width:1.5}
+.st.live .card{stroke:var(--teal);stroke-width:3}
+.st .t1{font-weight:700;font-size:20px;fill:var(--ink)} .st .t2{font-size:15px;fill:var(--mute)}
+.st .goBg{fill:var(--teal)} .st .goT{fill:#fff;font-weight:700;font-size:15px}
+.st.live{cursor:pointer} .st.live:hover .card,.st.live:focus .card{stroke-width:4}
+.st.live:focus{outline:none} .st.live:focus-visible .disc{stroke:var(--amber)}
+.pulse{fill:none;stroke:var(--amber);stroke-width:4;opacity:.8}
+@media(prefers-reduced-motion:no-preference){.pulse{animation:pl 2.4s ease-out infinite;transform-box:fill-box;transform-origin:center}@keyframes pl{0%{transform:scale(.85);opacity:.9}100%{transform:scale(1.45);opacity:0}}}
+/* Liste */
+.list{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:18px}
+@media(max-width:820px){.list{grid-template-columns:1fr}}
+.area{border-radius:22px;padding:14px 16px}
+.area h2{margin:0 0 8px;font-size:14px;letter-spacing:.08em;text-transform:uppercase;color:var(--mute)}
+.a1{background:var(--forestG)} .a2{background:color-mix(in srgb,var(--water) 55%,var(--paper))} .a3{background:color-mix(in srgb,var(--rock) 45%,var(--paper))}
+.row{display:flex;align-items:center;gap:12px;padding:8px 10px;border-radius:14px;background:var(--card);margin-top:8px;text-decoration:none;color:inherit;border:1px solid var(--line)}
+.row .n{flex:0 0 auto;width:38px;height:38px;border-radius:50%;display:grid;place-items:center;color:#fff;font-weight:800;background:var(--soon)}
+.row.live{border:2px solid var(--teal)} .row.live .n{background:var(--teal)} .a3 .row.live .n{background:var(--ober)}
+.row b{display:block;font-size:16px} .row small{color:var(--mute);font-size:13.5px;line-height:1.3;display:block}
+.row.live:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
+.goal{margin-top:10px;font-size:13.5px;color:var(--mute);line-height:1.4} .goal b{color:var(--ink)}
 .note{margin-top:22px;padding:14px 18px;border-radius:18px;border:2px dashed var(--line);color:var(--mute);font-size:14px;text-align:center}
 footer{text-align:center;color:var(--mute);font-size:13px;padding:6px 16px 30px}
-@media(prefers-reduced-motion:no-preference){
-.label{transition:transform .15s}
-.live .node{animation:bob 2.6s ease-in-out infinite}
-@keyframes bob{50%{transform:translateY(-5px)}}}
-@media(max-width:520px){.sun{width:46px;height:46px;top:-10px;right:-8px}.node{width:60px;height:60px;font-size:23px}.region .deco{font-size:20px;letter-spacing:3px}}
+@media(max-width:520px){.sun{width:46px;height:46px;top:-10px;right:-8px}}
 </style>
 </head>
 <body>
@@ -60,59 +69,109 @@ footer{text-align:center;color:var(--mute);font-size:13px;padding:6px 16px 30px}
   <div class="sun" aria-hidden="true"></div>
   <div class="in">
     <h1>Lernlandschaft <span>Deutsch</span></h1>
-    <p>Dein Weg durch die Schule – durch Wald, über den Fluss und auf die Berge. Jede Etappe hat ihr Ziel. Tippe auf deinen Jahrgang, dort findest du die Einheiten und Lernlandschaften.</p>
+    <p>Dein Weg durch die Schule: durch den Wörterwald, über den Textfluss und hinauf zum Gipfel. Jede Etappe hat ihr Ziel. Tippe auf deinen Jahrgang, dort findest du die Einheiten und Lernlandschaften.</p>
   </div>
   <svg class="hills" viewBox="0 0 1200 56" preserveAspectRatio="none" aria-hidden="true"><path d="M0,40 C150,10 300,10 450,34 C600,56 750,4 900,22 C1020,36 1110,30 1200,14 L1200,56 L0,56 Z"/></svg>
 </header>
 <main>
-<div class="world" id="world">
-  <svg class="trail" id="trail" aria-hidden="true"><path id="tp"/></svg>
-
-  <section class="region forest"><h2>Wörterwald</h2><span class="deco" aria-hidden="true">🌲🦊🍄</span>
-    <div class="stop soon"><span class="node">5</span><div class="label"><b>Jahrgang 5</b><small>Noch nichts online</small></div></div>
-    <div class="stop soon"><span class="node">6</span><div class="label"><b>Jahrgang 6</b><small>Noch nichts online</small></div></div>
-    <div class="stop soon"><span class="node">7</span><div class="label"><b>Jahrgang 7</b><small>Noch nichts online</small></div></div>
-  </section>
-
-  <section class="region water"><h2>Am Textfluss</h2><span class="deco" aria-hidden="true">🌊🐟⛵</span>
-    <div class="stop soon"><span class="node">8</span><div class="label"><b>Jahrgang 8</b><small>Noch nichts online</small></div></div>
-    <div class="stop live"><span class="node">9</span><a class="label" href="jg9.html"><b>Jahrgang 9</b><small>Gerade unterwegs: Lernlandschaft „Richtig schreiben“</small><br><span class="go">Los geht’s →</span></a></div>
-    <div class="stop soon"><span class="node">10</span><div class="label"><b>Jahrgang 10</b><small>Noch nichts online</small></div></div>
-    <div class="goal harbor">
-      <svg class="peak" viewBox="0 0 150 84" aria-hidden="true"><path d="M10,70 Q40,62 75,70 T140,70" fill="none" stroke="#5aa3a8" stroke-width="5" stroke-linecap="round"/><rect x="66" y="22" width="18" height="44" rx="3" fill="#f2efe6" stroke="#c4472c" stroke-width="4"/><rect x="66" y="34" width="18" height="8" fill="#c4472c"/><rect x="66" y="50" width="18" height="8" fill="#c4472c"/><path d="M62,22 L75,8 L88,22 Z" fill="#16302e"/><circle cx="75" cy="16" r="3" fill="#f0a92e"/><path d="M93,14 l26,-6 M93,20 l28,0" stroke="#f0a92e" stroke-width="3" stroke-linecap="round"/></svg>
-      <b>Hafen der Abschlüsse</b><small>Nach Klasse 9 oder 10: Hauptschul- oder Realschulabschluss oder Erweiterter Sekundarabschluss I.<br>Von hier geht es in Ausbildung und Beruf – oder weiter in die Oberstufe.</small>
-    </div>
-  </section>
-
-  <section class="region mount"><h2>Gipfelweg Oberstufe</h2><span class="deco" aria-hidden="true">⛰️🦅</span>
-    <div class="stop soon ober"><span class="node">11</span><div class="label"><b>Jahrgang 11</b><small>Einführungsphase · noch nichts online</small></div></div>
-    <div class="stop soon ober"><span class="node">12</span><div class="label"><b>Jahrgang 12</b><small>Qualifikationsphase · noch nichts online</small></div></div>
-    <div class="stop live ober"><span class="node">13</span><a class="label" href="jg13.html"><b>Jahrgang 13</b><small>Gerade unterwegs: Lernlandschaft „Tendenzen der Gegenwartssprache“</small><br><span class="go">Los geht’s →</span></a></div>
-    <div class="goal">
-      <svg class="peak" viewBox="0 0 150 84" aria-hidden="true"><path d="M8,82 L62,20 L80,40 L96,24 L142,82 Z" fill="#8fa9a5"/><path d="M50,34 L62,20 L74,34 L67,31 L62,37 L56,31 Z" fill="#fff"/><path d="M62,20 V0 L84,7 L62,14" fill="#c4472c"/></svg>
-      <b>Gipfel Abitur</b><small>Nach Klasse 12 auch mit dem schulischen Teil der Fachhochschulreife.</small>
-    </div>
-  </section>
-</div>
-<p class="note">Diese Seiten speichern keine Namen und schicken keine Daten weg. Was du in einer Lernlandschaft abhakst, bleibt nur auf deinem Gerät.</p>
+  <div class="mapbox"><div id="map"></div></div>
+  <div class="list" id="list"></div>
+  <p class="note">Diese Seiten speichern keine Namen und schicken keine Daten weg. Was du in einer Lernlandschaft abhakst, bleibt nur auf deinem Gerät.</p>
 </main>
 <footer>Erstellt von Arne Grahs mit Unterstützung von Claude (Anthropic)</footer>
 <script>
-(function(){
-  var world=document.getElementById('world'), svg=document.getElementById('trail'), p=document.getElementById('tp');
-  function draw(){
-    var wr=world.getBoundingClientRect(), stops=world.querySelectorAll('.stop,.goal'), P=[];
-    [].forEach.call(stops,function(s){var n=s.querySelector('.node,.peak'),r=n.getBoundingClientRect(),sr=s.getBoundingClientRect();P.push({x:r.left-wr.left+r.width/2,y:r.top-wr.top+r.height/2,t:sr.top-wr.top,b:sr.bottom-wr.top,g:s.classList.contains('goal')})});
-    if(P.length<2)return;
-    svg.setAttribute('viewBox','0 0 '+wr.width+' '+wr.height);
-    var d='M'+P[0].x+','+P[0].y;
-    for(var i=1;i<P.length;i++){var a=P[i-1],c=P[i];if(a.g){a={x:a.x,y:a.b+4,b:a.b+4};d+=' M'+a.x+','+a.y}var my=(a.b+c.t)/2,dx=c.x-a.x,s=dx>0?1:-1,r=Math.min(26,Math.abs(dx)/2,my-a.y,c.y-my);
-      if(Math.abs(dx)<2){d+=' V'+c.y;continue}
-      d+=' V'+(my-r)+' Q'+a.x+','+my+' '+(a.x+s*r)+','+my+' H'+(c.x-s*r)+' Q'+c.x+','+my+' '+c.x+','+(my+r)+' V'+c.y}
-    p.setAttribute('d',d);
-  }
-  draw(); addEventListener('resize',draw); addEventListener('load',draw);
-})();
+/* ===== Hier pflegst du die Jahrgänge: href und live eintragen, sobald etwas online ist ===== */
+const ST = [
+  { n: 5,  area: 1, x: 205,  y: 718, side: "r", sub: "Noch nichts online" },
+  { n: 6,  area: 1, x: 425,  y: 805, side: "r", sub: "Noch nichts online" },
+  { n: 7,  area: 1, x: 300,  y: 598, side: "r", sub: "Noch nichts online" },
+  { n: 8,  area: 2, x: 468,  y: 500, side: "t", sub: "Noch nichts online" },
+  { n: 9,  area: 2, x: 690,  y: 556, side: "r", sub: "Jetzt: „Richtig schreiben“", href: "jg9.html", live: true },
+  { n: 10, area: 2, x: 870,  y: 718, side: "l", sub: "Noch nichts online" },
+  { n: 11, area: 3, x: 1045, y: 606, side: "b", sub: "Einführungsphase" },
+  { n: 12, area: 3, x: 1092, y: 448, side: "l", sub: "Qualifikationsphase" },
+  { n: 13, area: 3, x: 880,  y: 318, side: "l", sub: "Jetzt: „Gegenwartssprache“", href: "jg13.html", live: true },
+];
+const AREAS = { 1: "Wörterwald", 2: "Am Textfluss", 3: "Gipfelweg Oberstufe" };
+const LONG = { 9: "Gerade unterwegs: Lernlandschaft „Richtig schreiben“", 13: "Gerade unterwegs: Lernlandschaft „Tendenzen der Gegenwartssprache“", 11: "Einführungsphase · noch nichts online", 12: "Qualifikationsphase · noch nichts online" };
+/* ======================================================================================== */
+
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+function smooth(P) { let d = `M${P[0][0]},${P[0][1]}`; for (let i = 0; i < P.length - 1; i++) { const p0 = P[i - 1] || P[i], p1 = P[i], p2 = P[i + 1], p3 = P[i + 2] || p2;
+  d += ` C${p1[0] + (p2[0] - p0[0]) / 6},${p1[1] + (p2[1] - p0[1]) / 6} ${p2[0] - (p3[0] - p1[0]) / 6},${p2[1] - (p3[1] - p1[1]) / 6} ${p2[0]},${p2[1]}`; } return d; }
+const tree = (x, y, s = 1) => `<g class="tr"><rect x="${x - 2.5 * s}" y="${y}" width="${5 * s}" height="${11 * s}"/><circle cx="${x}" cy="${y - 5 * s}" r="${13 * s}"/><circle cx="${x - 8 * s}" cy="${y + 1}" r="${8 * s}"/><circle cx="${x + 8 * s}" cy="${y}" r="${8 * s}"/></g>`;
+const pine = (x, y, s = 1) => `<g class="pn"><rect x="${x - 2.5 * s}" y="${y}" width="${5 * s}" height="${9 * s}"/><path d="M${x},${y - 34 * s} L${x + 14 * s},${y} L${x - 14 * s},${y} Z"/></g>`;
+const many = (f, pts) => pts.map(p => f(...p)).join("");
+const cloud = (x, y, s) => `<g class="cloud"><ellipse cx="${x}" cy="${y}" rx="${40 * s}" ry="${14 * s}"/><ellipse cx="${x - 16 * s}" cy="${y - 9 * s}" rx="${18 * s}" ry="${14 * s}"/><ellipse cx="${x + 12 * s}" cy="${y - 12 * s}" rx="${22 * s}" ry="${16 * s}"/></g>`;
+const wv = pts => pts.map(([x, y]) => `<path class="wv" d="M${x},${y} q8,-6 16,0 t16,0"/>`).join("");
+
+function station(s) {
+  const R = 34, t1 = "Jahrgang " + s.n, w = Math.max(t1.length * 11, s.sub.length * 8.3) + 30, h = s.live ? 92 : 58;
+  let cx, cy;
+  if (s.side === "r") { cx = s.x + R + 14; cy = s.y - h / 2 } else if (s.side === "l") { cx = s.x - R - 14 - w; cy = s.y - h / 2 } else if (s.side === "t") { cx = s.x - w / 2; cy = s.y - R - 12 - h } else { cx = s.x - w / 2; cy = s.y + R + 12 }
+  const body = `${s.live ? `<circle class="pulse" cx="${s.x}" cy="${s.y}" r="${R + 6}"/>` : ""}
+    <circle class="disc" cx="${s.x}" cy="${s.y}" r="${R}"/><text class="num" x="${s.x}" y="${s.y + 10}" text-anchor="middle">${s.n}</text>
+    <rect class="card" x="${cx}" y="${cy}" width="${w}" height="${h}" rx="16"/>
+    <text class="t1" x="${cx + 15}" y="${cy + 26}">${t1}</text><text class="t2" x="${cx + 15}" y="${cy + 47}">${esc(s.sub)}</text>
+    ${s.live ? `<rect class="goBg" x="${cx + 15}" y="${cy + 58}" width="112" height="24" rx="12"/><text class="goT" x="${cx + 71}" y="${cy + 75}" text-anchor="middle">Los geht’s →</text>` : ""}`;
+  const cls = `st ${s.live ? "live" : "soon"}${s.area === 3 ? " ober" : ""}`;
+  return s.live ? `<a href="${s.href}" class="${cls}" aria-label="${t1}: ${esc(LONG[s.n] || s.sub)}">${body}</a>` : `<g class="${cls}" aria-hidden="true">${body}</g>`;
+}
+
+function map() {
+  const P = { start: [96, 800], b: [566, 512], top: [760, 104] }, S = Object.fromEntries(ST.map(s => [s.n, [s.x, s.y]]));
+  const way = [P.start, S[5], S[6], S[7], S[8], P.b, S[9], S[10], S[11], S[12], [1010, 380], S[13], [800, 230], [705, 190], P.top];
+  const river = [[640, 240], [610, 330], [575, 430], [566, 512], [585, 610], [650, 700], [760, 790], [900, 900]];
+  return `<svg class="map" viewBox="0 0 1200 880" role="img" aria-label="Karte: Dein Weg durch die Schule von Jahrgang 5 bis zum Abitur">
+  <rect class="bg" width="1200" height="880"/>
+  <ellipse class="g2" cx="230" cy="190" rx="260" ry="110"/><ellipse class="g2" cx="420" cy="330" rx="200" ry="70"/>
+  <ellipse class="sand" cx="250" cy="250" rx="96" ry="44"/><ellipse class="sea" cx="250" cy="250" rx="84" ry="34"/>${wv([[225, 245], [262, 258]])}
+  <g transform="translate(120,330)"><rect x="-8" y="-40" width="16" height="40" fill="#d9c49a" stroke="#6e4b2c" stroke-width="2"/><path d="M-11,-40 L0,-52 L11,-40 Z" fill="#a0522d"/><g stroke="#6e4b2c" stroke-width="4" stroke-linecap="round"><path d="M0,-44 l-22,-20 M0,-44 l22,-20 M0,-44 l-22,22 M0,-44 l22,22"/></g></g>
+  <text class="reg s" x="250" y="318" text-anchor="middle">Lesesee</text>
+  ${cloud(140, 70, 1.2)}${cloud(420, 50, .9)}${cloud(1120, 70, 1)}
+  <!-- Gebirge -->
+  <path class="rock1" d="M520,330 L600,200 L650,250 L760,90 L850,190 L930,130 L1030,220 L1110,150 L1200,230 L1200,520 C1100,500 1000,470 900,440 C800,410 650,380 520,330 Z"/>
+  <path class="rock2" d="M640,300 L760,90 L830,170 L790,240 L860,300 Z" opacity=".55"/><path class="rock2" d="M960,360 L1030,220 L1080,290 L1110,150 L1200,260 L1200,420 Z" opacity=".5"/>
+  <path class="snow" d="M760,90 L786,130 L770,124 L760,140 L748,126 L734,132 Z"/><path class="snow" d="M930,130 L950,162 L937,157 L928,170 L918,158 L910,163 Z"/><path class="snow" d="M1110,150 L1130,182 L1118,177 L1109,190 L1100,178 L1092,183 Z"/><path class="snow" d="M600,200 L615,224 L604,220 L597,230 L590,221 L584,225 Z"/>
+  ${many(pine, [[560, 360, .8], [600, 380, .9], [990, 470, .8], [1150, 500, .9], [1180, 540, .8], [700, 400, .7]])}
+  <!-- Wald -->
+  <path class="fg" d="M0,470 C120,430 260,470 360,520 C420,560 430,640 470,700 C510,760 520,830 500,880 L0,880 Z"/>
+  ${many(tree, [[40, 520, 1], [72, 552, .9], [118, 520, 1.1], [150, 570, .9], [60, 610, 1], [110, 640, .8], [40, 690, .9], [190, 520, .8], [240, 545, .9]])}
+  ${many(pine, [[410, 640, 1], [440, 680, .9], [395, 700, .8], [460, 740, .9], [30, 780, .9], [470, 820, .8], [230, 840, .9], [300, 860, .8], [150, 860, .9]])}
+  ${many(tree, [[250, 410, .9], [300, 430, .8], [90, 400, .9], [50, 430, .8], [380, 220, .8], [420, 240, .9], [120, 260, .9], [170, 280, .8]])}
+  <!-- Fluss und Meer -->
+  <path class="river" stroke-width="30" d="${smooth(river)}"/><path class="riverE" d="${smooth(river)}"/>
+  <path class="sand" d="M860,880 C930,820 1040,770 1200,740 L1200,880 Z"/><path class="sea" d="M900,880 C960,830 1060,795 1200,770 L1200,880 Z"/>
+  ${wv([[1000, 850], [1100, 820], [1140, 858], [940, 872]])}
+  <g transform="translate(1110,770)"><rect x="-9" y="-46" width="18" height="46" rx="3" fill="#f2efe6" stroke="#c4472c" stroke-width="3"/><rect x="-9" y="-36" width="18" height="7" fill="#c4472c"/><rect x="-9" y="-20" width="18" height="7" fill="#c4472c"/><path d="M-13,-46 L0,-60 L13,-46 Z" fill="#16302e"/><circle cy="-52" r="3" fill="#f0a92e"/><path d="M16,-54 l26,-8 M16,-48 l30,0" stroke="#f0a92e" stroke-width="3" stroke-linecap="round"/></g>
+  <!-- Brücke -->
+  <g class="bridge" transform="rotate(14 566 512)"><rect x="536" y="503" width="62" height="16" rx="3"/><path d="M536,503 Q567,484 598,503" fill="none"/></g>
+  <!-- Schule (Start) -->
+  <g class="school" transform="translate(70,810)"><rect x="-30" y="-36" width="60" height="36" fill="#d9a066"/><path d="M-36,-36 L0,-62 L36,-36 Z" fill="#a0522d"/><rect x="-6" y="-18" width="12" height="18" fill="#6e4b2c"/><rect x="-22" y="-28" width="10" height="9" fill="#f4e3b0"/><rect x="12" y="-28" width="10" height="9" fill="#f4e3b0"/><path d="M0,-62 V-82 L18,-76 L0,-70" fill="#c4472c" stroke="none"/></g>
+  <!-- Wege -->
+  <path class="trail" d="${smooth(way)}"/><path class="trail2" d="${smooth([S[10], [960, 760], [1080, 772]])}"/>
+  <!-- Gipfelflagge -->
+  <g transform="translate(760,92)"><path d="M0,0 V-38 L26,-30 L0,-22" fill="#c4472c" stroke="#7a2a1a" stroke-width="2"/></g>
+  <!-- Beschriftung -->
+  <text class="reg" x="130" y="478" text-anchor="middle">Wörterwald</text>
+  <text class="reg" x="548" y="670" transform="rotate(62 548 670)" text-anchor="middle">Textfluss</text>
+  <text class="reg" x="1040" y="352" text-anchor="middle">Gipfelweg</text><text class="reg s" x="1040" y="376" text-anchor="middle">Oberstufe</text>
+  <text class="reg" x="640" y="62" text-anchor="middle">Gipfel Abitur</text>
+  <text class="reg s" x="1010" y="866" text-anchor="middle">Hafen der Abschlüsse</text>
+  <text class="reg s" x="70" y="864" text-anchor="middle">Start</text>
+  ${ST.map(station).join("")}
+</svg>`;
+}
+
+function list() {
+  return [1, 2, 3].map(a => `<section class="area a${a}"><h2>${AREAS[a]}</h2>${ST.filter(s => s.area === a).map(s => s.live
+      ? `<a class="row live" href="${s.href}"><span class="n">${s.n}</span><span><b>Jahrgang ${s.n}</b><small>${esc(LONG[s.n] || s.sub)}</small></span></a>`
+      : `<div class="row"><span class="n">${s.n}</span><span><b>Jahrgang ${s.n}</b><small>${esc(LONG[s.n] || s.sub)}</small></span></div>`).join("")}
+    ${a === 2 ? `<p class="goal"><b>Hafen der Abschlüsse:</b> Nach Klasse 9 oder 10 Hauptschul- oder Realschulabschluss oder Erweiterter Sekundarabschluss I. Von hier geht es in Ausbildung und Beruf oder weiter in die Oberstufe.</p>` : ""}
+    ${a === 3 ? `<p class="goal"><b>Gipfel Abitur:</b> Nach Klasse 12 auch mit dem schulischen Teil der Fachhochschulreife.</p>` : ""}</section>`).join("");
+}
+document.getElementById("map").innerHTML = map();
+document.getElementById("list").innerHTML = list();
 </script>
 </body>
 </html>
