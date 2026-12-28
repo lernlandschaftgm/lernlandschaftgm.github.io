@@ -211,6 +211,13 @@ details.expl[open]>summary{border-bottom:1px solid var(--line)}
 .trail{stroke:#7a5a2f;opacity:.95}
 @media(prefers-color-scheme:dark){:root:not([data-theme=light]) .g-forum,:root:not([data-theme=light]) .g-archiv,:root:not([data-theme=light]) .g-werk,:root:not([data-theme=light]) .g-netz{opacity:.16}}
 :root[data-theme=dark] .g-forum,:root[data-theme=dark] .g-archiv,:root[data-theme=dark] .g-werk,:root[data-theme=dark] .g-netz{opacity:.16}
+.mode{display:grid;grid-template-columns:1fr 1fr;gap:10px}@media(max-width:600px){.mode{grid-template-columns:1fr}}
+.modeb{appearance:none;text-align:left;border:2px solid var(--line);background:var(--card);color:var(--ink);border-radius:16px;padding:14px;font:inherit;cursor:pointer}
+.modeb b{display:block;font-size:17px}.modeb small{display:block;color:var(--mute);font-size:14px;margin-top:3px}
+.modeb.game{border-color:var(--amber)}.modeb:hover,.modeb:focus-visible{border-color:var(--teal);outline:none}
+.ghud{display:flex;gap:16px;justify-content:space-between;font-size:15px;color:var(--mute);font-variant-numeric:tabular-nums}.ghud b{color:var(--ink)}
+.gtimer{height:8px;border-radius:4px;background:var(--line);overflow:hidden;margin:6px 0 4px}.gtimer i{display:block;height:100%;width:100%;background:var(--amber);transition:width .1s linear}
+.gplus{color:var(--amber);font-weight:800}.gpts{font-size:40px;font-weight:800;margin:0;color:var(--amber)}
 </style>
 </head>
 <body>
@@ -813,30 +820,52 @@ function jobView(k) {
 /* ---------- Training ---------- */
 function quiz(k, T, p) {
   const box = document.getElementById("qbox"), items = T.items.map(it => it.length === 3 ? [it[0], T.opts, it[1], it[2]] : it);
-  let i = 0, score = 0, answered = false, res = [];
+  const HSK = KEY + "-spiel", TIME = 15; let HS = {}; try { HS = JSON.parse(localStorage.getItem(HSK) || "{}") } catch (e) { HS = {} }
+  let i = 0, score = 0, answered = false, res = [], game = false, pts = 0, streak = 0, best = 0, t0 = 0, tick = null;
+  const intro = () => {
+    clearInterval(tick);
+    box.innerHTML = `<p class="muted" style="margin:0 0 10px">Wie willst du trainieren? Für den Fortschritt zählen beide Modi gleich.</p><div class="mode">
+      <button class="modeb" id="calm"><b>Ruhig üben</b><small>ohne Zeitdruck, mit Erklärung nach jeder Frage</small></button>
+      <button class="modeb game" id="play"><b>Spielmodus</b><small>${TIME} Sekunden pro Frage, Punkte für Tempo, Serienbonus${HS[k] ? ` · dein Rekord: ${HS[k]}` : ""}</small></button></div>`;
+    document.getElementById("calm").onclick = () => begin(false); document.getElementById("play").onclick = () => begin(true);
+  };
+  const begin = g => { game = g; i = 0; score = 0; res = []; pts = 0; streak = 0; best = 0; draw() };
   const draw = () => {
+    clearInterval(tick);
     if (i >= items.length) {
       const st = score >= 9 ? 3 : score >= 7 ? 2 : score >= 5 ? 1 : 0;
       if (p.tr == null || score > p.tr) p.tr = score;
       if (score >= 7) p.steps.training = true; save();
+      let rec = "";
+      if (game) { const neu = !HS[k] || pts > HS[k]; if (neu) { HS[k] = pts; try { localStorage.setItem(HSK, JSON.stringify(HS)) } catch (e) {} }
+        rec = `<p class="gpts">${pts} Punkte</p><p class="muted" style="margin:0 0 6px">${neu ? "Neuer Rekord!" : `Dein Rekord: ${HS[k]}`} · längste Serie: ${best}</p>` }
       app.querySelectorAll('.chip[data-s="training"]').forEach(c => c.setAttribute("aria-pressed", !!p.steps.training));
-      box.innerHTML = `<div class="end"><div class="stars">${[0,1,2].map(n => `<span class="${n < st ? "" : "off"}">★</span>`).join("")}</div><p style="font-size:20px;font-weight:700;margin:6px 0">${score} von ${items.length} richtig</p>
-        <p class="muted">${score >= 7 ? "Stark! Das Training ist abgehakt." : "Ab 7 richtigen Antworten hakt sich das Training ab. Lies dir die Erklärungen noch einmal durch."}</p><button class="btn main" id="again">Noch einmal</button></div>`;
-      document.getElementById("again").onclick = () => { i = 0; score = 0; res = []; draw() }; return;
+      box.innerHTML = `<div class="end">${rec}<div class="stars">${[0,1,2].map(n => `<span class="${n < st ? "" : "off"}">★</span>`).join("")}</div><p style="font-size:20px;font-weight:700;margin:6px 0">${score} von ${items.length} richtig</p>
+        <p class="muted">${score >= 7 ? "Stark! Das Training ist abgehakt." : "Ab 7 richtigen Antworten hakt sich das Training ab. Lies dir die Erklärungen noch einmal durch."}</p>
+        <div class="gctrl" style="justify-content:center"><button class="btn main" id="again">Noch einmal</button><button class="btn" id="switch">Modus wechseln</button></div></div>`;
+      document.getElementById("again").onclick = () => begin(game); document.getElementById("switch").onclick = intro; return;
     }
     const [q, opts0, a0, ex] = items[i]; answered = false;
     const ordr = opts0.map((_, n) => n); if (T.opts !== opts0 || !T.opts) for (let m = ordr.length - 1; m > 0; m--) { const r = Math.floor(Math.random() * (m + 1)); [ordr[m], ordr[r]] = [ordr[r], ordr[m]] }
     const opts = ordr.map(n => opts0[n]), a = ordr.indexOf(a0);
-    box.innerHTML = `<div class="dots">${items.map((_, n) => `<i class="${n < res.length ? (res[n] ? "ok" : "bad") : n === i ? "now" : ""}"></i>`).join("")}</div>
+    box.innerHTML = `${game ? `<div class="ghud"><span>Punkte <b>${pts}</b></span><span>Serie <b>${streak}</b></span><span id="gsec">${TIME} s</span></div><div class="gtimer"><i id="gbar"></i></div>` : ""}
+      <div class="dots">${items.map((_, n) => `<i class="${n < res.length ? (res[n] ? "ok" : "bad") : n === i ? "now" : ""}"></i>`).join("")}</div>
       <div class="qq">${esc(q)}</div><div class="qopts">${opts.map((o, n) => `<button class="qo" data-n="${n}">${esc(o)}</button>`).join("")}</div><div id="qfb"></div>`;
-    box.querySelectorAll(".qo").forEach(b => b.onclick = () => {
-      if (answered) return; answered = true; const n = +b.dataset.n, ok = n === a; if (ok) score++; res.push(ok);
-      box.querySelectorAll(".qo").forEach(x => { const m = +x.dataset.n; if (m === a) x.classList.add(ok || m !== n ? "should" : "ok"); if (m === n) x.classList.add(ok ? "ok" : "bad") });
-      document.getElementById("qfb").innerHTML = `<div class="fb ${ok ? "good" : "wrong"}"><b>${ok ? "Richtig." : "Nicht ganz."}</b> ${esc(ex)}</div><div class="gctrl"><button class="btn main" id="nx">${i + 1 < items.length ? "Weiter" : "Auswertung"}</button></div>`;
+    const answer = n => {
+      if (answered) return; answered = true; clearInterval(tick);
+      const ok = n === a, left = Math.max(0, TIME - (performance.now() - t0) / 1000); let gain = 0;
+      if (ok) score++; res.push(ok);
+      if (game) { if (ok) { streak++; best = Math.max(best, streak); gain = 100 + Math.round(50 * left / TIME) * (streak >= 3 ? 2 : 1); pts += gain } else streak = 0 }
+      box.querySelectorAll(".qo").forEach(x => { x.disabled = true; const m = +x.dataset.n; if (m === a) x.classList.add(ok || m !== n ? "should" : "ok"); if (m === n) x.classList.add(ok ? "ok" : "bad") });
+      const head = ok ? `Richtig.${game ? ` <span class="gplus">+${gain}</span>` : ""}` : n < 0 ? "Zeit abgelaufen." : "Nicht ganz.";
+      document.getElementById("qfb").innerHTML = `<div class="fb ${ok ? "good" : "wrong"}"><b>${head}</b> ${esc(ex)}${game && streak >= 3 ? ` <span class="muted">Serie ${streak}: doppelter Tempo-Bonus.</span>` : ""}</div><div class="gctrl"><button class="btn main" id="nx">${i + 1 < items.length ? "Weiter" : "Auswertung"}</button></div>`;
       document.getElementById("nx").onclick = () => { i++; draw() }; document.getElementById("nx").focus();
-    });
+    };
+    box.querySelectorAll(".qo").forEach(b => b.onclick = () => answer(+b.dataset.n));
+    if (game) { t0 = performance.now(); tick = setInterval(() => { const bar = document.getElementById("gbar"); if (!bar) { clearInterval(tick); return }
+      const left = Math.max(0, TIME - (performance.now() - t0) / 1000); bar.style.width = (left / TIME * 100) + "%"; document.getElementById("gsec").textContent = Math.ceil(left) + " s"; if (left <= 0) answer(-1) }, 100) }
   };
-  draw();
+  intro();
 }
 
 /* ---------- Lernjob 5: Höcke-Analyse ---------- */
