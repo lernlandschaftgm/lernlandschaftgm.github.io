@@ -521,7 +521,7 @@ p4: { code: "P4", title: "Denkmal der Schande?", way: "p", date: "Mo 01.03.", re
   flow: ["Strukturierte Kontroverse mit euren Thesen", "Kontrast: Erinnerungskultur bei Habeck und Höcke", "Grundsatz: Wir analysieren Sprache und Strategie. Wo Würde und Grundwerte verletzt werden, endet die Kontroverse."] },
 p5: { code: "P5", title: "Zerstört das Netz die Öffentlichkeit?", short: "Netz und Öffentlichkeit", way: "p", date: "Mo 08.03.", region: "Agora",
   q: "Zerstört das Netz die demokratische Öffentlichkeit, und sollen Parteien und Medien mit Rechtspopulisten diskutieren?",
-  prep: ["L6 erledigt", "deine Erörterung aus der Expertenstufe von L6"],
+  prep: ["L6 erledigt", "falls vorhanden: deine Erörterung aus der Vertiefung von L6"],
   flow: ["Einstieg: Umfrage Vertrauen in die Medien", "Positionen der Medienkritik: Kathrin Passig, Wolfgang Frühwald und Gerhard Lauer im Vergleich, mit Brücke zur Sprachverfallsdebatte aus Teil 1", "Pro-und-Contra-Debatte", "Feedback zu euren Höcke-Analysen in Gruppen: typische Stärken und Fehler", "Bilanz und Übergang zum Abi-Training"] },
 
 mi: { code: "M", title: "Materialinsel", way: "m", region: "Insel" },
@@ -543,9 +543,9 @@ links: [
 };
 
 const J = DATA.jobs, LINKS = DATA.links;
-const STEPS_L = [["start","Startcheck"],["basis","Basis"],["standard","Standard"],["experte","Experte"],["training","Training"],["gn","Gelingensnachweis"]];
+const STEPS_L = [["basis","Basis"],["standard","Standard"],["experte","Vertiefung"],["training","Training"],["start","Selbstcheck"],["gn","Gelingensnachweis"]];
 const STEPS_G = [["start","Vorbereitung"],["basis","Schreiben"],["standard","Checkliste"],["gn","Abgabe"]];
-const STEPHELP = {start:"Abschnitt 1",basis:"Stufe 3a",standard:"Stufe 3b",experte:"Stufe 3c",training:"Abschnitt 4",gn:"Classtime"};
+const STEPHELP = {start:"Abschnitt 5",basis:"Pflicht",standard:"Pflicht",experte:"freiwillig",training:"Abschnitt 4",gn:"Classtime"};
 const STEPHELP_G = {start:"25 Min.",basis:"90 Min.",standard:"20 Min.",gn:"FelloFish + Classtime"};
 const POS = {l1:[190,590],l2:[355,655],p1:[470,545],l3:[290,395],p2:[430,290],l4:[620,400],p3:[760,300],l5:[905,150],p4:[1030,255],l6:[1000,460],p5:[1110,565],
              mi:[1110,150],k1:[560,672],k2:[665,630],k3:[770,675],k4:[870,630],k5:[965,680]};
@@ -800,16 +800,17 @@ function jobView(k) {
     <p class="lab">Aufgaben</p><ol class="tasks">${g.tasks.map(t => `<li>${esc(t)}</li>`).join("")}</ol>
     <button class="btn sdone" data-s="${s}" aria-pressed="${!!p.steps[s]}">${p.steps[s] ? "✓ " : ""}${lab} erledigt</button></div>` };
   app.innerHTML = `${hero(k)}<div class="wrap">
-  <section class="sec"><h2><b>1</b>Starten</h2><p style="margin-top:0"><b>Ziel:</b> ${esc(j.goal)}</p>
-    <details class="rules"><summary>Startcheck: Was weißt du schon?</summary><ul>${j.start.map(q => `<li>${esc(q)}</li>`).join("")}</ul><p>Notiere deine Antworten kurz im Lernlogbuch.</p></details>
-    <p class="muted">Schätz dich ein, vorher und am Ende noch einmal.</p>${ikHTML(k)}</section>
+  <section class="sec"><h2><b>1</b>Einstieg</h2><p style="margin-top:0"><b>Ziel:</b> ${esc(j.goal)}</p>
+    <p class="lab" style="margin-bottom:4px">Leitfragen für diesen Lernjob</p><ul class="mat">${j.start.map(q => `<li>${esc(q)}</li>`).join("")}</ul>
+    <p class="muted" style="margin-bottom:0">Am Ende des Lernjobs kannst du diese Fragen beantworten. Notiere deine Antworten im Lernlogbuch.</p></section>
   <section class="sec"><h2><b>2</b>Erklärung holen</h2>${explainHTML(j.ex)}${j.extra === "habermas" ? HABERMAS : ""}<div class="cards">
     ${j.links.map(([t, u, s]) => `<div class="card"><h3>${esc(t)}</h3><span class="muted">${esc(s)}</span><a class="btn" href="${esc(u)}" target="_blank" rel="noopener">Öffnen</a></div>`).join("")}
     <div class="card"><h3>Rhetorik-Coach</h3><span class="muted">Frag nach oder lass dir etwas erklären. Der KI-Coach hilft dir in Schritten, ohne dir die Lösung vorzusagen.</span><a class="btn main" href="rhetorik-coach.html">Coach öffnen</a></div></div></section>
-  <section class="sec"><h2><b>3</b>Stufen</h2><p class="muted" style="margin-top:0">Basis ist Pflicht. Standard und Experte bauen darauf auf. Jede Stufe bringt einen Stern. Deine Ergebnisse hältst du im Lernlogbuch oder in FelloFish fest.</p>
-    <div class="stages">${stage("basis", "Basis")}${stage("standard", "Standard")}${stage("experte", "Experte")}</div></section>
-  <section class="sec" id="tr"><h2><b>4</b>Training · ${esc(j.train.name)}</h2><p class="muted" style="margin-top:0">10 Fragen mit Erklärung nach jeder Antwort. So oft du willst, die beste Vorbereitung auf den Gelingensnachweis.${p.tr != null ? ` Dein bestes Ergebnis: ${p.tr} von 10.` : ""}</p><div id="qbox" class="qbox"></div></section>
-  <section class="sec"><h2><b>5</b>Gelingensnachweis</h2><p style="margin:0">${esc(j.gn)}</p><p class="muted" style="margin:10px 0 0">Wenn du dich sicher fühlst, melde dich am Lehrertisch. Du bekommst den Code für Classtime. Hak vorher oben „Gelingensnachweis“ ab und erstelle auf der Karte unter „Fortschritt sichern“ deinen Code. Die letzte Classtime-Frage fragt danach. Das Ergebnis trägst du ins Lernlogbuch ein.</p></section>
+  <section class="sec"><h2><b>3</b>Stufen</h2><p class="muted" style="margin-top:0">Basis und Standard sind Pflicht, das brauchst du fürs Abitur. Die Vertiefung ist freiwillig: Sie führt in die Theorie und bringt einen Extra-Stern. Den Kern der Vertiefungen klären wir im Plenum. Jede Stufe bringt einen Stern. Deine Ergebnisse hältst du im Lernlogbuch oder in FelloFish fest.</p>
+    <div class="stages">${stage("basis", "Basis")}${stage("standard", "Standard")}${stage("experte", "Vertiefung")}</div></section>
+  <section class="sec" id="tr"><h2><b>4</b>Training · ${esc(j.train.name)}</h2><p class="muted" style="margin-top:0">10 Fragen mit Erklärung nach jeder Antwort, wahlweise ruhig oder im Spielmodus. So oft du willst, die beste Vorbereitung auf den Gelingensnachweis.${p.tr != null ? ` Dein bestes Ergebnis: ${p.tr} von 10.` : ""}</p><div id="qbox" class="qbox"></div></section>
+  <section class="sec"><h2><b>5</b>Selbstcheck</h2><p style="margin-top:0">Schätz dich ehrlich ein, bevor du den Gelingensnachweis machst. Zweimal „noch nicht“? Dann komm ins Coachinggespräch, bevor du ihn schreibst. Wenn du fertig bist, hak oben „Selbstcheck“ ab.</p>${ikHTML(k)}</section>
+  <section class="sec"><h2><b>6</b>Gelingensnachweis</h2><p style="margin:0">${esc(j.gn)}</p><p class="muted" style="margin:10px 0 0">Wenn du dich sicher fühlst, melde dich am Lehrertisch. Du bekommst den Code für Classtime. Hak vorher oben „Gelingensnachweis“ ab und erstelle auf der Karte unter „Fortschritt sichern“ deinen Code. Die letzte Classtime-Frage fragt danach. Das Ergebnis trägst du ins Lernlogbuch ein.</p></section>
   ${relHTML(k)}</div>`;
   bindChips(k); bindIk(k);
   app.querySelectorAll(".sdone").forEach(b => b.onclick = () => { const s = b.dataset.s, y = window.scrollY; p.steps[s] = !p.steps[s]; save(); render(); window.scrollTo(0, y) });
@@ -889,7 +890,7 @@ function hoeckeView(k) {
   const j = J[k], p = pj(k); app.className = "";
   const unlocked = !!p.steps.basis;
   app.innerHTML = `${hero(k)}<div class="wrap">
-  <section class="sec"><h2><b>1</b>Worum es geht</h2><p style="margin-top:0">${esc(j.goal)} Du schreibst allein, mit dem Wissen aus L1 bis L4. Es gibt keine Expertenstufe, dafür einen echten Schreibauftrag unter Abiturbedingungen.</p>${ikHTML(k)}
+  <section class="sec"><h2><b>1</b>Worum es geht</h2><p style="margin-top:0">${esc(j.goal)} Du schreibst allein, mit dem Wissen aus L1 bis L4. Es gibt keine Vertiefung, dafür einen echten Schreibauftrag unter Abiturbedingungen.</p>${ikHTML(k)}
     <div class="note"><b>Zum Umgang mit dieser Rede:</b> Wir untersuchen Sprache und Strategie, nicht die Person. Analyse heißt: genau beschreiben, belegen und deuten. Deine eigene Bewertung gehört begründet in den Schluss und ins Plenum am 01.03.</div></section>
   <section class="sec"><h2><b>2</b>Vorbereitung <span class="muted" style="font-size:15px;font-weight:400">25 Min.</span></h2>
     <ul class="mat"><li>Text der Rede mit Fußnoten und Quellenverzeichnis: auf EduMaps</li><li>Deine Recherche zur Redesituation aus L3</li><li>Spickzettel: Erklärung aus L2 und die Strategien aus <a href="#l4">L4</a></li></ul>
