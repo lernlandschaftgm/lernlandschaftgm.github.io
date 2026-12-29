@@ -137,6 +137,8 @@ details.expl[open]>summary{border-bottom:1px solid var(--line)}
 .exin h3:first-of-type{margin-top:10px}
 .exin h3 b{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--teal);color:#fff;font-size:15px}
 .f-page .exin h3 b{background:var(--amberDk)}
+.sinfo{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:10px 14px;margin:8px 0 4px}
+.vcard h3{font-size:16px}
 .ecards{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
 .ecard{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px}
 .ecard .wd{font-size:22px;font-weight:700;color:var(--teal2)} .f-page .ecard .wd{color:var(--amberDk)}
@@ -238,17 +240,16 @@ l1: { code: "L1", title: "Verständigung oder Strategie?", way: "l", region: "Fo
           "Was ist für dich ein Medium? Nenne drei Beispiele."],
   stages: {
     basis: { t: "Öffentlichkeit, Verständigung, Strategie", min: 45,
-      mat: [["Reader „Sprache in der Politik“, Teil 1: Verständigung und Strategie", null, "EduMaps"],
-            ["Erklärung unten auf dieser Seite (Abschnitt 2)", "#ex", ""]],
+      mat: [["Reader „Sprache in der Politik“, Teil 1: Verständigung und Strategie", null, "EduMaps"]],
       tasks: ["Erläutere den Unterschied zwischen öffentlicher und privater Kommunikation an je einem Beispiel aus deinem Alltag.",
-              "Stelle Merkmale verständigungsorientierter und strategischer Kommunikation in einer Tabelle gegenüber.",
-              "Erkläre den Begriff Mehrfachadressierung am Beispiel einer Bundestagsrede.",
-              "Definiere den Begriff Medium und ordne Marktplatzrede, Zeitung, Radio und TikTok den vier Medientypen zu (Erklärung, Karte 4)."] },
+              "Ordne drei Äußerungen aus dem Reader (Teil 1) der verständigungsorientierten oder der strategischen Kommunikation zu. Begründe jede Zuordnung mit zwei Merkmalen und mit Zitat.",
+              "Untersuche eine Bundestagsrede aus dem Reader auf Mehrfachadressierung: Bestimme mindestens drei Adressaten und belege jeden mit einer Textstelle.",
+              "Ordne Marktplatzrede, Zeitung, Radio und TikTok den vier Medientypen zu. Erläutere dann an zwei davon, wie das Medium verändert, wer spricht und wer antworten kann."] },
     standard: { t: "Funktionen politischer Sprache", min: 45,
       mat: [["Heiko Girnth: Einstieg Sprache und Politik (bpb)", BPB + "42678/einstieg-sprache-und-politik/", "8 Min."],
             ["Heiko Girnth: Funktionen politischer Sprache (bpb)", BPB + "42687/funktionen-politischer-sprache/", "7 Min."]],
       tasks: ["Fasse die Funktionen politischer Sprache nach Girnth in eigenen Worten zusammen (persuasiv, regulativ, integrativ, poskativ).",
-              "Ordne den drei Beispielen in der Erklärung (Karte 3) je eine Hauptfunktion zu und begründe deine Zuordnung.",
+              "Ordne den drei Beispielen zur Mehrfachadressierung aus der Erklärung (Abschnitt 2) je eine Hauptfunktion zu und begründe deine Zuordnung.",
               "Such dir einen aktuellen Social-Media-Post einer Politikerin oder eines Politikers. Analysiere, an wen er sich richtet und welche Funktion überwiegt."] },
     experte: { t: "Habermas: kommunikatives und strategisches Handeln", min: 45,
       mat: [["Kurztext Habermas", "#habermas", "auf dieser Seite"]],
@@ -292,28 +293,29 @@ l2: { code: "L2", title: "Werkzeugkasten Rhetorik", way: "l", region: "Forum", d
   stages: {
     basis: { t: "Ethos, Logos, Pathos und rhetorische Mittel", min: 45,
       mat: [["Arbeitsblatt „Die Rhetorik des Aristoteles“", "Arbeitsblatt_Rhetorik_des_Aristoteles.pdf", "PDF"],
-            ["Reader „Sprache in der Politik“: Material Rhetorik", null, "EduMaps"]],
-      tasks: ["Erkläre die drei Überzeugungsmittel nach Aristoteles und nenne zu jedem ein Beispiel aus der Politik.",
-              "Lege dir eine Tabelle mit 15 rhetorischen Mitteln an: Name, Beispiel, typische Wirkung.",
+            ["Reader „Sprache in der Politik“: Material Rhetorik", null, "EduMaps"],
+            ["John F. Kennedy: Rede vor dem Rathaus Schöneberg, 26.06.1963 (berlin.de)", "https://www.berlin.de/geschichte/john-f-kennedy-in-berlin/8481884-8481929-rede-john-f-kennedy-rathaus-schoeneberg.html", "Text"]],
+      tasks: ["Untersuche die Kennedy-Rede: Finde je eine Passage, in der Ethos, Logos oder Pathos überwiegt, und begründe deine Zuordnung.",
+              "Lege eine Tabelle mit mindestens zehn rhetorischen Mitteln an, die du in der Kennedy-Rede oder im Reader findest: Mittel, Zitat mit Zeile, Wirkung im Zusammenhang.",
               "Formuliere zu drei Mitteln einen vollständigen Analysesatz nach dem Muster Mittel, Beleg mit Zeile, Wirkung, Absicht."] },
     standard: { t: "Argumentationstypen", min: 45,
+      info: { h: "Argumentationstypen", b: "Faktenargument (Zahlen, Statistik), Autoritätsargument (Experte, Vorbild), normatives Argument (Werte, Rechte), analogisierendes Argument (Vergleich), Erfahrungsargument (eigenes Erleben), indirektes Argument (Gegenposition entkräften)." },
       mat: [["Katalog von Argumentationstypen", null, "EduMaps"],
             ["Girnth: Sprachstilistische Merkmale politischer Kommunikation (bpb)", BPB + "42691/sprachstilistische-merkmale-politischer-kommunikation/", "8 Min."]],
       tasks: ["Unterscheide Fakten-, Autoritäts-, normatives, analogisierendes und Erfahrungsargument an je einem selbst formulierten Beispiel.",
               "Untersuche, welche Argumentationstypen besonders gut zu Ethos, Logos oder Pathos passen.",
               "Analysiere den Aufbau einer Argumentation: These, Argument, Beleg, Beispiel, Schlussfolgerung."] },
     experte: { t: "Eine Redeanalyse aufbauen: Kennedy 1963", min: 45,
-      mat: [["John F. Kennedy: Rede vor dem Rathaus Schöneberg, 26.06.1963 (berlin.de)", "https://www.berlin.de/geschichte/john-f-kennedy-in-berlin/8481884-8481929-rede-john-f-kennedy-rathaus-schoeneberg.html", "Text"],
-            ["Aufbau einer Redeanalyse", "#ex", "Erklärung auf dieser Seite"]],
+      info: { h: "Aufbau einer Redeanalyse", b: "Einleitung: Redner, Anlass, Ort, Datum, Publikum, Medium, Thema, Deutungshypothese. Hauptteil: Redesituation, Aufbau und Gedankengang, Argumentation, sprachlich-rhetorische Gestaltung, immer funktional und mit Zeilenangaben. Schluss: Ergebnis, Hypothese überprüfen, Wirkung beurteilen." },
+      mat: [["John F. Kennedy: Rede vor dem Rathaus Schöneberg, 26.06.1963 (berlin.de)", "https://www.berlin.de/geschichte/john-f-kennedy-in-berlin/8481884-8481929-rede-john-f-kennedy-rathaus-schoeneberg.html", "Text"]],
       tasks: ["Verfasse eine vollständige Einleitung zur Analyse der Kennedy-Rede (Redner, Anlass, Ort, Datum, Publikum, Thema, Deutungshypothese).",
               "Analysiere den Schlussteil der Rede (ab „Vor zweitausend Jahren …“) in einem ausformulierten Absatz: Argumentation und sprachliche Gestaltung, funktional gedeutet.",
               "Lade beides in FelloFish hoch und überarbeite deinen Text nach dem Feedback."] } },
-  ex: { intro: "Eine Redeanalyse beschreibt nicht nur, welche Mittel vorkommen, sondern erklärt, wozu sie eingesetzt werden. Merksatz: Kein Mittel ohne Wirkung und Absicht.",
+  ex: { videos: [["musstewissen Deutsch: Rhetorische Stilmittel einfach erklärt", "https://www.zdf.de/video/explainer/funk-collection-funk-1066-590/funk-rhetorische-stilmittel-einfach-erklaert-i-musstewissen-deutsch-100", "funk · 6 Min. · Euphemismus, Oxymoron, Tautologie"]],
+    intro: "Eine Redeanalyse beschreibt nicht nur, welche Mittel vorkommen, sondern erklärt, wozu sie eingesetzt werden. Merksatz: Kein Mittel ohne Wirkung und Absicht.",
     cards: [
       { h: "Ethos · Logos · Pathos", b: "Ethos: Glaubwürdigkeit des Redners (Erfahrung, Amt, Haltung). Logos: Sachargumente, Belege, logische Schlüsse. Pathos: Gefühle des Publikums (Angst, Stolz, Mitgefühl, Empörung)." },
-      { h: "Häufige Mittel in Reden", b: "Anapher, Trikolon, Antithese, Chiasmus, Klimax, rhetorische Frage, Metapher, Personalisierung, Inklusion durch „wir“, Hochwertwörter, Hyperbel, Ellipse, direkte Anrede." },
-      { h: "Argumentationstypen", b: "Faktenargument (Zahlen, Statistik), Autoritätsargument (Experte, Vorbild), normatives Argument (Werte, Rechte), analogisierendes Argument (Vergleich), Erfahrungsargument (eigenes Erleben), indirektes Argument (Gegenposition entkräften)." },
-      { h: "Aufbau einer Redeanalyse", b: "Einleitung: Redner, Anlass, Ort, Datum, Publikum, Medium, Thema, Deutungshypothese. Hauptteil: Redesituation, Aufbau und Gedankengang, Argumentation, sprachlich-rhetorische Gestaltung, immer funktional und mit Zeilenangaben. Schluss: Ergebnis, Hypothese überprüfen, Wirkung beurteilen." }],
+      { h: "Häufige Mittel in Reden", b: "Anapher, Trikolon, Antithese, Chiasmus, Klimax, rhetorische Frage, Metapher, Personalisierung, Inklusion durch „wir“, Hochwertwörter, Hyperbel, Ellipse, direkte Anrede." }],
     merke: ["Analysesatz: Mittel benennen, mit Zitat und Zeile belegen, Wirkung erklären, auf die Absicht beziehen.",
             "Gliedere den Hauptteil nach Aspekten oder nach dem Gedankengang, nicht nach einer Liste von Stilmitteln.",
             "Die Redesituation (wer, wann, wo, vor wem) erklärt oft schon die Strategie."] },
@@ -345,10 +347,11 @@ l3: { code: "L3", title: "Sprache als Waffe", way: "l", region: "Archiv", date: 
     basis: { t: "Sprachlenkung im Nationalsozialismus", min: 45,
       mat: [["Cornelia Schmitz-Berning: Sprache und Sprachlenkung im Nationalsozialismus (bpb)", BPB + "42752/sprache-und-sprachlenkung-im-nationalsozialismus/", "8 Min."],
             ["Reader-Kapitel NS-Sprache", null, "EduMaps"]],
-      tasks: ["Fasse zusammen, mit welchen Mitteln das NS-Regime die öffentliche Sprache gelenkt hat (Ministerium, Presseanweisungen, Wörterbücher, Schule).",
-              "Erkläre, warum der Volksempfänger als Teil einer Medienrevolution gilt und welche Rolle er für die Propaganda spielte (Erklärung, Karte 2).",
-              "Stelle fünf Merkmale der NS-Sprache mit je einem Beispiel dar (Erklärung, Karte 3)."] },
+      tasks: ["Arbeite aus dem Text von Schmitz-Berning heraus, warum die Sprachlenkung weniger über Verbote als über Gewöhnung wirkte.",
+              "Vergleiche den Volksempfänger mit einer heutigen Plattform: Was ist ähnlich, was ist grundlegend anders, wenn es um die Verbreitung politischer Botschaften geht?",
+              "Untersuche fünf Begriffe aus dem Reader-Kapitel: Welches Merkmal der NS-Sprache zeigt sich jeweils, und was verschleiert oder bewertet das Wort?"] },
     standard: { t: "NS-Vokabeln und Klemperers LTI", min: 45,
+      info: { h: "Spuren heute", b: "Viele Wörter sind heute Stigmavokabeln. Manche kehren als Kampfbegriffe zurück: „Lügenpresse“ wurde Unwort des Jahres 2014, „Volksverräter“ Unwort des Jahres 2016. Daneben gibt es NS-Vergleiche, die Verbrechen verharmlosen." },
       mat: [["Vokabeln im Nationalsozialismus (bpb)", BPB + "42759/vokabeln-im-nationalsozialismus/", "11 Min."],
             ["Thorsten Eitz: Zehn Stigmavokabeln (bpb)", BPB + "42744/zehn-stigmavokabeln/", "11 Min."],
             ["Matthias Heine: Wort und Totschlag (fluter Nr. 39)", "https://www.fluter.de/sites/default/files/wort_und_totschlag.pdf", "PDF"],
@@ -361,12 +364,12 @@ l3: { code: "L3", title: "Sprache als Waffe", way: "l", region: "Archiv", date: 
       tasks: ["Stelle die starke und die schwache Version der Sapir-Whorf-Hypothese dar.",
               "Vergleiche die Hypothese mit Klemperers Beobachtungen zur LTI.",
               "Erörtere, ob die Sprachlenkung der Nationalsozialisten belegt, dass Sprache das Denken bestimmt."] } },
-  ex: { intro: "Die Nationalsozialisten wollten nicht nur Meinungen beeinflussen, sondern die gesamte öffentliche Sprache vereinheitlichen. Der Romanist Victor Klemperer hat diese Sprache als Verfolgter beobachtet und nach 1945 in seinem Buch LTI (Lingua Tertii Imperii, Sprache des Dritten Reichs) beschrieben.",
+  ex: { videos: [["musstewissen Geschichte: Die Sprache der Nazis", "https://www.zdf.de/video/explainer/funk-collection-funk-1066-590/funk-die-sprache-der-nazis---geschichte-100", "funk · 10 Min."]],
+    intro: "Die Nationalsozialisten wollten nicht nur Meinungen beeinflussen, sondern die gesamte öffentliche Sprache vereinheitlichen. Der Romanist Victor Klemperer hat diese Sprache als Verfolgter beobachtet und nach 1945 in seinem Buch LTI (Lingua Tertii Imperii, Sprache des Dritten Reichs) beschrieben.",
     cards: [
       { h: "1 · Ziele und Mittel", b: "Ab März 1933 lenkte das Reichsministerium für Volksaufklärung und Propaganda unter Joseph Goebbels Presse, Rundfunk, Film und Kultur. Täglich gingen Presseanweisungen heraus, welche Wörter zu benutzen oder zu meiden seien. Wörterbücher und Lexika wurden angepasst, Schulen übernahmen die Terminologie." },
       { h: "2 · Medienrevolution Rundfunk", b: "Der Volksempfänger VE 301 kam 1933 für 76 Reichsmark auf den Markt, die Zahl 301 erinnerte an den 30. Januar. Das Radio brachte die Stimme der Machthaber gleichzeitig in Millionen Wohnzimmer. Gemeinschaftsempfang in Betrieben und auf Plätzen verstärkte die Wirkung." },
-      { h: "3 · Merkmale der NS-Sprache", b: "Superlative und Übersteigerung („einmalig“, „gigantisch“), Wörter aus der Technik („gleichschalten“, „ausrichten“), Biologismen und Bilder von Ungeziefer für Feinde, religiöse Überhöhung („Vorsehung“, „ewig“), Umwertung („fanatisch“ als Lob), Tarnwörter und Euphemismen („Endlösung“, „Sonderbehandlung“)." },
-      { h: "4 · Spuren heute", b: "Viele Wörter sind heute Stigmavokabeln. Manche kehren als Kampfbegriffe zurück: „Lügenpresse“ wurde Unwort des Jahres 2014, „Volksverräter“ Unwort des Jahres 2016. Daneben gibt es NS-Vergleiche, die Verbrechen verharmlosen." }],
+      { h: "3 · Merkmale der NS-Sprache", b: "Superlative und Übersteigerung („einmalig“, „gigantisch“), Wörter aus der Technik („gleichschalten“, „ausrichten“), Biologismen und Bilder von Ungeziefer für Feinde, religiöse Überhöhung („Vorsehung“, „ewig“), Umwertung („fanatisch“ als Lob), Tarnwörter und Euphemismen („Endlösung“, „Sonderbehandlung“)." }],
     merke: ["Euphemismen verschleiern Gewalt, Stigmawörter grenzen Menschen aus, beides bereitet Handeln vor.",
             "Klemperer: Die Wirkung entsteht durch ständige Wiederholung, nicht durch einzelne Reden.",
             "In der Analyse nennst du NS-Begriffe immer mit Anführungszeichen und Erklärung."] },
@@ -397,12 +400,12 @@ l4: { code: "L4", title: "Strategien politischer Kommunikation", short: "Strateg
           "Ist es schon Manipulation, wenn eine Partei ein Thema mit einem bestimmten Bild beschreibt?"],
   stages: {
     basis: { t: "Framing und Narrative", min: 45,
-      mat: [["Politisches Framing (bpb Werkstatt)", "https://www.bpb.de/lernen/digitale-bildung/werkstatt/583345/politisches-framing/", "2 Min."],
-            ["Erklärung auf dieser Seite, Karten 1 und 2", "#ex", ""]],
-      tasks: ["Erkläre, was ein Frame ist und wie ein einzelnes Wort einen Frame aktiviert.",
+      mat: [["Politisches Framing (bpb Werkstatt)", "https://www.bpb.de/lernen/digitale-bildung/werkstatt/583345/politisches-framing/", "2 Min."]],
+      tasks: ["Sammle drei Wörter aus aktuellen Schlagzeilen und beschreibe, welchen Frame sie aktivieren und was sie ausblenden.",
               "Vergleiche zwei Bezeichnungen für denselben Sachverhalt (z. B. Klimawandel und Klimakrise) und arbeite heraus, was jeweils mitgedacht wird.",
               "Erläutere den Unterschied zwischen einem Frame und einem Narrativ an einem eigenen Beispiel."] },
     standard: { t: "Begriffe besetzen", min: 45,
+      info: { h: "Begriffe besetzen", b: "Schlagwörter bezeichnen, bewerten und fordern zugleich. Fahnenwörter werten die eigene Gruppe auf („Freiheit“, „Nachhaltigkeit“), Stigmawörter werten Gegner ab („Sozialschmarotzer“). Semantische Kämpfe: Bezeichnungskonkurrenz (Atomkraft oder Kernenergie) und Bedeutungskonkurrenz (Was heißt „Gerechtigkeit“?)." },
       mat: [["Thomas Niehr: Schlagwörter (bpb)", BPB + "42720/schlagwoerter/", "9 Min."],
             ["Thomas Niehr: Semantische Kämpfe (bpb)", BPB + "545294/semantische-kaempfe/", "10 Min."],
             ["Euphemismen zwischen Höflichkeit und Manipulation (bpb)", BPB + "552690/entschlafen-und-tarifanpassung-euphemismen-zwischen-hoeflichkeit-und-manipulation/", ""]],
@@ -410,18 +413,18 @@ l4: { code: "L4", title: "Strategien politischer Kommunikation", short: "Strateg
               "Erkläre den Unterschied zwischen Bezeichnungskonkurrenz und Bedeutungskonkurrenz.",
               "Untersuche einen aktuellen semantischen Kampf (z. B. um „Freiheit“, „Heimat“ oder „Gerechtigkeit“): Wer füllt das Wort wie?"] },
     experte: { t: "Strategien populistischer Kommunikation", min: 45,
+      info: { h: "Populistische Strategien", b: "Wir gegen die (Volk gegen Elite), kalkulierte Mehrdeutigkeit (Anspielungen, die Anhänger verstehen), Provokation und Zurückrudern („So war das nicht gemeint“), Opferrolle („Das wird man ja wohl noch sagen dürfen“), Emotionalisierung durch Angst und Empörung, Verschiebung der Grenzen des Sagbaren." },
       mat: [["Rechtspopulistische Lexik und die Grenzen des Sagbaren (bpb)", "https://www.bpb.de/themen/parteien/rechtspopulismus/240831/rechtspopulistische-lexik-und-die-grenzen-des-sagbaren/", "Text"],
             ["Astrid Séville: Vom Sagbaren zum Machbaren? (APuZ)", "https://www.bpb.de/shop/zeitschriften/apuz/301138/vom-sagbaren-zum-machbaren/", "14 Min."],
-            ["Elisabeth Wehling: Politisches Framing (Auszug)", null, "EduMaps"]],
-      tasks: ["Stelle fünf Strategien populistischer Kommunikation dar (Erklärung, Karte 4).",
+            ["Elisabeth Wehling: Politisches Framing (Auszug)", null, "EduMaps"],
+            ["MAITHINK X: Wie populistische Politiker uns verarschen (ZDFneo, 18.02.2024)", "https://www.zdf.de/video/shows/mai-think-x-die-show-102/maithink-x-folge-31-populismus-100", "Video"]],
+      tasks: ["Wähle drei der Strategien aus „Kurz erklärt“ und belege jede mit einem Beispiel aus der MAITHINK-X-Folge oder aus aktuellen Debatten.",
               "Analysiere eine aktuelle Schlagzeile oder einen Post auf Frames und Strategien. Das ist dein Material für das Plenum am 22.02.",
               "Beurteile, ob Framing immer Manipulation ist oder zur normalen demokratischen Auseinandersetzung gehört."] } },
   ex: { intro: "Wer bestimmt, mit welchen Wörtern über ein Thema gesprochen wird, bestimmt oft auch, wie es bewertet wird. Darum kämpfen Parteien um Begriffe.",
     cards: [
       { h: "1 · Frame", b: "Ein Deutungsrahmen, den ein Wort im Kopf aktiviert. „Steuerlast“ ruft das Bild einer Last auf, von der man befreit werden muss. „Flüchtlingswelle“ ruft eine Naturkatastrophe auf, gegen die man Dämme baut. Auch die Verneinung aktiviert den Frame: Wer „keine Steuerlast“ sagt, denkt an Last." },
-      { h: "2 · Narrativ", b: "Eine sinnstiftende Erzählung, die viele Einzelereignisse ordnet: Wer sind die Helden, wer die Schuldigen, wohin geht die Geschichte? Beispiele: „Leistung muss sich wieder lohnen“, „Die da oben haben uns vergessen“." },
-      { h: "3 · Begriffe besetzen", b: "Schlagwörter bezeichnen, bewerten und fordern zugleich. Fahnenwörter werten die eigene Gruppe auf („Freiheit“, „Nachhaltigkeit“), Stigmawörter werten Gegner ab („Sozialschmarotzer“). Semantische Kämpfe: Bezeichnungskonkurrenz (Atomkraft oder Kernenergie) und Bedeutungskonkurrenz (Was heißt „Gerechtigkeit“?)." },
-      { h: "4 · Populistische Strategien", b: "Wir gegen die (Volk gegen Elite), kalkulierte Mehrdeutigkeit (Anspielungen, die Anhänger verstehen), Provokation und Zurückrudern („So war das nicht gemeint“), Opferrolle („Das wird man ja wohl noch sagen dürfen“), Emotionalisierung durch Angst und Empörung, Verschiebung der Grenzen des Sagbaren." }],
+      { h: "2 · Narrativ", b: "Eine sinnstiftende Erzählung, die viele Einzelereignisse ordnet: Wer sind die Helden, wer die Schuldigen, wohin geht die Geschichte? Beispiele: „Leistung muss sich wieder lohnen“, „Die da oben haben uns vergessen“." }],
     merke: ["Frage bei jedem Schlüsselwort: Welches Bild ruft es auf, was blendet es aus, wem nützt es?",
             "Framing ist unvermeidlich, kritisch wird es, wenn es Fakten verzerrt oder Menschen abwertet.",
             "Strategien erkennst du an Mustern über die ganze Rede hinweg, nicht an einem einzelnen Satz."] },
@@ -459,31 +462,31 @@ l6: { code: "L6", title: "Medienwelten: Politik im Netz", short: "Politik im Net
           "Ist das Internet eine größere Veränderung als der Buchdruck?"],
   stages: {
     basis: { t: "Medienrevolutionen und Mediennutzung heute", min: 45,
-      mat: [["MrWissen2go Geschichte: Von Buchdruck bis TikTok. Die Geschichte der Medien", "https://www.zdf.de/video/explainer/funk-collection-funk-12024-766/funk-von-buchdruck-bis-tiktok-die-geschichte-der-medien-100", "Video"],
-            ["JIM-Studie 2025 (mpfs)", "https://mpfs.de/studie/jim-studie-2025/", "Studie"],
+      mat: [["JIM-Studie 2025 (mpfs)", "https://mpfs.de/studie/jim-studie-2025/", "Studie"],
             ["Reader „Sprache in der Politik“, letztes Kapitel und M „Veränderung politischer Kommunikation durch die Digitalisierung“", null, "EduMaps"]],
-      tasks: ["Erstelle einen Zeitstrahl der Medienrevolutionen (Schrift, Buchdruck, Rundfunk, Digitalisierung) und notiere zu jeder, wie sich politische Öffentlichkeit verändert hat.",
-              "Arbeite aus dem Video heraus, welche Vorwürfe gegen neue Medien sich durch die Geschichte wiederholen.",
+      tasks: ["Ergänze die vier Medienrevolutionen aus der Erklärung um je ein politisches Beispiel (z. B. Flugschrift, Volksempfänger, Fernsehduell, TikTok-Clip) und notiere, wer jeweils öffentlich sprechen konnte.",
+              "Arbeite aus dem Video in Abschnitt 2 heraus, welche Vorwürfe gegen neue Medien sich durch die Geschichte wiederholen.",
               "Werte zwei Grafiken der JIM-Studie aus: Wo informieren sich Jugendliche, und wie vertrauen sie den Quellen?",
-              "Erkläre am Beispiel eines Partei-Posts die Begriffe konzeptionelle Mündlichkeit und Schriftlichkeit (Nähe und Distanz aus Teil 1)."] },
+              "Untersuche einen aktuellen Partei-Post auf Merkmale der Nähe- und der Distanzsprache und erkläre, warum die Partei diese Mischung wählt."] },
     standard: { t: "Eine Partei, drei Plattformen", min: 45,
+      info: { h: "Plattformlogik", b: "TikTok: Hook in den ersten Sekunden, direkte Anrede, Musik, Personalisierung. Instagram: Bild und Slogan, Kacheln, Hashtags. Bundestag: feste Formen, Anrede des Präsidiums, Zwischenrufe, Adressat ist auch das Fernsehpublikum. Algorithmen belohnen Empörung, weil sie Reaktionen erzeugt." },
       mat: [["Aufgabenstellung Wahlwerbung und Präsentation „Sprache im Wahlkampf“", null, "EduMaps"]],
       tasks: ["Wähle eine Partei und sammle je ein Beispiel von TikTok, Instagram und aus einer Bundestagsrede zum selben Thema.",
               "Vergleiche die drei Beispiele: Adressaten, Länge, Verhältnis von Bild und Text, Nähe und Distanz, Strategien aus L4.",
               "Beurteile, welche Plattform sich für verständigungsorientierte und welche eher für strategische Kommunikation eignet."] },
     experte: { t: "Desinformation und Gegenöffentlichkeit", min: 45,
+      info: { h: "Desinformation", b: "Misinformation ist versehentlich falsch, Desinformation absichtlich. PLURV nennt typische Muster: Pseudo-Experten, Logikfehler, unerfüllbare Erwartungen, Rosinenpickerei, Verschwörungsmythen. Filterblase: Der Algorithmus zeigt dir, was zu dir passt. Echokammer: Du umgibst dich mit Gleichgesinnten." },
       mat: [["Fake News, Misinformation, Desinformation (bpb, Informationen zur politischen Bildung 355)", "https://www.bpb.de/shop/zeitschriften/izpb/medienkompetenz-355/539986/fake-newsmisinformation-desinformation/", "11 Min."],
             ["Ist diese Meldung ein Fake? PLURV-Methode (bpb)", "https://www.bpb.de/themen/medien-journalismus/desinformation/519735/ist-diese-meldung-ein-fake/", "Infografik"],
             ["Christoph Koch: Alle Freunde auf einen Klick und M „Fake News – Real News?!“", null, "EduMaps"]],
-      tasks: ["Erkläre den Unterschied zwischen Misinformation und Desinformation und wende die PLURV-Methode auf ein Beispiel an.",
-              "Erläutere die Begriffe Filterblase und Echokammer.",
+      tasks: ["Wende die PLURV-Methode auf eine aktuelle Falschmeldung an und entscheide begründet, ob Mis- oder Desinformation vorliegt.",
+              "Prüfe deinen eigenen Feed: Wo erkennst du Anzeichen einer Filterblase oder Echokammer, und was spricht dagegen?",
               "Erörtere, ob soziale Netzwerke eine demokratische Gegenöffentlichkeit schaffen oder die Öffentlichkeit zersplittern. Das bereitet das Plenum am 08.03. vor."] } },
-  ex: { intro: "Jede neue Medientechnik hat verändert, wer öffentlich sprechen kann und wie. Politische Kommunikation passt sich der Logik des jeweiligen Mediums an.",
+  ex: { videos: [["MrWissen2go Geschichte: Von Buchdruck bis TikTok. Die Geschichte der Medien", "https://www.zdf.de/video/explainer/funk-collection-funk-12024-766/funk-von-buchdruck-bis-tiktok-die-geschichte-der-medien-100", "funk · ZDF"]],
+    intro: "Jede neue Medientechnik hat verändert, wer öffentlich sprechen kann und wie. Politische Kommunikation passt sich der Logik des jeweiligen Mediums an.",
     cards: [
       { h: "1 · Medienrevolutionen", b: "Schrift (Wissen wird speicherbar), Buchdruck um 1450 (Flugschriften der Reformation, später Zeitungen und bürgerliche Öffentlichkeit), elektronische Medien (Radio und Fernsehen: eine Stimme erreicht Millionen gleichzeitig), digitale Medien (jeder kann senden, Algorithmen sortieren)." },
-      { h: "2 · Nähe und Distanz", b: "Medial: gesprochen oder geschrieben. Konzeptionell: Sprache der Nähe (spontan, persönlich, umgangssprachlich) oder der Distanz (geplant, sachlich, komplex). Ein Partei-Post mit „krass“ und Emoji ist medial schriftlich, aber konzeptionell mündlich." },
-      { h: "3 · Plattformlogik", b: "TikTok: Hook in den ersten Sekunden, direkte Anrede, Musik, Personalisierung. Instagram: Bild und Slogan, Kacheln, Hashtags. Bundestag: feste Formen, Anrede des Präsidiums, Zwischenrufe, Adressat ist auch das Fernsehpublikum. Algorithmen belohnen Empörung, weil sie Reaktionen erzeugt." },
-      { h: "4 · Desinformation", b: "Misinformation ist versehentlich falsch, Desinformation absichtlich. PLURV nennt typische Muster: Pseudo-Experten, Logikfehler, unerfüllbare Erwartungen, Rosinenpickerei, Verschwörungsmythen. Filterblase: Der Algorithmus zeigt dir, was zu dir passt. Echokammer: Du umgibst dich mit Gleichgesinnten." }],
+      { h: "2 · Nähe und Distanz", b: "Medial: gesprochen oder geschrieben. Konzeptionell: Sprache der Nähe (spontan, persönlich, umgangssprachlich) oder der Distanz (geplant, sachlich, komplex). Ein Partei-Post mit „krass“ und Emoji ist medial schriftlich, aber konzeptionell mündlich." }],
     merke: ["Frage bei jedem Text: In welchem Medium erscheint er, und wie prägt das Medium die Sprache?",
             "Die Kritik an neuen Medien wiederholt sich seit dem Buchdruck, das ist ein Argument für Gelassenheit, aber kein Beweis, dass alles harmlos ist.",
             "Desinformation erkennst du an der Quelle, an den Belegen und an der Absicht."] },
@@ -782,7 +785,8 @@ const HABERMAS = `<details class="expl" id="habermas"><summary>Kurztext: Jürgen
 <p class="muted" style="margin-bottom:0">Zusammenfassung für den Unterricht, Arne Grahs.</p></div></details>`;
 
 function explainHTML(e) {
-  return `<details class="expl" id="ex"><summary>Erklärung lesen</summary><div class="exin"><p style="margin-top:0">${esc(e.intro)}</p>
+  const vids = (e.videos || []).map(([t, u, m]) => `<div class="card vcard"><h3>&#9654; ${esc(t)}</h3><span class="muted">${esc(m)}</span><a class="btn main" href="${esc(u)}" target="_blank" rel="noopener">Video ansehen</a></div>`).join("");
+  return `${vids ? `<p class="lab" style="margin:0 0 6px">Zum Einstieg: kurzes Erklärvideo</p><div class="cards" style="margin-bottom:14px">${vids}</div>` : ""}<details class="expl" id="ex"><summary>Erklärung lesen</summary><div class="exin"><p style="margin-top:0">${esc(e.intro)}</p>
    <div class="ecards">${e.cards.map(c => `<div class="ecard"><div class="kd">${esc(c.h)}</div><p style="margin:6px 0 0">${esc(c.b)}</p></div>`).join("")}</div>
    <div class="merke"><strong>MERKE</strong><ul>${e.merke.map(m => `<li>${esc(m)}</li>`).join("")}</ul></div></div></details>`;
 }
@@ -796,6 +800,7 @@ function jobView(k) {
   if (j.way === "m") return materialView(k);
   app.className = "";
   const stage = (s, lab) => { const g = j.stages[s]; return `<div class="stage"><div class="sh"><b>${lab}</b><span>${esc(g.t)}</span><span class="muted">ca. ${g.min} Min.</span></div>
+    ${g.info ? `<div class="sinfo"><p class="lab" style="margin:0 0 4px">Kurz erklärt: ${esc(g.info.h)}</p><p style="margin:0">${esc(g.info.b)}</p></div>` : ""}
     <p class="lab">Material</p><ul class="mat">${g.mat.map(matLi).join("")}</ul>
     <p class="lab">Aufgaben</p><ol class="tasks">${g.tasks.map(t => `<li>${esc(t)}</li>`).join("")}</ol>
     <button class="btn sdone" data-s="${s}" aria-pressed="${!!p.steps[s]}">${p.steps[s] ? "✓ " : ""}${lab} erledigt</button></div>` };
@@ -803,7 +808,7 @@ function jobView(k) {
   <section class="sec"><h2><b>1</b>Einstieg</h2><p style="margin-top:0"><b>Ziel:</b> ${esc(j.goal)}</p>
     <p class="lab" style="margin-bottom:4px">Leitfragen für diesen Lernjob</p><ul class="mat">${j.start.map(q => `<li>${esc(q)}</li>`).join("")}</ul>
     <p class="muted" style="margin-bottom:0">Am Ende des Lernjobs kannst du diese Fragen beantworten. Notiere deine Antworten im Lernlogbuch.</p></section>
-  <section class="sec"><h2><b>2</b>Erklärung holen</h2>${explainHTML(j.ex)}${j.extra === "habermas" ? HABERMAS : ""}<div class="cards">
+  <section class="sec"><h2><b>2</b>Erklärung holen</h2><p class="muted" style="margin-top:0">Hier holst du dir das Grundwissen für die Basis. In den Stufen wendest du es an Texten an, Standard und Vertiefung bringen ihre eigene Kurzerklärung mit.</p>${explainHTML(j.ex)}${j.extra === "habermas" ? HABERMAS : ""}<div class="cards">
     ${j.links.map(([t, u, s]) => `<div class="card"><h3>${esc(t)}</h3><span class="muted">${esc(s)}</span><a class="btn" href="${esc(u)}" target="_blank" rel="noopener">Öffnen</a></div>`).join("")}
     <div class="card"><h3>Rhetorik-Coach</h3><span class="muted">Frag nach oder lass dir etwas erklären. Der KI-Coach hilft dir in Schritten, ohne dir die Lösung vorzusagen.</span><a class="btn main" href="rhetorik-coach.html">Coach öffnen</a></div></div></section>
   <section class="sec"><h2><b>3</b>Stufen</h2><p class="muted" style="margin-top:0">Basis und Standard sind Pflicht, das brauchst du fürs Abitur. Die Vertiefung ist freiwillig: Sie führt in die Theorie und bringt einen Extra-Stern. Den Kern der Vertiefungen klären wir im Plenum. Jede Stufe bringt einen Stern. Deine Ergebnisse hältst du im Lernlogbuch oder in FelloFish fest.</p>
